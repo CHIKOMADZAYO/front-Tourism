@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tourist Dashboard — PwaniEco</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#073B50',
+        'deep-navy': '#062F42',
+        'turquoise': '#00A6A6',
+        'on-turquoise': '#002020',
+        'light-turquoise': '#E7F5F5',
+        'sand': '#F5EFE4',
+        'charcoal': '#25313B',
+        'soft-grey': '#F4F6F7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#25313B',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F4F6F7',
+        'light-on-surface-variant': '#54606B',
+        'light-outline': '#86929E',
+        'light-outline-variant': '#DDE3E9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fira Sans"', 'sans-serif'],
+        'headline': ['"Fira Sans"', 'sans-serif'],
+        'title': ['"Fira Sans"', 'sans-serif'],
+        'body': ['"Fira Sans"', 'sans-serif'],
+        'label': ['"Fira Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../homepage/Homepage.html" class="flex items-center gap-2.5 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1D4ED8"></rect>
+            <path d="M16 6L23 20H16V6Z" fill="#FFFFFF"></path>
+            <path d="M15 9L9 20H15V9Z" fill="#DBEAFE"></path>
+            <path d="M6 22.5C8.5 24 11.5 24 14 22.5C16.5 21 19.5 21 22 22.5C23.5 23.4 25 23.6 26 23.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight" data-design-text-token="headline-sm">PwaniEco</span>
+        </a>
+
+        <nav aria-label="Dashboard navigation" class="hidden md:flex items-center gap-5">
+          <a href="../homepage/Homepage.html" class="text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Home</a>
+          <a href="../boat-discovery/BoatDiscovery.html" class="text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Explore Boats</a>
+          <a href="../guide-discovery/GuideDiscovery.html" class="text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Find a Guide</a>
+          <a href="../tourist-dashboard/TouristDashboard.html" class="text-label-lg text-light-primary" data-design-text-token="label-lg">Tourist Dashboard</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-md" data-design-text-token="label-md">Tourist: Wanjiku M.</span>
+          <a href="../booking-flow/BookingFlow.html" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md hover:bg-light-on-primary-container" data-design-text-token="label-md">New Booking</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface py-8 lg:py-10">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-8">
+
+        <!-- Header & Metrics -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface" data-design-text-token="display-md">
+              My Coastal Trips
+            </h1>
+            <p class="text-body-lg text-light-on-surface-variant mt-1" data-design-text-token="body-lg">
+              Manage confirmed bookings, WhatsApp jetty coordination, QR check-in passes, and AI trip matches.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="../provider-dashboard/ProviderDashboard.html" class="px-3.5 py-2 rounded-md border border-light-outline-variant text-label-md text-light-on-surface hover:border-light-primary" data-design-text-token="label-md">Switch to Provider View</a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="px-3.5 py-2 rounded-md border border-light-outline-variant text-label-md text-light-on-surface hover:border-light-primary" data-design-text-token="label-md">Admin AI Ops</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface">
+            <span class="text-label-md text-light-on-surface-variant block" data-design-text-token="label-md">Confirmed Trips</span>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1 block" data-design-text-token="headline-lg">2</span>
+          </div>
+          <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface">
+            <span class="text-label-md text-light-on-surface-variant block" data-design-text-token="label-md">M-Pesa Paid</span>
+            <span class="font-headline text-headline-lg text-light-primary tabular-nums mt-1 block" data-design-text-token="headline-lg">KES 15,400</span>
+          </div>
+          <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface">
+            <span class="text-label-md text-light-on-surface-variant block" data-design-text-token="label-md">BMU &amp; CFA Conservation Impact</span>
+            <span class="font-headline text-headline-lg text-success tabular-nums mt-1 block" data-design-text-token="headline-lg">KES 2,772</span>
+          </div>
+        </div>
+
+        <!-- Upcoming Trip + WhatsApp & QR Check-In -->
+        <section aria-labelledby="upcoming-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-8 p-6 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col justify-between gap-6">
+            <div class="flex flex-col sm:flex-row gap-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB--ghGodcSr3o6RNpXOhdHCEDHjrTEOh60N_ZZ_da8lLpdmbAkY8y7141xNhorudCMehLujGdnBowVUDphpvXBeDnNv6qN0K0fFAv_94KQdBP95ll69zQmUEZQicOSGuVPUORV3fsfW5E-USRn1TLJPgk0zSzX56n4SUcbskhvuk7yAHSmU15TzjWLk1NUyr3T0VIsV6isFA5qSehpyjKH7dIGMDZHLRMJeheds3s0Xgktiq3hMwM3OV0" alt="Bahari Breeze Dhow Sunset Cruise" class="w-full sm:w-44 h-36 object-cover rounded-md shrink-0">
+              <div class="flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm" data-design-text-token="label-sm">M-Pesa Confirmed</span>
+                    <span class="font-mono text-mono-md text-light-primary">PWN-4821</span>
+                  </div>
+                  <h2 id="upcoming-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Bahari Breeze Dhow Sunset Cruise</h2>
+                  <p class="text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">
+                    Diani Beach · Dec 18, 2026 · 2 Guests · Captain Hassan Omar
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <a href="https://wa.me/254700412890" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-success text-on-success text-label-md" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chat</span>
+                    WhatsApp Captain (wa.me)
+                  </a>
+                  <a href="../boat-details/BoatDetails.html" class="px-4 py-2.5 rounded-md border border-light-outline-variant text-label-md text-light-on-surface hover:border-light-primary" data-design-text-token="label-md">
+                    View Itinerary
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-md bg-light-surface-container-high border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">location_on</span>
+                <span class="text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+                  WhatsApp Coordination: Exact jetty pin, tide adjustments &amp; life-jacket sizing shared by Captain.
+                </span>
+              </div>
+              <span class="text-label-sm text-success shrink-0" data-design-text-token="label-sm">Synced</span>
+            </div>
+          </div>
+
+          <!-- QR Check-In Pass -->
+          <aside class="lg:col-span-4 p-6 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col items-center justify-center text-center gap-3">
+            <span class="text-label-md text-light-primary" data-design-text-token="label-md">Jetty QR Check-In Pass</span>
+            <div class="w-28 h-28 rounded-lg border border-light-outline-variant bg-light-surface-container-high flex items-center justify-center">
+              <span class="material-symbols-outlined text-display-lg text-light-on-surface" aria-hidden="true">qr_code_2</span>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface">QR-PWN-4821</span>
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Present at Diani South Jetty 15 minutes before departure.
+            </p>
+          </aside>
+        </section>
+
+        <!-- PwaniEco AI Recommended Alternatives & Experiences -->
+        <section aria-labelledby="ai-recs-heading" class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h2 id="ai-recs-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                PwaniEco AI Recommendations Near You
+              </h2>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Matched by PostGIS coastal proximity, live tide windows, and verified guide availability.
+              </p>
+            </div>
+            <a href="../guide-discovery/GuideDiscovery.html" class="text-label-lg text-light-primary hover:underline shrink-0" data-design-text-token="label-lg">Browse All</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <article class="p-5 rounded-lg border border-light-outline-variant bg-light-surface flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1imgWHwU0i189d_-Lu8j5hA0jIquTHcLk1ZdmdMRBMuwCWLEePt3yithqUqdB_mMUi6Ej9PzfrZfMbYsW1YTEAgUpvSNjWXaGpYAf8y0wQ7ys2rGg10m5c8z30RNyaWW448-jELugD-YfzU9R-V0ulZgwPY0Q_VrD2Ixw0M92IfyXM_s4iDC-4VQucilU1fX8zPKs7G21y7DBvfyqa1iA_uOAc-RWrJvrZT41zbl71WO4fjs" alt="Amina Hassan" class="w-16 h-16 rounded-full object-cover shrink-0">
+                <div>
+                  <span class="text-label-sm text-light-primary block" data-design-text-token="label-sm">AI Match · 98% Fit</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Amina Hassan — Mombasa Old Town</h3>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Available Dec 19 · KES 3,200/guest</p>
+                </div>
+              </div>
+              <a href="../booking-flow/BookingFlow.html" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md shrink-0" data-design-text-token="label-md">Book</a>
+            </article>
+
+            <article class="p-5 rounded-lg border border-light-outline-variant bg-light-surface flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbmdTTCTqsfcr6730FO3vXnipEhvTS-r_khLVeJrB_XdhrpUgCczNX7b2TnJEas_YlzbZ4MT-h4j9PQb__vK86bl3LO5LHTvgq4BUQgp3EUKOzlT7LndEDf8vwtKC4XRlrf8rcN9xrzpR9lExQcSvLUeUl-4Q32ApBdxdyJ-J50YhBcNYIPtvSvYy7rmObNkuCoJVwjudddqLmdVXnoRyvjmpTFee7HFmuAAqK-FIIKVaSyfu96x-sQTOTIw" alt="Wasini Reef Snorkelling" class="w-16 h-16 rounded-md object-cover shrink-0">
+                <div>
+                  <span class="text-label-sm text-light-primary block" data-design-text-token="label-sm">AI Match · Open Capacity</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Wasini &amp; Kisite Reef Boat</h3>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Available Dec 20 · KES 6,800/guest</p>
+                </div>
+              </div>
+              <a href="../booking-flow/BookingFlow.html" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md shrink-0" data-design-text-token="label-md">Book</a>
+            </article>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="bg-deep-navy text-light-on-primary py-8">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm text-light-on-primary/75">
+        <span>© 2026 PwaniExplore &amp; PwaniEco. All rights reserved.</span>
+        <span>Tourist Dashboard · M-Pesa &amp; WhatsApp Enabled</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

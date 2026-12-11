@@ -1,0 +1,353 @@
+:root {
+  --pw-ocean-blue: #073B50;
+  --pw-deep-navy: #062F42;
+  --pw-turquoise: #00A6A6;
+  --pw-on-turquoise: #002020;
+  --pw-light-turquoise: #E7F5F5;
+  --pw-sand: #F5EFE4;
+  --pw-charcoal: #25313B;
+  --pw-soft-grey: #F4F6F7;
+  --pw-primary: #1D4ED8;
+  --pw-primary-hover: #1E3A8A;
+  --pw-primary-container: #DBEAFE;
+  --pw-secondary-container: #EFF6FF;
+  --pw-surface: #FFFFFF;
+  --pw-surface-variant: #54606B;
+  --pw-outline: #86929E;
+  --pw-outline-variant: #DDE3E9;
+  --pw-success: #15803D;
+  --pw-success-container: #DCFCE7;
+  --pw-on-success-container: #14532D;
+  --pw-warning: #C2410C;
+  --pw-warning-container: #FFEDD5;
+  --pw-on-warning-container: #7C2D12;
+  --pw-error: #BA1A1A;
+  --pw-error-container: #FFDAD6;
+  --pw-on-error-container: #410002;
+}
+
+body {
+  font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
+  color: var(--pw-charcoal);
+  background-color: var(--pw-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-code {
+  font-family: 'Spline Sans Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-size: 1.25rem;
+}
+
+/* Coastal Surface & Card Rules (Single-elevation, hairline border) */
+.pw-card {
+  background-color: var(--pw-surface);
+  border: 1px solid var(--pw-outline-variant);
+  border-radius: 14px;
+}
+
+.pw-card-subtle {
+  background-color: var(--pw-soft-grey);
+  border: 1px solid var(--pw-outline-variant);
+  border-radius: 10px;
+}
+
+.pw-card-hover {
+  transition: border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.pw-card-hover:hover {
+  border-color: var(--pw-primary);
+}
+
+/* Primary & Secondary Button System */
+.btn-pw-primary {
+  background-color: var(--pw-primary);
+  border-color: var(--pw-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.625rem 1.25rem;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.btn-pw-primary:hover,
+.btn-pw-primary:focus-visible {
+  background-color: var(--pw-primary-hover);
+  border-color: var(--pw-primary-hover);
+  color: #FFFFFF;
+}
+
+.btn-pw-secondary {
+  background-color: var(--pw-surface);
+  border: 1px solid var(--pw-outline-variant);
+  color: var(--pw-charcoal);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.625rem 1.25rem;
+  transition: border-color 150ms ease-out, color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.btn-pw-secondary:hover,
+.btn-pw-secondary:focus-visible {
+  border-color: var(--pw-primary);
+  color: var(--pw-primary);
+  background-color: var(--pw-secondary-container);
+}
+
+.btn-pw-success {
+  background-color: var(--pw-success);
+  border-color: var(--pw-success);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.625rem 1.15rem;
+}
+
+.btn-pw-success:hover,
+.btn-pw-success:focus-visible {
+  background-color: #14532D;
+  border-color: #14532D;
+  color: #FFFFFF;
+}
+
+/* Header & Navigation */
+.pw-header-transparent {
+  background: linear-gradient(180deg, rgba(6, 47, 66, 0.72) 0%, rgba(6, 47, 66, 0) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pw-header-solid {
+  background-color: var(--pw-surface);
+  border-bottom: 1px solid var(--pw-outline-variant);
+}
+
+.pw-nav-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+.pw-nav-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Hero & Scrims */
+.pw-hero {
+  background-color: var(--pw-deep-navy);
+  min-height: 540px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pw-hero-scrim-v {
+  background: linear-gradient(180deg, rgba(6, 47, 66, 0.84) 0%, rgba(6, 47, 66, 0.56) 55%, rgba(6, 47, 66, 0.85) 100%);
+}
+
+.pw-hero-scrim-h {
+  background: linear-gradient(90deg, rgba(6, 47, 66, 0.86) 0%, rgba(6, 47, 66, 0.45) 55%, rgba(6, 47, 66, 0) 100%);
+}
+
+.pw-hero-slide {
+  opacity: 0;
+  transition: opacity 1000ms ease-in-out;
+  pointer-events: none;
+}
+
+.pw-hero-slide.is-active {
+  opacity: 1;
+}
+
+.pw-hero-indicator {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.55);
+  transition: width 250ms ease-out, background-color 250ms ease-out;
+}
+
+.pw-hero-indicator.is-active {
+  width: 28px;
+  background-color: var(--pw-turquoise);
+}
+
+.pw-hero-indicator:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* Trip chatbot (tourist-only, bottom-right) */
+.pw-chatbot-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1060;
+}
+
+.pw-chatbot-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 4.75rem;
+  z-index: 1060;
+  width: min(360px, calc(100vw - 2rem));
+  height: min(540px, calc(100dvh - 7rem));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pw-chatbot-messages {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.pw-chat-bubble {
+  max-width: 85%;
+  border-radius: 14px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.pw-chat-bubble-bot {
+  background-color: #EFF6FF;
+  color: var(--pw-ink);
+  border-bottom-left-radius: 4px;
+}
+
+.pw-chat-bubble-user {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+
+.pw-hub-card {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+
+.pw-hub-card img {
+  transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.pw-hub-card:hover img {
+  transform: scale(1.04);
+}
+
+.pw-hub-scrim {
+  background: linear-gradient(180deg, rgba(6, 47, 66, 0) 35%, rgba(6, 47, 66, 0.9) 100%);
+}
+
+/* Semantic Status Indicators (always paired with explicit text) */
+.pw-status-green {
+  background-color: var(--pw-success-container);
+  color: var(--pw-on-success-container);
+}
+
+.pw-status-yellow {
+  background-color: var(--pw-warning-container);
+  color: var(--pw-on-warning-container);
+}
+
+.pw-status-red {
+  background-color: var(--pw-error-container);
+  color: var(--pw-on-error-container);
+}
+
+.pw-status-info {
+  background-color: var(--pw-primary-container);
+  color: #1E3A8A;
+}
+
+/* Role Selector Card */
+.pw-role-card {
+  border: 1px solid var(--pw-outline-variant);
+  border-radius: 12px;
+  background-color: var(--pw-surface);
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.pw-role-card:hover {
+  border-color: var(--pw-primary);
+}
+
+.pw-role-card.active {
+  border: 2px solid var(--pw-primary);
+  background-color: var(--pw-secondary-container);
+}
+
+/* Form Controls */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--pw-primary);
+  box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.18);
+}
+
+/* Pre-footer & Footer */
+.pw-prefooter {
+  background-color: var(--pw-ocean-blue);
+  position: relative;
+  overflow: hidden;
+}
+
+.pw-footer {
+  background-color: var(--pw-deep-navy);
+  color: #FFFFFF;
+}
+
+.pw-footer a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+.pw-footer a:hover {
+  color: var(--pw-turquoise);
+}
+
+/* Image Fallback Mesh */
+.pw-img-fallback {
+  background: linear-gradient(135deg, var(--pw-deep-navy) 0%, var(--pw-ocean-blue) 55%, #0B5C75 100%);
+  color: #FFFFFF;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .pw-hub-card img,
+  .pw-card-hover,
+  .pw-hero-slide,
+  .pw-hero-indicator,
+  .btn-pw-primary,
+  .btn-pw-secondary {
+    transition: none;
+  }
+}

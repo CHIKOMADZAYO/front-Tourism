@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up &amp; Role Selection — PwaniEco</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#073B50',
+        'deep-navy': '#062F42',
+        'turquoise': '#00A6A6',
+        'on-turquoise': '#002020',
+        'light-turquoise': '#E7F5F5',
+        'sand': '#F5EFE4',
+        'charcoal': '#25313B',
+        'soft-grey': '#F4F6F7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#25313B',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F4F6F7',
+        'light-on-surface-variant': '#54606B',
+        'light-outline': '#86929E',
+        'light-outline-variant': '#DDE3E9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fira Sans"', 'sans-serif'],
+        'headline': ['"Fira Sans"', 'sans-serif'],
+        'title': ['"Fira Sans"', 'sans-serif'],
+        'body': ['"Fira Sans"', 'sans-serif'],
+        'label': ['"Fira Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Auth Header -->
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-2.5 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1D4ED8"></rect>
+            <path d="M16 6L23 20H16V6Z" fill="#FFFFFF"></path>
+            <path d="M15 9L9 20H15V9Z" fill="#DBEAFE"></path>
+            <path d="M6 22.5C8.5 24 11.5 24 14 22.5C16.5 21 19.5 21 22 22.5C23.5 23.4 25 23.6 26 23.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight" data-design-text-token="headline-sm">PwaniEco</span>
+        </a>
+
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-1.5 text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Landing Page</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface py-8 lg:py-12">
+      <div class="max-w-6xl mx-auto px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Context Panel -->
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="relative rounded-lg overflow-hidden aspect-[16/10] border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHBoC-45nn9Addcl2kMRWj4OtEqmWK-y80csWj6uAQvLMcXnPyW_8dxXVslxVVROAjSLikmAsDCsXI81zDmJ3KllOdG6bQodKV3dA7u9OV-zCqWWBK1xnH6vxEaGu9q0HOEE6OIvDrVkk7fu1BOFRYyAzS5m2PALQCikvBLQKB-wbHPW27wjngfll6rUE3LbxD7S9OzECPdFjMHv5hoM_G9spGi-rtSp967cMZwVyWe07tW3He8lIyTw" alt="Traditional Kenyan Coast dhow sailing off Diani" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep-navy via-deep-navy/80 to-deep-navy/20"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-label-sm text-light-on-primary/90 block mb-1" data-design-text-token="label-sm">PwaniEco Onboarding</span>
+              <h2 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">One Account for Every Coastal Journey</h2>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col gap-4">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">How Registration Works</h3>
+            <ol class="flex flex-col gap-3 text-body-md text-light-on-surface-variant">
+              <li class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary text-label-sm flex items-center justify-center shrink-0" data-design-text-token="label-sm">1</span>
+                <span>Select your role: Tourist, Tour Guide, or Boat Captain.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm flex items-center justify-center shrink-0" data-design-text-token="label-sm">2</span>
+                <span>Verify your M-Pesa &amp; WhatsApp number for bookings and wa.me coordination.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm flex items-center justify-center shrink-0" data-design-text-token="label-sm">3</span>
+                <span>Providers upload TRA guiding credentials or KMA vessel safety permits for Admin verification.</span>
+              </li>
+            </ol>
+          </div>
+        </aside>
+
+        <!-- Right Auth & Role Selection Card -->
+        <section class="lg:col-span-7 p-6 lg:p-8 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-light-outline-variant pb-4">
+            <div>
+              <h1 class="font-headline text-headline-lg-mobile lg:text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                Create Your PwaniEco Account
+              </h1>
+              <p class="text-body-md text-light-on-surface-variant mt-0.5" data-design-text-token="body-md">
+                Choose your role to unlock your tailored dashboard.
+              </p>
+            </div>
+            <div class="inline-flex rounded-md border border-light-outline-variant p-1 bg-light-surface-container-high self-start">
+              <button id="tab-signup" type="button" class="px-3.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary text-label-md" data-design-text-token="label-md">Sign Up</button>
+              <button id="tab-login" type="button" class="px-3.5 py-1.5 rounded-sm text-light-on-surface-variant text-label-md" data-design-text-token="label-md">Login</button>
+            </div>
+          </div>
+
+          <!-- Sign Up Form -->
+          <form id="signup-form" class="flex flex-col gap-5">
+            <div>
+              <span class="block text-label-md text-light-on-surface mb-2.5" data-design-text-token="label-md">1. Select User Role</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" data-role="tourist" class="role-card p-4 rounded-lg border-2 border-light-primary bg-light-secondary-container text-left flex flex-col gap-1.5">
+                  <span class="material-symbols-outlined text-light-primary" aria-hidden="true">luggage</span>
+                  <span class="font-title text-title-sm text-light-on-surface block" data-design-text-token="title-sm">Tourist</span>
+                  <span class="text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Book boats &amp; local guides</span>
+                </button>
+                <button type="button" data-role="guide" class="role-card p-4 rounded-lg border border-light-outline-variant bg-light-surface hover:border-light-primary text-left flex flex-col gap-1.5">
+                  <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">explore</span>
+                  <span class="font-title text-title-sm text-light-on-surface block" data-design-text-token="title-sm">Tour Guide</span>
+                  <span class="text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Lead cultural &amp; food walks</span>
+                </button>
+                <button type="button" data-role="captain" class="role-card p-4 rounded-lg border border-light-outline-variant bg-light-surface hover:border-light-primary text-left flex flex-col gap-1.5">
+                  <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">sailing</span>
+                  <span class="font-title text-title-sm text-light-on-surface block" data-design-text-token="title-sm">Boat Captain</span>
+                  <span class="text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">List dhows &amp; charters</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="su-name" class="block text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Full name</label>
+                <input id="su-name" type="text" required placeholder="e.g. Wanjiku Mwangi" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+              </div>
+              <div>
+                <label for="su-phone" class="block text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">M-Pesa &amp; WhatsApp number</label>
+                <input id="su-phone" type="tel" required placeholder="+254 712 345 678" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+              </div>
+              <div>
+                <label for="su-email" class="block text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Email address</label>
+                <input id="su-email" type="email" required placeholder="you@example.co.ke" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+              </div>
+              <div>
+                <label for="su-hub" class="block text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Primary coastal hub</label>
+                <select id="su-hub" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+                  <option>Diani Beach</option>
+                  <option>Mombasa</option>
+                  <option>Watamu</option>
+                  <option>Kilifi</option>
+                  <option>Malindi</option>
+                  <option>Lamu</option>
+                </select>
+              </div>
+
+              <!-- Role-Specific Credential Field (hidden for Tourist) -->
+              <div id="provider-extra" class="hidden sm:col-span-2 p-4 rounded-md bg-light-surface-container-high border border-light-outline-variant">
+                <label id="provider-extra-label" for="su-license" class="block text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Guiding License / KMA Vessel Permit</label>
+                <input id="su-license" type="text" placeholder="e.g. TRA-2026-4412 or KMA-MSA-908" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="su-pass" class="block text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Password</label>
+                <input id="su-pass" type="password" required placeholder="Create a secure password" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-lg transition-colors" data-design-text-token="label-lg">
+              Complete Registration
+            </button>
+          </form>
+
+          <!-- Login Form (hidden by default) -->
+          <form id="login-form" class="hidden flex-col gap-4">
+            <div>
+              <label for="li-email" class="block text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Email address</label>
+              <input id="li-email" type="email" required placeholder="you@example.co.ke" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+            </div>
+            <div>
+              <label for="li-pass" class="block text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Password</label>
+              <input id="li-pass" type="password" required placeholder="Enter your password" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-lg transition-colors" data-design-text-token="label-lg">
+              Sign In to PwaniEco
+            </button>
+          </form>
+
+          <!-- Registration Complete State -->
+          <div id="onboarding-done" class="hidden p-5 rounded-lg border border-light-outline-variant bg-success-container/35 flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-success">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Registration Complete</h2>
+            </div>
+            <p id="onboarding-msg" class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Your Tourist account is ready. Continue to your dashboard to explore boats, guides, and QR check-in passes.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a id="onboarding-cta" href="../tourist-dashboard/TouristDashboard.html" class="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-md" data-design-text-token="label-md">
+                Open Tourist Dashboard
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="bg-deep-navy text-light-on-primary py-8">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm text-light-on-primary/75">
+        <span>© 2026 PwaniEco &amp; PwaniExplore. All rights reserved.</span>
+        <span>Tourist · Tour Guide · Boat Captain Onboarding</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      let activeRole = 'tourist';
+      const roleCards = document.querySelectorAll('.role-card');
+      const providerExtra = document.getElementById('provider-extra');
+      const providerLabel = document.getElementById('provider-extra-label');
+      const tabSignup = document.getElementById('tab-signup');
+      const tabLogin = document.getElementById('tab-login');
+      const signupForm = document.getElementById('signup-form');
+      const loginForm = document.getElementById('login-form');
+      const doneBox = document.getElementById('onboarding-done');
+      const doneMsg = document.getElementById('onboarding-msg');
+      const doneCta = document.getElementById('onboarding-cta');
+
+      roleCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          activeRole = card.getAttribute('data-role');
+          roleCards.forEach(function (c) {
+            c.className = 'role-card p-4 rounded-lg border border-light-outline-variant bg-light-surface hover:border-light-primary text-left flex flex-col gap-1.5';
+          });
+          card.className = 'role-card p-4 rounded-lg border-2 border-light-primary bg-light-secondary-container text-left flex flex-col gap-1.5';
+
+          if (activeRole === 'tourist') {
+            providerExtra.classList.add('hidden');
+          } else if (activeRole === 'guide') {
+            providerExtra.classList.remove('hidden');
+            providerLabel.textContent = 'TRA Tour Guide License Number';
+          } else {
+            providerExtra.classList.remove('hidden');
+            providerLabel.textContent = 'KMA Vessel Safety Permit Number';
+          }
+        });
+      });
+
+      tabSignup.addEventListener('click', function () {
+        tabSignup.className = 'px-3.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary text-label-md';
+        tabLogin.className = 'px-3.5 py-1.5 rounded-sm text-light-on-surface-variant text-label-md';
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        doneBox.classList.add('hidden');
+      });
+
+      tabLogin.addEventListener('click', function () {
+        tabLogin.className = 'px-3.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary text-label-md';
+        tabSignup.className = 'px-3.5 py-1.5 rounded-sm text-light-on-surface-variant text-label-md';
+        loginForm.classList.remove('hidden');
+        loginForm.classList.add('flex');
+        signupForm.classList.add('hidden');
+        doneBox.classList.add('hidden');
+      });
+
+      signupForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        signupForm.classList.add('hidden');
+        doneBox.classList.remove('hidden');
+        if (activeRole === 'tourist') {
+          doneMsg.textContent = 'Your Tourist account is ready. Continue to your dashboard to explore boats, guides, and QR check-in passes.';
+          doneCta.href = '../tourist-dashboard/TouristDashboard.html';
+          doneCta.textContent = 'Open Tourist Dashboard';
+        } else {
+          doneMsg.textContent = 'Your ' + (activeRole === 'guide' ? 'Tour Guide' : 'Boat Captain') + ' profile is submitted for Admin verification. Open your Provider Portal to view AI demand alerts.';
+          doneCta.href = '../provider-dashboard/ProviderDashboard.html';
+          doneCta.textContent = 'Open Provider Portal';
+        }
+      });
+
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        loginForm.classList.add('hidden');
+        doneBox.classList.remove('hidden');
+        doneMsg.textContent = 'Signed in! Redirecting you to your PwaniEco dashboard.';
+      });
+    })();
+  </script>
+
+
+</body></html>

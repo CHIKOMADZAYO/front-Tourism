@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Provider Dashboard — PwaniEco</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#073B50',
+        'deep-navy': '#062F42',
+        'turquoise': '#00A6A6',
+        'on-turquoise': '#002020',
+        'light-turquoise': '#E7F5F5',
+        'sand': '#F5EFE4',
+        'charcoal': '#25313B',
+        'soft-grey': '#F4F6F7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#25313B',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F4F6F7',
+        'light-on-surface-variant': '#54606B',
+        'light-outline': '#86929E',
+        'light-outline-variant': '#DDE3E9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fira Sans"', 'sans-serif'],
+        'headline': ['"Fira Sans"', 'sans-serif'],
+        'title': ['"Fira Sans"', 'sans-serif'],
+        'body': ['"Fira Sans"', 'sans-serif'],
+        'label': ['"Fira Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../homepage/Homepage.html" class="flex items-center gap-2.5 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1D4ED8"></rect>
+            <path d="M16 6L23 20H16V6Z" fill="#FFFFFF"></path>
+            <path d="M15 9L9 20H15V9Z" fill="#DBEAFE"></path>
+            <path d="M6 22.5C8.5 24 11.5 24 14 22.5C16.5 21 19.5 21 22 22.5C23.5 23.4 25 23.6 26 23.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight" data-design-text-token="headline-sm">PwaniEco</span>
+        </a>
+
+        <nav aria-label="Provider navigation" class="hidden md:flex items-center gap-5">
+          <a href="../homepage/Homepage.html" class="text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Home</a>
+          <a href="../provider-dashboard/ProviderDashboard.html" class="text-label-lg text-light-primary" data-design-text-token="label-lg">Provider Portal</a>
+          <a href="../tourist-dashboard/TouristDashboard.html" class="text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Tourist View</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Admin AI Ops</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container text-label-md" data-design-text-token="label-md">Verified Captain</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface py-8 lg:py-10">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-8">
+
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface" data-design-text-token="display-md">
+              Provider &amp; AI Dispatch Portal
+            </h1>
+            <p class="text-body-lg text-light-on-surface-variant mt-1" data-design-text-token="body-lg">
+              Manage AI demand alerts, accept or decline assignment proposals, track M-Pesa payouts, and coordinate via WhatsApp.
+            </p>
+          </div>
+          <button id="avail-toggle" type="button" class="px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-md self-start" data-design-text-token="label-md">
+            Status: Available for AI Dispatch
+          </button>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface">
+            <span class="text-label-md text-light-on-surface-variant block" data-design-text-token="label-md">AI Assignment Alerts</span>
+            <span class="font-headline text-headline-lg text-light-primary tabular-nums mt-1 block" data-design-text-token="headline-lg">2 Pending</span>
+          </div>
+          <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface">
+            <span class="text-label-md text-light-on-surface-variant block" data-design-text-token="label-md">M-Pesa Net Payout (82%)</span>
+            <span class="font-headline text-headline-lg text-success tabular-nums mt-1 block" data-design-text-token="headline-lg">KES 73,800</span>
+          </div>
+          <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface">
+            <span class="text-label-md text-light-on-surface-variant block" data-design-text-token="label-md">BMU &amp; CFA Split (18%)</span>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1 block" data-design-text-token="headline-lg">KES 16,200</span>
+          </div>
+          <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface">
+            <span class="text-label-md text-light-on-surface-variant block" data-design-text-token="label-md">Verified Rating</span>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1 block" data-design-text-token="headline-lg">4.9 / 5.0</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left: AI Demand Alerts & Assignment Matching -->
+          <section class="lg:col-span-7 flex flex-col gap-5">
+            <div class="p-6 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-light-primary" aria-hidden="true">auto_awesome</span>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">AI Demand Alerts &amp; Assignment Matching</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container text-label-sm" data-design-text-token="label-sm">Diani High Demand</span>
+              </div>
+
+              <article id="ai-proposal-1" class="p-4 rounded-md border border-light-outline-variant bg-light-surface-container-high flex flex-col gap-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <span class="text-label-sm text-light-primary block" data-design-text-token="label-sm">Shortage Alert · 1.8 km from your jetty</span>
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sunset Dhow Overflow · 4 Guests</h3>
+                    <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dec 19, 16:30 · Est. M-Pesa Payout KES 14,760</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" data-accept="ai-proposal-1" class="accept-ai px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md" data-design-text-token="label-md">Accept</button>
+                    <button type="button" data-decline="ai-proposal-1" class="decline-ai px-3.5 py-2 rounded-md border border-light-outline-variant text-label-md text-light-on-surface" data-design-text-token="label-md">Decline</button>
+                  </div>
+                </div>
+              </article>
+
+              <article id="ai-proposal-2" class="p-4 rounded-md border border-light-outline-variant bg-light-surface-container-high flex flex-col gap-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <span class="text-label-sm text-light-primary block" data-design-text-token="label-sm">AI Matchmaking · Snorkel Boat</span>
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kisite Marine Park Charter · 6 Guests</h3>
+                    <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dec 21, 08:30 · Est. M-Pesa Payout KES 33,456</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" data-accept="ai-proposal-2" class="accept-ai px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md" data-design-text-token="label-md">Accept</button>
+                    <button type="button" data-decline="ai-proposal-2" class="decline-ai px-3.5 py-2 rounded-md border border-light-outline-variant text-label-md text-light-on-surface" data-design-text-token="label-md">Decline</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Confirmed Bookings & WhatsApp Coordination -->
+            <div class="p-6 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col gap-4">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Confirmed Bookings &amp; WhatsApp Coordination</h2>
+              <div class="p-4 rounded-md border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="font-mono text-mono-md text-light-primary">PWN-4821</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Wanjiku Mwangi · 2 Guests</h3>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dec 18 · M-Pesa Paid · Share jetty pin &amp; tide time</p>
+                </div>
+                <a href="https://wa.me/254712345678" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-success text-on-success text-label-md shrink-0" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chat</span>
+                  WhatsApp Tourist
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right: Vessel Credentials & M-Pesa Revenue Split -->
+          <aside class="lg:col-span-5 flex flex-col gap-5">
+            <div class="p-6 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col gap-4">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Vessel Gear &amp; Credentials</h2>
+              <ul class="flex flex-col gap-2.5 text-body-md text-light-on-surface-variant">
+                <li class="flex items-center justify-between">
+                  <span>KMA Vessel Safety Cert</span>
+                  <span class="text-label-sm text-success" data-design-text-token="label-sm">Verified</span>
+                </li>
+                <li class="flex items-center justify-between">
+                  <span>Life Jackets &amp; VHF Radio</span>
+                  <span class="text-label-sm text-success" data-design-text-token="label-sm">16 Sets Ready</span>
+                </li>
+                <li class="flex items-center justify-between">
+                  <span>M-Pesa Till Settlement</span>
+                  <span class="font-mono text-mono-md text-light-on-surface">82% Direct</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="p-6 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col gap-3">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Community Revenue Sharing</h2>
+              <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Every confirmed M-Pesa booking automatically splits conservation contributions to local coastal bodies:
+              </p>
+              <div class="flex justify-between text-body-md">
+                <span class="text-light-on-surface-variant" data-design-text-token="body-md">Provider Payout</span>
+                <span class="font-title text-title-sm text-light-primary tabular-nums" data-design-text-token="title-sm">82%</span>
+              </div>
+              <div class="flex justify-between text-body-md">
+                <span class="text-light-on-surface-variant" data-design-text-token="body-md">Beach Management Unit (BMU)</span>
+                <span class="font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">10%</span>
+              </div>
+              <div class="flex justify-between text-body-md">
+                <span class="text-light-on-surface-variant" data-design-text-token="body-md">Community Forest Assoc. (CFA)</span>
+                <span class="font-title text-title-sm text-light-on-surface tabular-nums" data-design-text-token="title-sm">8%</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-deep-navy text-light-on-primary py-8">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm text-light-on-primary/75">
+        <span>© 2026 PwaniExplore &amp; PwaniEco. All rights reserved.</span>
+        <span>Provider Portal · AI Dispatch &amp; M-Pesa Settlements</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const availBtn = document.getElementById('avail-toggle');
+      let available = true;
+      if (availBtn) {
+        availBtn.addEventListener('click', function () {
+          available = !available;
+          availBtn.textContent = available ? 'Status: Available for AI Dispatch' : 'Status: Paused (Manual Only)';
+        });
+      }
+
+      document.querySelectorAll('.accept-ai').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = document.getElementById(btn.getAttribute('data-accept'));
+          if (card) {
+            btn.textContent = 'Accepted';
+            btn.disabled = true;
+            btn.className = 'px-4 py-2 rounded-md bg-success text-on-success text-label-md';
+          }
+        });
+      });
+
+      document.querySelectorAll('.decline-ai').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = document.getElementById(btn.getAttribute('data-decline'));
+          if (card) card.classList.add('opacity-50');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PwaniEco — Kenyan Coast Boat &amp; Tour Guide Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#073B50',
+        'deep-navy': '#062F42',
+        'turquoise': '#00A6A6',
+        'on-turquoise': '#002020',
+        'light-turquoise': '#E7F5F5',
+        'sand': '#F5EFE4',
+        'charcoal': '#25313B',
+        'soft-grey': '#F4F6F7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#25313B',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F4F6F7',
+        'light-on-surface-variant': '#54606B',
+        'light-outline': '#86929E',
+        'light-outline-variant': '#DDE3E9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fira Sans"', 'sans-serif'],
+        'headline': ['"Fira Sans"', 'sans-serif'],
+        'title': ['"Fira Sans"', 'sans-serif'],
+        'body': ['"Fira Sans"', 'sans-serif'],
+        'label': ['"Fira Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Transparent Navigation Overlaid on Hero -->
+    <header class="absolute top-0 inset-x-0 z-40 bg-transparent border-b border-light-on-primary/15">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-2.5 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1D4ED8"></rect>
+            <path d="M16 6L23 20H16V6Z" fill="#FFFFFF"></path>
+            <path d="M15 9L9 20H15V9Z" fill="#DBEAFE"></path>
+            <path d="M6 22.5C8.5 24 11.5 24 14 22.5C16.5 21 19.5 21 22 22.5C23.5 23.4 25 23.6 26 23.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-on-primary tracking-tight" data-design-text-token="headline-sm">PwaniEco</span>
+        </a>
+
+        <nav aria-label="Landing navigation" class="hidden lg:flex items-center gap-6">
+          <a href="#services" class="text-label-lg text-light-on-primary/90 hover:text-light-on-primary whitespace-nowrap" data-design-text-token="label-lg">Services</a>
+          <a href="#ai-platform" class="text-label-lg text-light-on-primary/90 hover:text-light-on-primary whitespace-nowrap" data-design-text-token="label-lg">PwaniEco AI</a>
+          <a href="#coast-hubs" class="text-label-lg text-light-on-primary/90 hover:text-light-on-primary whitespace-nowrap" data-design-text-token="label-lg">Destinations</a>
+          <a href="../homepage/Homepage.html" class="text-label-lg text-light-on-primary/90 hover:text-light-on-primary whitespace-nowrap" data-design-text-token="label-lg">Marketplace</a>
+          <a href="#roles" class="text-label-lg text-light-on-primary/90 hover:text-light-on-primary whitespace-nowrap" data-design-text-token="label-lg">Portals</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="../tourist-dashboard/TouristDashboard.html" class="hidden sm:inline-flex px-4 py-2 rounded-md text-label-lg text-light-on-primary hover:bg-light-on-primary/15" data-design-text-token="label-lg">Login</a>
+          <a href="../homepage/Homepage.html" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-lg" data-design-text-token="label-lg">Explore Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Full-Bleed Hero Section -->
+      <section class="relative bg-deep-navy">
+        <div class="relative min-h-[560px] lg:min-h-[620px] flex items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHBoC-45nn9Addcl2kMRWj4OtEqmWK-y80csWj6uAQvLMcXnPyW_8dxXVslxVVROAjSLikmAsDCsXI81zDmJ3KllOdG6bQodKV3dA7u9OV-zCqWWBK1xnH6vxEaGu9q0HOEE6OIvDrVkk7fu1BOFRYyAzS5m2PALQCikvBLQKB-wbHPW27wjngfll6rUE3LbxD7S9OzECPdFjMHv5hoM_G9spGi-rtSp967cMZwVyWe07tW3He8lIyTw" alt="Traditional Swahili wooden dhow sailing on turquoise waters along the Kenyan Coast" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-b from-deep-navy/85 via-deep-navy/60 to-deep-navy/80"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-deep-navy/85 via-deep-navy/50 to-transparent"></div>
+
+          <div class="relative z-10 max-w-7xl mx-auto w-full px-4 lg:px-6 pt-28 pb-20 lg:pt-32 lg:pb-24">
+            <div class="max-w-2xl flex flex-col gap-5">
+              <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-surface/95 text-light-primary">
+                <span class="material-symbols-outlined text-turquoise text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+                <span class="text-label-md" data-design-text-token="label-md">AI-Powered Kenyan Coast Marketplace</span>
+              </div>
+
+              <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+                Book Boats &amp; Local Guides Across Kenya&#39;s Coast.
+              </h1>
+
+              <p class="text-body-lg text-light-on-primary/90 max-w-prose text-pretty" data-design-text-token="body-lg">
+                Connect directly with verified dhow captains and licensed coastal tour guides in Mombasa, Diani, Watamu, Kilifi, and Lamu—backed by smart AI matching, M-Pesa, and WhatsApp coordination.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="../boat-discovery/BoatDiscovery.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-lg" data-design-text-token="label-lg">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">sailing</span>
+                  Explore Boats
+                </a>
+                <a href="../guide-discovery/GuideDiscovery.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-light-surface text-light-primary hover:bg-light-secondary-container text-label-lg" data-design-text-token="label-lg">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+                  Find a Tour Guide
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two Core Services Split Spotlight -->
+      <section id="services" class="py-14 lg:py-20 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-8">
+          <div class="max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Two Ways to Experience the Coast
+            </h2>
+            <p class="text-body-lg text-light-on-surface-variant mt-1" data-design-text-token="body-lg">
+              Every listing on PwaniEco is focused exclusively on verified boat charters and local guided experiences.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <article class="rounded-lg border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col">
+              <div class="aspect-[16/9] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB--ghGodcSr3o6RNpXOhdHCEDHjrTEOh60N_ZZ_da8lLpdmbAkY8y7141xNhorudCMehLujGdnBowVUDphpvXBeDnNv6qN0K0fFAv_94KQdBP95ll69zQmUEZQicOSGuVPUORV3fsfW5E-USRn1TLJPgk0zSzX56n4SUcbskhvuk7yAHSmU15TzjWLk1NUyr3T0VIsV6isFA5qSehpyjKH7dIGMDZHLRMJeheds3s0Xgktiq3hMwM3OV0" alt="Traditional sunset dhow cruise on the Indian Ocean" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+                <div>
+                  <span class="text-label-md text-light-primary block mb-1" data-design-text-token="label-md">Category 01 · Marine &amp; Charters</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Coastal Boat Bookings</h3>
+                  <p class="text-body-md text-light-on-surface-variant mt-2" data-design-text-token="body-md">
+                    Traditional Swahili dhow cruises, private speedboats, Kisite reef snorkelling excursions, glass-bottom coral trips, and deep-sea fishing charters.
+                  </p>
+                </div>
+                <a href="../boat-discovery/BoatDiscovery.html" class="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-md" data-design-text-token="label-md">
+                  Browse Boat Trips
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="rounded-lg border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col">
+              <div class="aspect-[16/9] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1imgWHwU0i189d_-Lu8j5hA0jIquTHcLk1ZdmdMRBMuwCWLEePt3yithqUqdB_mMUi6Ej9PzfrZfMbYsW1YTEAgUpvSNjWXaGpYAf8y0wQ7ys2rGg10m5c8z30RNyaWW448-jELugD-YfzU9R-V0ulZgwPY0Q_VrD2Ixw0M92IfyXM_s4iDC-4VQucilU1fX8zPKs7G21y7DBvfyqa1iA_uOAc-RWrJvrZT41zbl71WO4fjs" alt="Licensed coastal tour guide leading a walk in Mombasa Old Town" class="w-full h-full object-cover object-top">
+              </div>
+              <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+                <div>
+                  <span class="text-label-md text-light-primary block mb-1" data-design-text-token="label-md">Category 02 · Local Experts</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Coastal Tour Guide Bookings</h3>
+                  <p class="text-body-md text-light-on-surface-variant mt-2" data-design-text-token="body-md">
+                    Walk Mombasa Old Town and Lamu UNESCO alleys with licensed historians, sample Swahili street food, and explore Arabuko Sokoke and Mida Creek.
+                  </p>
+                </div>
+                <a href="../guide-discovery/GuideDiscovery.html" class="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-md" data-design-text-token="label-md">
+                  Find a Local Guide
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PwaniEco AI & Post-Booking Workflow -->
+      <section id="ai-platform" class="py-14 lg:py-16 bg-light-surface border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-8">
+          <div class="max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Built for Smooth Coastal Bookings
+            </h2>
+            <p class="text-body-lg text-light-on-surface-variant mt-1" data-design-text-token="body-lg">
+              Smart AI allocation, instant M-Pesa splits, direct WhatsApp coordination, and digital QR jetty check-in.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col gap-3">
+              <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">PwaniEco AI Matching</h3>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PostGIS proximity &amp; OR-Tools dispatch find verified boats or guides even during peak weekends.</p>
+            </div>
+
+            <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col gap-3">
+              <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">M-Pesa &amp; Eco Split</h3>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Seamless M-Pesa checkout that shares revenue with Providers (82%), BMU (10%), and CFA (8%).</p>
+            </div>
+
+            <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col gap-3">
+              <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">WhatsApp Coordination</h3>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Automatically unlocks a direct wa.me link for jetty pins, tide adjustments, and gear prep.</p>
+            </div>
+
+            <div class="p-5 rounded-lg border border-light-outline-variant bg-light-surface flex flex-col gap-3">
+              <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">QR Jetty Check-In</h3>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Board with a scannable pass and leave verified traveller reviews once your trip wraps.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coastal Hubs -->
+      <section id="coast-hubs" class="py-14 lg:py-16 bg-light-surface border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Explore Five Coastal Hubs
+              </h2>
+              <p class="text-body-lg text-light-on-surface-variant mt-1" data-design-text-token="body-lg">
+                Trusted operators and guides across Kenya&#39;s premier ocean destinations.
+              </p>
+            </div>
+            <a href="../homepage/Homepage.html" class="text-label-lg text-light-primary hover:underline shrink-0" data-design-text-token="label-lg">Open Full Marketplace</a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <a href="../boat-discovery/BoatDiscovery.html" class="group relative rounded-lg overflow-hidden aspect-[3/4] block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2vwt3IcaKAztrgWdxRT_bWKwORtFNRa3Z7R89FHQY4JtF26PfCUMox3UZG2Z1L548A9ypuAxFM8-69Mj6BvMfDdYiVWR7Ue3bHBvt-GrrhRyDDfif2aut8aykTPnLhHJWfAXn_4i9F7B1mO160fcYlh1mGGAX3zc2ElQo9VeIBiuS1Bwq4Hjj0yfZJ_kj80WjCk5RvivLouPC2D48u61ui8l8U2iNoTyY3Va9SRLV3uqICS4" alt="Mombasa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-deep-navy via-deep-navy/80 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <h3 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">Mombasa</h3>
+                <p class="text-body-sm text-light-on-primary/90" data-design-text-token="body-sm">24 boats · 18 guides</p>
+              </div>
+            </a>
+            <a href="../boat-discovery/BoatDiscovery.html" class="group relative rounded-lg overflow-hidden aspect-[3/4] block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZj6oAI8UPLcdWX_-JqqrUNG9VY3ROvIvFdm8buWjdf9oIRY-p6tRDRcdiC9DvLhZm70V-peaM_u6QZsiT-pVP0guegctJW3mEdUp-5GSDAy79iGEgEyx1TuVqHXpJbM59Nc6tmulOjgZWPdAi8W7MY191h8KrnRtRKLS6G9nIUKlpPlwlRQfovAj3jAyf9L7qb4jxTVaxcLIkqzZWgYqm6xRaz4TtgPZcpmrLV7aWXBWWIQ" alt="Diani Beach" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-deep-navy via-deep-navy/80 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <h3 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">Diani</h3>
+                <p class="text-body-sm text-light-on-primary/90" data-design-text-token="body-sm">32 boats · 14 guides</p>
+              </div>
+            </a>
+            <a href="../boat-discovery/BoatDiscovery.html" class="group relative rounded-lg overflow-hidden aspect-[3/4] block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnumPDJ7VtYyFikiWnpO36xSHSGO_MYLiVsaNvQoTgcwp6DIVK0rivmUKXioFod3sfh0QJWi453zJa00trVXANaaTgXwjN5LkBhuVqTYCBiSCHPVbTp5rxZ9oQ6mcpLPi5e6e35y5rvI7QEXXkwUYy5Eeeshd89XyUghI24e3W_MFsvv_PZz1Vy2n9VBPzL-kbhYTcTR1R5Gw8T3bkS21NouXoayaqKc12YwrI9cDLpxf6teo" alt="Watamu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-deep-navy via-deep-navy/80 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <h3 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">Watamu</h3>
+                <p class="text-body-sm text-light-on-primary/90" data-design-text-token="body-sm">19 boats · 11 guides</p>
+              </div>
+            </a>
+            <a href="../boat-discovery/BoatDiscovery.html" class="group relative rounded-lg overflow-hidden aspect-[3/4] block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3fwBSxVY_dDhtFLHccVj8kr6jPtAmVJrgDcX-7JDbIhfeuNk2s5Fi_0l0tG7C4wtjUR1eMTEZHUq3QG8NiiH0WdS4ZCLvgGemqoF_vGbsTJwrLjuJUIgaU1eC13islbWdarFDv8e7B8YSWuv3fncuknLhCew0H_cJUbA7xKpYiPKzrzvPAQXYlIItHKf6Hivi4-nrIJDRwPC_dn5ATaoOcNj8r07T3a7LVSXIkih9zwV4rQ" alt="Kilifi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-deep-navy via-deep-navy/80 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <h3 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">Kilifi</h3>
+                <p class="text-body-sm text-light-on-primary/90" data-design-text-token="body-sm">15 boats · 9 guides</p>
+              </div>
+            </a>
+            <a href="../boat-discovery/BoatDiscovery.html" class="group relative rounded-lg overflow-hidden aspect-[3/4] col-span-2 sm:col-span-1 block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzLFTaquWFIw2Mr5Yg9sUzOtfqnt4j8_LIN2-wi-h8qMDJ-B32KRQBhlRLDfQzKbJSa9l89dmOtgKWtKbf1t1u9FEKSxGSxzwjGQBluM4x_pKxKgWdgKZ-TFALlQr4Ifi36bEXiRwJOYlWSf6Qa6x5pWpUC_l5NgguoTcHMFmIv6SShXSMl15IFCUpoL1nu4wvyHzYmraFFScv6Hhcfmy8CLGntJTy1jcIN-VqsvIp3pGu" alt="Lamu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-deep-navy via-deep-navy/80 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <h3 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">Lamu</h3>
+                <p class="text-body-sm text-light-on-primary/90" data-design-text-token="body-sm">21 boats · 16 guides</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Role Portals -->
+      <section id="roles" class="py-12 lg:py-16 bg-light-surface border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-6">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Choose Your PwaniEco Portal</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <a href="../tourist-dashboard/TouristDashboard.html" class="p-5 rounded-lg border border-light-outline-variant hover:border-light-primary flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tourist Dashboard</h3>
+                <p class="text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">View QR passes, WhatsApp links, and AI trip matches.</p>
+              </div>
+              <span class="text-label-md text-light-primary" data-design-text-token="label-md">Open Tourist View →</span>
+            </a>
+            <a href="../provider-dashboard/ProviderDashboard.html" class="p-5 rounded-lg border border-light-outline-variant hover:border-light-primary flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Provider Portal (Captains &amp; Guides)</h3>
+                <p class="text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Accept AI dispatch alerts and track M-Pesa payouts.</p>
+              </div>
+              <span class="text-label-md text-light-primary" data-design-text-token="label-md">Open Provider Portal →</span>
+            </a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="p-5 rounded-lg border border-light-outline-variant hover:border-light-primary flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Admin AI Operations</h3>
+                <p class="text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Monitor Green/Yellow/Red heatmaps and verifications.</p>
+              </div>
+              <span class="text-label-md text-light-primary" data-design-text-token="label-md">Open Admin Ops →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pre-Footer CTA -->
+      <section aria-labelledby="prefooter-heading" class="relative bg-ocean-blue overflow-hidden border-t border-light-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZj6oAI8UPLcdWX_-JqqrUNG9VY3ROvIvFdm8buWjdf9oIRY-p6tRDRcdiC9DvLhZm70V-peaM_u6QZsiT-pVP0guegctJW3mEdUp-5GSDAy79iGEgEyx1TuVqHXpJbM59Nc6tmulOjgZWPdAi8W7MY191h8KrnRtRKLS6G9nIUKlpPlwlRQfovAj3jAyf9L7qb4jxTVaxcLIkqzZWgYqm6xRaz4TtgPZcpmrLV7aWXBWWIQ" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20">
+        <div class="absolute inset-0 bg-gradient-to-r from-deep-navy/95 via-ocean-blue/90 to-deep-navy/95"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 lg:px-6 py-16 text-center flex flex-col items-center gap-4">
+          <h2 id="prefooter-heading" class="font-headline text-display-md-mobile lg:text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">
+            Ready to Explore the Kenyan Coast?
+          </h2>
+          <p class="text-body-lg text-light-on-primary/85 max-w-xl" data-design-text-token="body-lg">
+            Discover unforgettable boat experiences and connect with local guides who know the coast best.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a href="../boat-discovery/BoatDiscovery.html" class="px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary hover:bg-turquoise hover:text-on-turquoise text-label-lg" data-design-text-token="label-lg">Explore Boats</a>
+            <a href="../guide-discovery/GuideDiscovery.html" class="px-6 py-3.5 rounded-md bg-light-surface text-deep-navy hover:bg-light-turquoise text-label-lg" data-design-text-token="label-lg">Find a Tour Guide</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PwaniExplore / PwaniEco Footer -->
+    <footer class="bg-deep-navy text-light-on-primary pt-12 pb-8">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-light-on-primary/15">
+          <div>
+            <span class="font-headline text-headline-sm text-light-on-primary block mb-3" data-design-text-token="headline-sm">PwaniEco</span>
+            <p class="text-body-md text-light-on-primary/75 max-w-xs" data-design-text-token="body-md">
+              Discover the beauty of the Kenyan Coast. Book unique boat experiences and explore unforgettable destinations with trusted local guides.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-title text-title-sm text-light-on-primary mb-3" data-design-text-token="title-sm">Explore</h3>
+            <ul class="flex flex-col gap-2 text-body-md text-light-on-primary/75">
+              <li><a href="../boat-discovery/BoatDiscovery.html" class="hover:text-turquoise">Explore Boats</a></li>
+              <li><a href="../guide-discovery/GuideDiscovery.html" class="hover:text-turquoise">Find a Tour Guide</a></li>
+              <li><a href="../homepage/Homepage.html" class="hover:text-turquoise">Marketplace</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-title text-title-sm text-light-on-primary mb-3" data-design-text-token="title-sm">Popular Destinations</h3>
+            <ul class="flex flex-col gap-2 text-body-md text-light-on-primary/75">
+              <li><a href="../boat-discovery/BoatDiscovery.html" class="hover:text-turquoise">Mombasa &amp; Diani</a></li>
+              <li><a href="../boat-discovery/BoatDiscovery.html" class="hover:text-turquoise">Watamu &amp; Kilifi</a></li>
+              <li><a href="../boat-discovery/BoatDiscovery.html" class="hover:text-turquoise">Lamu Archipelago</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-title text-title-sm text-light-on-primary mb-3" data-design-text-token="title-sm">Portals &amp; Support</h3>
+            <ul class="flex flex-col gap-2 text-body-md text-light-on-primary/75">
+              <li><a href="../tourist-dashboard/TouristDashboard.html" class="hover:text-turquoise">Tourist Dashboard</a></li>
+              <li><a href="../provider-dashboard/ProviderDashboard.html" class="hover:text-turquoise">Provider Portal</a></li>
+              <li><a href="../admin-dashboard/AdminDashboard.html" class="hover:text-turquoise">Admin AI Ops</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm text-light-on-primary/75">
+          <span>© 2026 PwaniEco &amp; PwaniExplore. All rights reserved.</span>
+          <span>Privacy Policy · Terms of Service · Cookie Policy</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

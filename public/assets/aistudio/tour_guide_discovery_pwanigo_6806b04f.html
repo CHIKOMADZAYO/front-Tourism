@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find a Tour Guide — PwaniGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ocean-blue': '#073B50',
+        'deep-navy': '#062F42',
+        'turquoise': '#00A6A6',
+        'on-turquoise': '#002020',
+        'light-turquoise': '#E7F5F5',
+        'sand': '#F5EFE4',
+        'charcoal': '#25313B',
+        'soft-grey': '#F4F6F7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#25313B',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#F4F6F7',
+        'light-on-surface-variant': '#54606B',
+        'light-outline': '#86929E',
+        'light-outline-variant': '#DDE3E9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fira Sans"', 'sans-serif'],
+        'headline': ['"Fira Sans"', 'sans-serif'],
+        'title': ['"Fira Sans"', 'sans-serif'],
+        'body': ['"Fira Sans"', 'sans-serif'],
+        'label': ['"Fira Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../homepage/Homepage.html" class="flex items-center gap-2.5 shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1D4ED8"></rect>
+            <path d="M16 6L23 20H16V6Z" fill="#FFFFFF"></path>
+            <path d="M15 9L9 20H15V9Z" fill="#DBEAFE"></path>
+            <path d="M6 22.5C8.5 24 11.5 24 14 22.5C16.5 21 19.5 21 22 22.5C23.5 23.4 25 23.6 26 23.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight" data-design-text-token="headline-sm">PwaniGo</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-5">
+          <a href="../homepage/Homepage.html" class="text-label-lg text-light-on-surface-variant whitespace-nowrap hover:text-light-primary" data-design-text-token="label-lg">Home</a>
+          <a href="../boat-discovery/BoatDiscovery.html" class="text-label-lg text-light-on-surface-variant whitespace-nowrap hover:text-light-primary" data-design-text-token="label-lg">Explore Boats</a>
+          <a href="../guide-discovery/GuideDiscovery.html" class="text-label-lg text-light-primary whitespace-nowrap" data-design-text-token="label-lg">Find a Guide</a>
+          <a href="../homepage/Homepage.html#destinations" class="text-label-lg text-light-on-surface-variant whitespace-nowrap hover:text-light-primary" data-design-text-token="label-lg">Destinations</a>
+          <a href="../homepage/Homepage.html#how-it-works" class="text-label-lg text-light-on-surface-variant whitespace-nowrap hover:text-light-primary" data-design-text-token="label-lg">About Us</a>
+          <a href="#footer-contact" class="text-label-lg text-light-on-surface-variant whitespace-nowrap hover:text-light-primary" data-design-text-token="label-lg">Contact</a>
+          <a href="../homepage/Homepage.html#become-provider" class="text-label-lg text-light-secondary whitespace-nowrap hover:text-light-primary" data-design-text-token="label-lg">Become a Provider</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+          <a href="../booking-flow/BookingFlow.html" class="px-4 py-2 rounded-md text-label-lg text-light-primary hover:bg-light-secondary-container" data-design-text-token="label-lg">Login</a>
+          <a href="../booking-flow/BookingFlow.html" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-lg" data-design-text-token="label-lg">Sign Up</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface">
+      <section class="border-b border-light-outline-variant py-8 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col gap-5">
+          <div>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm text-light-on-surface-variant mb-2">
+              <a href="../homepage/Homepage.html" class="hover:text-light-primary">Home</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-light-on-surface">Find a Tour Guide</span>
+            </nav>
+            <h1 class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface" data-design-text-token="display-md">
+              Local Coastal Tour Guides
+            </h1>
+            <p class="text-body-lg text-light-on-surface-variant mt-1" data-design-text-token="body-lg">
+              Book verified Swahili historians, food guides, and nature specialists across Mombasa, Diani, Watamu, Kilifi, and Lamu.
+            </p>
+          </div>
+
+          <form id="guide-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+            <div class="lg:col-span-5">
+              <label for="guide-keyword" class="block text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Search guide, language, or tour</label>
+              <input id="guide-keyword" type="search" placeholder="e.g. Old Town, Swahili Food, French..." class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+            </div>
+            <div class="lg:col-span-4">
+              <label for="guide-dest" class="block text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Destination</label>
+              <select id="guide-dest" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+                <option value="all">All Coastal Destinations</option>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Watamu">Watamu</option>
+                <option value="Lamu">Lamu</option>
+                <option value="Diani">Diani</option>
+              </select>
+            </div>
+            <div class="lg:col-span-3">
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-lg transition-colors" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                <span>Find Guides</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="py-8 lg:py-10 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Filter Sidebar -->
+          <aside class="lg:col-span-3 bg-light-surface rounded-lg border border-light-outline-variant p-5 flex flex-col gap-6">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Filters</h2>
+              <button id="guide-reset-btn" type="button" class="text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Reset</button>
+            </div>
+
+            <div>
+              <h3 class="font-title text-title-sm text-light-on-surface mb-2.5" data-design-text-token="title-sm">Tour Speciality</h3>
+              <div class="flex flex-col gap-2">
+                <label class="flex items-center gap-2 text-body-md text-light-on-surface cursor-pointer">
+                  <input type="checkbox" value="Historical" class="g-spec rounded border-light-outline-variant text-light-primary">
+                  <span>Historical &amp; Heritage</span>
+                </label>
+                <label class="flex items-center gap-2 text-body-md text-light-on-surface cursor-pointer">
+                  <input type="checkbox" value="Food" class="g-spec rounded border-light-outline-variant text-light-primary">
+                  <span>Swahili Food Tours</span>
+                </label>
+                <label class="flex items-center gap-2 text-body-md text-light-on-surface cursor-pointer">
+                  <input type="checkbox" value="Nature" class="g-spec rounded border-light-outline-variant text-light-primary">
+                  <span>Nature &amp; Mangroves</span>
+                </label>
+                <label class="flex items-center gap-2 text-body-md text-light-on-surface cursor-pointer">
+                  <input type="checkbox" value="Cultural" class="g-spec rounded border-light-outline-variant text-light-primary">
+                  <span>Cultural &amp; Community</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-light-outline-variant">
+              <label for="guide-lang" class="block font-title text-title-sm text-light-on-surface mb-2" data-design-text-token="title-sm">Languages</label>
+              <select id="guide-lang" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+                <option value="all">Any Language</option>
+                <option value="English">English</option>
+                <option value="Swahili">Swahili</option>
+                <option value="French">French</option>
+                <option value="Italian">Italian</option>
+                <option value="Arabic">Arabic</option>
+              </select>
+            </div>
+
+            <div class="pt-4 border-t border-light-outline-variant">
+              <label for="guide-exp" class="block font-title text-title-sm text-light-on-surface mb-2" data-design-text-token="title-sm">Experience</label>
+              <select id="guide-exp" class="w-full rounded-md border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary">
+                <option value="0">Any experience</option>
+                <option value="5">5+ years</option>
+                <option value="8">8+ years</option>
+              </select>
+            </div>
+          </aside>
+
+          <!-- Guides Grid -->
+          <div class="lg:col-span-9 flex flex-col gap-6">
+            <p id="guide-count" class="text-body-md text-light-on-surface-variant pb-4 border-b border-light-outline-variant" data-design-text-token="body-md">
+              Showing 4 verified local tour guides
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              <article data-dest="Mombasa" data-spec="Historical Food" data-lang="English Swahili French" data-yrs="8" class="guide-item bg-light-surface rounded-lg border border-light-outline-variant p-5 flex flex-col justify-between gap-4 shadow-sm">
+                <div class="flex flex-col gap-4">
+                  <header class="flex items-start gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1imgWHwU0i189d_-Lu8j5hA0jIquTHcLk1ZdmdMRBMuwCWLEePt3yithqUqdB_mMUi6Ej9PzfrZfMbYsW1YTEAgUpvSNjWXaGpYAf8y0wQ7ys2rGg10m5c8z30RNyaWW448-jELugD-YfzU9R-V0ulZgwPY0Q_VrD2Ixw0M92IfyXM_s4iDC-4VQucilU1fX8zPKs7G21y7DBvfyqa1iA_uOAc-RWrJvrZT41zbl71WO4fjs" alt="Amina Hassan" class="w-16 h-16 rounded-full object-cover shrink-0 border border-light-outline-variant">
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Amina Hassan</h3>
+                        <span class="material-symbols-outlined text-light-primary text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verified guide">verified</span>
+                      </div>
+                      <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mombasa Old Town · 8 yrs experience</p>
+                      <span class="text-label-md text-light-on-surface tabular-nums mt-1 inline-block" data-design-text-token="label-md">★ 4.9 (142 reviews)</span>
+                    </div>
+                  </header>
+                  <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Languages: English, Swahili, French. Fort Jesus heritage walks, Old Town spice alleys, and coastal street-food tastings.
+                  </p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+                  <div>
+                    <span class="text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">From</span>
+                    <span class="font-title text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">KES 3,200</span>
+                  </div>
+                  <a href="../guide-profile/GuideProfile.html" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-md transition-colors" data-design-text-token="label-md">
+                    View Profile
+                  </a>
+                </footer>
+              </article>
+
+              <article data-dest="Watamu" data-spec="Nature Cultural" data-lang="English Swahili Italian" data-yrs="11" class="guide-item bg-light-surface rounded-lg border border-light-outline-variant p-5 flex flex-col justify-between gap-4 shadow-sm">
+                <div class="flex flex-col gap-4">
+                  <header class="flex items-start gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXe5bVT9Hn8lOrlLicNzvWVIAu5Tp28EEdU25hSpxvVWxSfoOktfm48exQ__taVfQ5FgT2lnrMxsU-wCUoI-SBH0xATiH1nqed4TSFAZqhzktIkXF8wkQnKb4Fs23l_3zQgWl144Xma0SJGr89Uf8PpBsFBMId5hdKdMOFTWNGqdLNfdFkP35rIg3rNKxAStF3j6w9G9n1cyQ6AbYbSatHAGf6lWCZa7UhC906zNXgA-mS" alt="Juma Charo" class="w-16 h-16 rounded-full object-cover shrink-0 border border-light-outline-variant">
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Juma Charo</h3>
+                        <span class="material-symbols-outlined text-light-primary text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verified guide">verified</span>
+                      </div>
+                      <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Watamu &amp; Mida Creek · 11 yrs experience</p>
+                      <span class="text-label-md text-light-on-surface tabular-nums mt-1 inline-block" data-design-text-token="label-md">★ 4.9 (98 reviews)</span>
+                    </div>
+                  </header>
+                  <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Languages: English, Swahili, Italian. Eco-certified walks across Mida Creek mangroves, Gede Ruins, and Arabuko Sokoke.
+                  </p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+                  <div>
+                    <span class="text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">From</span>
+                    <span class="font-title text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">KES 2,800</span>
+                  </div>
+                  <a href="../guide-profile/GuideProfile.html" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-md transition-colors" data-design-text-token="label-md">
+                    View Profile
+                  </a>
+                </footer>
+              </article>
+
+              <article data-dest="Lamu" data-spec="Historical Cultural" data-lang="English Swahili Arabic" data-yrs="9" class="guide-item bg-light-surface rounded-lg border border-light-outline-variant p-5 flex flex-col justify-between gap-4 shadow-sm">
+                <div class="flex flex-col gap-4">
+                  <header class="flex items-start gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPnYLdY6goMUaeWmoCDBYXTLt9CRxzhdXfexF9EOn0Z1Tpj8qJdn7VtKPQelmfQdcF_PsHfQuAob3WYJLFwZygBSzZQROtQ6DnNMU4oOW-QmkPWBZmK1t4fLmoLESUylOuWbROBPcjBepsc6SRAvX7hOlBtufulZTbyB9DfuGtY6DMSPlGNB3d580tQYDHbBClWn8spT1hFiM1QJhzhBYc0Ij_Dv2dee3rb-SSKl_TFAC5os1p" alt="Fatuma Omar" class="w-16 h-16 rounded-full object-cover shrink-0 border border-light-outline-variant">
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Fatuma Omar</h3>
+                        <span class="material-symbols-outlined text-light-primary text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verified guide">verified</span>
+                      </div>
+                      <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Lamu Old Town · 9 yrs experience</p>
+                      <span class="text-label-md text-light-on-surface tabular-nums mt-1 inline-block" data-design-text-token="label-md">★ 5.0 (76 reviews)</span>
+                    </div>
+                  </header>
+                  <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Languages: English, Swahili, Arabic. UNESCO Old Town architecture walks, Swahili home-cooking, and artisan workshops.
+                  </p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+                  <div>
+                    <span class="text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">From</span>
+                    <span class="font-title text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">KES 3,500</span>
+                  </div>
+                  <a href="../guide-profile/GuideProfile.html" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-md transition-colors" data-design-text-token="label-md">
+                    View Profile
+                  </a>
+                </footer>
+              </article>
+
+              <article data-dest="Diani" data-spec="Nature Cultural Food" data-lang="English Swahili" data-yrs="6" class="guide-item bg-light-surface rounded-lg border border-light-outline-variant p-5 flex flex-col justify-between gap-4 shadow-sm">
+                <div class="flex flex-col gap-4">
+                  <header class="flex items-start gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXe5bVT9Hn8lOrlLicNzvWVIAu5Tp28EEdU25hSpxvVWxSfoOktfm48exQ__taVfQ5FgT2lnrMxsU-wCUoI-SBH0xATiH1nqed4TSFAZqhzktIkXF8wkQnKb4Fs23l_3zQgWl144Xma0SJGr89Uf8PpBsFBMId5hdKdMOFTWNGqdLNfdFkP35rIg3rNKxAStF3j6w9G9n1cyQ6AbYbSatHAGf6lWCZa7UhC906zNXgA-mS" alt="Hassan Mwinyi" class="w-16 h-16 rounded-full object-cover shrink-0 border border-light-outline-variant">
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Hassan Mwinyi</h3>
+                        <span class="material-symbols-outlined text-light-primary text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verified guide">verified</span>
+                      </div>
+                      <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Diani &amp; Kaya Kinondo · 6 yrs experience</p>
+                      <span class="text-label-md text-light-on-surface tabular-nums mt-1 inline-block" data-design-text-token="label-md">★ 4.8 (61 reviews)</span>
+                    </div>
+                  </header>
+                  <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Languages: English, Swahili. Sacred Kaya Kinondo coastal forest walks, village cultural visits, and local lunch hosts.
+                  </p>
+                </div>
+                <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+                  <div>
+                    <span class="text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">From</span>
+                    <span class="font-title text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">KES 2,900</span>
+                  </div>
+                  <a href="../guide-profile/GuideProfile.html" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container text-label-md transition-colors" data-design-text-token="label-md">
+                    View Profile
+                  </a>
+                </footer>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Pre-Footer CTA Section -->
+    <section aria-labelledby="prefooter-heading" class="relative bg-ocean-blue overflow-hidden border-t border-light-outline-variant">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZj6oAI8UPLcdWX_-JqqrUNG9VY3ROvIvFdm8buWjdf9oIRY-p6tRDRcdiC9DvLhZm70V-peaM_u6QZsiT-pVP0guegctJW3mEdUp-5GSDAy79iGEgEyx1TuVqHXpJbM59Nc6tmulOjgZWPdAi8W7MY191h8KrnRtRKLS6G9nIUKlpPlwlRQfovAj3jAyf9L7qb4jxTVaxcLIkqzZWgYqm6xRaz4TtgPZcpmrLV7aWXBWWIQ" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20">
+      <div class="absolute inset-0 bg-gradient-to-r from-deep-navy/95 via-ocean-blue/90 to-deep-navy/95"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 lg:px-6 py-16 lg:py-20">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-turquoise/20 border border-turquoise/40 text-light-turquoise text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-turquoise text-title-sm" aria-hidden="true">sailing</span>
+            Kenyan Coast Experiences
+          </span>
+          <h2 id="prefooter-heading" class="font-headline text-display-md-mobile lg:text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">
+            Ready to Explore the Kenyan Coast?
+          </h2>
+          <p class="text-body-lg text-light-on-primary/85 max-w-xl text-pretty" data-design-text-token="body-lg">
+            Discover unforgettable boat experiences and connect with local guides who know the coast best.
+          </p>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto pt-2">
+            <a href="../boat-discovery/BoatDiscovery.html" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary hover:bg-turquoise hover:text-on-turquoise text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_boat</span>
+              Explore Boats
+            </a>
+            <a href="../guide-discovery/GuideDiscovery.html" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-surface text-deep-navy hover:bg-light-turquoise text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+              Find a Tour Guide
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Footer -->
+    <footer id="footer-contact" class="bg-deep-navy text-light-on-primary pt-14 lg:pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+          <div class="flex flex-col gap-4">
+            <a href="../homepage/Homepage.html" class="inline-flex items-center gap-2.5 self-start">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="#00A6A6"></rect>
+                <path d="M16 6L23 20H16V6Z" fill="#FFFFFF"></path>
+                <path d="M15 9L9 20H15V9Z" fill="#E7F5F5"></path>
+                <path d="M6 22.5C8.5 24 11.5 24 14 22.5C16.5 21 19.5 21 22 22.5C23.5 23.4 25 23.6 26 23.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span class="font-headline text-headline-sm text-light-on-primary tracking-tight" data-design-text-token="headline-sm">PwaniExplore</span>
+            </a>
+            <p class="text-body-md text-light-on-primary/75 max-w-xs" data-design-text-token="body-md">
+              Discover the beauty of the Kenyan Coast. Book unique boat experiences and explore unforgettable destinations with trusted local guides.
+            </p>
+            <div class="flex items-center gap-3 pt-1" aria-label="Social media links">
+              <a href="#footer-contact" aria-label="Instagram" class="w-9 h-9 rounded-full border border-light-on-primary/20 flex items-center justify-center text-light-on-primary/75 hover:text-turquoise hover:border-turquoise transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+              <a href="#footer-contact" aria-label="Facebook" class="w-9 h-9 rounded-full border border-light-on-primary/20 flex items-center justify-center text-light-on-primary/75 hover:text-turquoise hover:border-turquoise transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+              <a href="#footer-contact" aria-label="YouTube" class="w-9 h-9 rounded-full border border-light-on-primary/20 flex items-center justify-center text-light-on-primary/75 hover:text-turquoise hover:border-turquoise transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              </a>
+              <a href="#footer-contact" aria-label="TikTok" class="w-9 h-9 rounded-full border border-light-on-primary/20 flex items-center justify-center text-light-on-primary/75 hover:text-turquoise hover:border-turquoise transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-title text-title-sm text-light-on-primary mb-4" data-design-text-token="title-sm">Explore</h3>
+            <ul class="flex flex-col gap-2.5 text-body-md text-light-on-primary/75">
+              <li><a href="../boat-discovery/BoatDiscovery.html" class="hover:text-turquoise transition-colors">Explore Boats</a></li>
+              <li><a href="../guide-discovery/GuideDiscovery.html" class="hover:text-turquoise transition-colors">Find a Tour Guide</a></li>
+              <li><a href="../homepage/Homepage.html#categories" class="hover:text-turquoise transition-colors">Tour Experiences</a></li>
+              <li><a href="../homepage/Homepage.html#destinations" class="hover:text-turquoise transition-colors">Popular Destinations</a></li>
+              <li><a href="../homepage/Homepage.html#how-it-works" class="hover:text-turquoise transition-colors">How It Works</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-title text-title-sm text-light-on-primary mb-4" data-design-text-token="title-sm">Popular Destinations</h3>
+            <ul class="flex flex-col gap-2.5 text-body-md text-light-on-primary/75">
+              <li><a href="../boat-discovery/BoatDiscovery.html?dest=Mombasa" class="hover:text-turquoise transition-colors">Mombasa</a></li>
+              <li><a href="../boat-discovery/BoatDiscovery.html?dest=Diani" class="hover:text-turquoise transition-colors">Diani</a></li>
+              <li><a href="../boat-discovery/BoatDiscovery.html?dest=Watamu" class="hover:text-turquoise transition-colors">Watamu</a></li>
+              <li><a href="../boat-discovery/BoatDiscovery.html?dest=Kilifi" class="hover:text-turquoise transition-colors">Kilifi</a></li>
+              <li><a href="../boat-discovery/BoatDiscovery.html?dest=Lamu" class="hover:text-turquoise transition-colors">Lamu</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-title text-title-sm text-light-on-primary mb-4" data-design-text-token="title-sm">For Providers &amp; Support</h3>
+            <ul class="flex flex-col gap-2.5 text-body-md text-light-on-primary/75">
+              <li><a href="../auth-onboarding/SignUpRoleSelection.html" class="hover:text-turquoise transition-colors">Become a Boat Operator</a></li>
+              <li><a href="../auth-onboarding/SignUpRoleSelection.html" class="hover:text-turquoise transition-colors">Become a Tour Guide</a></li>
+              <li><a href="../provider-dashboard/ProviderDashboard.html" class="hover:text-turquoise transition-colors">Provider Login</a></li>
+              <li><a href="../homepage/Homepage.html#how-it-works" class="hover:text-turquoise transition-colors">Help Centre</a></li>
+              <li><a href="../homepage/Homepage.html#how-it-works" class="hover:text-turquoise transition-colors">FAQs</a></li>
+              <li><a href="#footer-contact" class="hover:text-turquoise transition-colors">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="py-8 border-t border-light-on-primary/15 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-md">
+            <h3 class="font-title text-title-lg text-light-on-primary mb-1" data-design-text-token="title-lg">Get Coastal Inspiration</h3>
+            <p class="text-body-md text-light-on-primary/75" data-design-text-token="body-md">Discover new experiences, destinations, and exclusive updates from the Kenyan Coast.</p>
+          </div>
+          <div class="w-full lg:max-w-md">
+            <form class="flex flex-col sm:flex-row gap-2.5">
+              <label for="gd-newsletter-email" class="sr-only">Email address</label>
+              <input id="gd-newsletter-email" type="email" placeholder="Enter your email address" class="flex-1 px-4 py-3 rounded-md bg-ocean-blue border border-light-on-primary/25 text-light-on-primary placeholder:text-light-on-primary/75 text-body-md focus:outline-none focus:border-turquoise focus:ring-2 focus:ring-turquoise/40">
+              <button type="submit" class="px-5 py-3 rounded-md bg-turquoise text-on-turquoise hover:bg-light-turquoise text-label-lg whitespace-nowrap transition-colors" data-design-text-token="label-lg">Subscribe</button>
+            </form>
+            <p class="text-body-sm text-light-on-primary/75 mt-2" data-design-text-token="body-sm">We respect your privacy. Unsubscribe at any time.</p>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-light-on-primary/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm text-light-on-primary/75">
+          <span>© 2026 PwaniExplore. All rights reserved.</span>
+          <div class="flex flex-wrap items-center justify-center gap-6">
+            <a href="#footer-contact" class="hover:text-turquoise transition-colors">Privacy Policy</a>
+            <a href="#footer-contact" class="hover:text-turquoise transition-colors">Terms of Service</a>
+            <a href="#footer-contact" class="hover:text-turquoise transition-colors">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const items = Array.from(document.querySelectorAll('.guide-item'));
+      const countEl = document.getElementById('guide-count');
+
+      function filterGuides() {
+        const kw = (document.getElementById('guide-keyword').value || '').toLowerCase();
+        const dest = document.getElementById('guide-dest').value;
+        const lang = document.getElementById('guide-lang').value;
+        const minYrs = Number(document.getElementById('guide-exp').value);
+        const specs = Array.from(document.querySelectorAll('.g-spec:checked')).map(function (c) { return c.value; });
+
+        let visible = 0;
+        items.forEach(function (el) {
+          const text = el.textContent.toLowerCase();
+          const d = el.getAttribute('data-dest');
+          const l = el.getAttribute('data-lang');
+          const y = Number(el.getAttribute('data-yrs'));
+          const sp = el.getAttribute('data-spec');
+
+          const ok = (!kw || text.includes(kw)) &&
+            (dest === 'all' || d === dest) &&
+            (lang === 'all' || l.includes(lang)) &&
+            (y >= minYrs) &&
+            (specs.length === 0 || specs.some(function (s) { return sp.includes(s); }));
+
+          el.classList.toggle('hidden', !ok);
+          if (ok) visible += 1;
+        });
+
+        countEl.textContent = 'Showing ' + visible + ' verified local tour guide' + (visible === 1 ? '' : 's');
+      }
+
+      document.getElementById('guide-search-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        filterGuides();
+      });
+      ['guide-dest', 'guide-lang', 'guide-exp'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', filterGuides);
+      });
+      document.querySelectorAll('.g-spec').forEach(function (cb) {
+        cb.addEventListener('change', filterGuides);
+      });
+      document.getElementById('guide-reset-btn').addEventListener('click', function () {
+        document.getElementById('guide-keyword').value = '';
+        document.getElementById('guide-dest').value = 'all';
+        document.getElementById('guide-lang').value = 'all';
+        document.getElementById('guide-exp').value = '0';
+        document.querySelectorAll('.g-spec').forEach(function (cb) { cb.checked = false; });
+        filterGuides();
+      });
+    })();
+  </script>
+
+
+</body></html>

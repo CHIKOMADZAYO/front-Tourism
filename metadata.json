@@ -1,0 +1,8 @@
+{
+  "name": "PwaniEco",
+  "description": "Kenyan Coast boat charter and licensed local tour guide marketplace with smart AI matching, M-Pesa community splits, WhatsApp coordination, and QR jetty check-in.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
