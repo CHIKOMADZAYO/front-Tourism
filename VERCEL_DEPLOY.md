@@ -30,11 +30,15 @@ vercel --prod                                        # production deploy
 
 ## After deploying — allow the new origin on the backend
 
-The Django API sits behind CORS (`CORS_ALLOWED_ORIGINS = False` allow-all), so
-the browser will block API calls until the Vercel origin is registered on
-Render. In the Render dashboard for `back-tourism`, set:
+The Django API sits behind CORS (`CORS_ALLOW_ALL_ORIGINS = False`), so the
+browser blocks API calls from any origin that is not allowlisted.
+The production frontend origin `https://front-tourism-lake.vercel.app` is
+already in the backend's default `CORS_ALLOWED_ORIGINS` /
+`CSRF_TRUSTED_ORIGINS` in `settings.py` (and in both `render.yaml`
+blueprints), so no dashboard change is needed for it. If you add a custom
+domain or use `APP_URL` on Render, add that origin too:
 
-- `APP_URL` = `https://<your-project>.vercel.app` (no trailing slash)
+- `APP_URL` = `https://front-tourism-lake.vercel.app` (no trailing slash)
   — `settings.py` automatically adds `APP_URL` to both `CORS_ALLOWED_ORIGINS`
   and `CSRF_TRUSTED_ORIGINS`.
 - Optionally `CORS_ALLOWED_ORIGINS` / `CSRF_TRUSTED_ORIGINS` with the same
