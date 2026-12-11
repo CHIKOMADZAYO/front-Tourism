@@ -184,6 +184,7 @@ export default function App() {
     setSessionUser({ user, name: `${user.first_name} ${user.last_name}`.trim() || user.username, role: user.role, phone: user.phone_number, email: user.email });
     setAuthReady(true);
     setDataError('');
+    if (user.role === 'TOURIST') setActivePage('tourist-dashboard');
     if (user.role === 'ADMIN') {
       Promise.all([api.heatmap(), api.adminUsers(), api.adminStats(), api.adminVerificationAudit()])
         .then(([rawHeat, rawUsers, stats, audit]) => {
