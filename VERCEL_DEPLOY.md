@@ -12,7 +12,7 @@ needs only two things: the **Root Directory** and one **environment variable**.
 3. Under **Root Directory**, select `frontend`. Framework should auto-detect
    as **Vite** from `vercel.json`; leave build/output settings as-is.
 4. Under **Environment Variables**, add (Production + Preview):
-   - `VITE_API_BASE_URL` = `https://pwanieco-api.onrender.com/api`
+   - `VITE_API_BASE_URL` = `https://back-tourism.onrender.com/api`
      (replace with your actual Render service URL if it differs)
 5. Click **Deploy**. Vite env vars are baked in at build time, so after
    changing `VITE_API_BASE_URL` you must redeploy for it to take effect.
@@ -32,7 +32,7 @@ vercel --prod                                        # production deploy
 
 The Django API sits behind CORS (`CORS_ALLOWED_ORIGINS = False` allow-all), so
 the browser will block API calls until the Vercel origin is registered on
-Render. In the Render dashboard for `pwanieco-api`, set:
+Render. In the Render dashboard for `back-tourism`, set:
 
 - `APP_URL` = `https://<your-project>.vercel.app` (no trailing slash)
   — `settings.py` automatically adds `APP_URL` to both `CORS_ALLOWED_ORIGINS`
