@@ -109,99 +109,54 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
   };
 
   return (
-    <div className="bg-white py-4 py-lg-5">
+    <div className="pw-auth-page py-4 py-lg-5">
       <div className="container" style={{ maxWidth: '1120px' }}>
-        <div className="row g-4 align-items-start">
+        <div className="pw-auth-shell row g-0 align-items-stretch">
           {/* Left Context Panel */}
-          <aside className="col-12 col-lg-5 d-flex flex-column gap-4">
-            <div className="position-relative rounded-4 overflow-hidden border" style={{ aspectRatio: '16 / 10' }}>
+          <aside className="pw-auth-visual col-12 col-lg-5 position-relative overflow-hidden">
+            <div className="pw-auth-image position-absolute top-0 start-0 w-100 h-100">
               <CoastalImage
                 src={IMAGES.heroDhow}
                 alt="Traditional Kenyan Coast dhow sailing off Diani"
                 className="w-100 h-100 object-fit-cover"
                 fallbackTitle="PwaniEco Onboarding"
               />
-              <div
-                className="position-absolute top-0 start-0 w-100 h-100"
-                style={{
-                  background: 'linear-gradient(180deg, rgba(6,47,66,0.18) 0%, rgba(6,47,66,0.88) 100%)',
-                }}
-              />
-              <div className="position-absolute bottom-0 start-0 end-0 p-3 text-white">
-                <p className="small mb-1" style={{ color: 'rgba(255,255,255,0.88)' }}>
-                  PwaniEco Onboarding
-                </p>
-                <h2 className="h5 fw-bold mb-0">One Account for Every Coastal Journey</h2>
-              </div>
             </div>
-
-            <div className="pw-card p-4">
-              <h3 className="h6 fw-bold mb-3">How Registration Works</h3>
-              <ol className="list-unstyled d-flex flex-column gap-3 small text-secondary mb-0">
-                <li className="d-flex align-items-start gap-2">
-                  <span
-                    className="rounded-circle d-inline-flex align-items-center justify-content-center fw-semibold text-white flex-shrink-0"
-                    style={{ width: '24px', height: '24px', backgroundColor: '#1D4ED8', fontSize: '0.75rem' }}
-                  >
-                    1
-                  </span>
-                  <span>Select your role: Tourist, Tour Guide, or Boat Captain.</span>
-                </li>
-                <li className="d-flex align-items-start gap-2">
-                  <span
-                    className="rounded-circle d-inline-flex align-items-center justify-content-center fw-semibold flex-shrink-0"
-                    style={{
-                      width: '24px',
-                      height: '24px',
-                      backgroundColor: '#DBEAFE',
-                      color: '#1E3A8A',
-                      fontSize: '0.75rem',
-                    }}
-                  >
-                    2
-                  </span>
-                  <span>Verify your M-Pesa &amp; WhatsApp number for bookings and wa.me coordination.</span>
-                </li>
-                <li className="d-flex align-items-start gap-2">
-                  <span
-                    className="rounded-circle d-inline-flex align-items-center justify-content-center fw-semibold flex-shrink-0"
-                    style={{
-                      width: '24px',
-                      height: '24px',
-                      backgroundColor: '#DBEAFE',
-                      color: '#1E3A8A',
-                      fontSize: '0.75rem',
-                    }}
-                  >
-                    3
-                  </span>
-                  <span>Providers upload TRA guiding credentials or KMA vessel safety permits for Admin verification.</span>
-                </li>
-              </ol>
+            <div className="pw-auth-visual-copy">
+              <div className="pw-auth-brand">Pwani<span>Eco</span></div>
+              <p className="pw-auth-tagline">Your coast. Your journey.</p>
+              <div className="pw-auth-visual-bottom">
+                <span className="pw-auth-kicker">COASTAL EXPERIENCES, LOCALLY LED</span>
+                <h2>Find your kind of coast.</h2>
+                <p>Meet local guides, discover the ocean, and make more of every trip.</p>
+              </div>
             </div>
           </aside>
 
           {/* Right Auth & Role Selection Card */}
-          <section className="col-12 col-lg-7">
-            <div className="pw-card p-4 p-lg-5 d-flex flex-column gap-4">
-              <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 pb-3 border-bottom">
+          <section className="pw-auth-panel col-12 col-lg-7">
+            <div className="pw-auth-content d-flex flex-column gap-4">
+              <div className="d-flex flex-column gap-3">
+                <span className="pw-auth-kicker">YOUR PWNIECO ACCOUNT</span>
                 <div>
-                  <h1 className="h3 fw-bold mb-1">
-                    {mode === 'signup' ? 'Create Your PwaniEco Account' : 'Sign In to PwaniEco'}
+                  <h1 className="pw-auth-title mb-2">
+                    {mode === 'signup' ? 'Create account' : 'Welcome back'}
                   </h1>
-                  <p className="small text-secondary mb-0">
-                    Choose your role to unlock your tailored dashboard.
+                  <p className="pw-auth-subtitle mb-0">
+                    {mode === 'signup' ? 'Join PwaniEco and start planning your next coastal experience.' : 'Sign in to continue your coastal journey.'}
                   </p>
                 </div>
 
-                <div className="d-inline-flex p-1 rounded-3 border bg-light align-self-start">
+                <div className="pw-auth-tabs d-inline-flex p-1 rounded-3 align-self-start" role="tablist" aria-label="Account access">
                   <button
                     type="button"
                     onClick={() => {
                       setMode('signup');
                       setCompletedUser(null);
                     }}
-                    className={`btn btn-sm fw-semibold ${
+                    role="tab"
+                    aria-selected={mode === 'signup'}
+                    className={`pw-auth-tab btn btn-sm fw-semibold ${
                       mode === 'signup' ? 'btn-pw-primary' : 'btn-link text-secondary text-decoration-none'
                     }`}
                   >
@@ -213,7 +168,9 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
                       setMode('login');
                       setCompletedUser(null);
                     }}
-                    className={`btn btn-sm fw-semibold ${
+                    role="tab"
+                    aria-selected={mode === 'login'}
+                    className={`pw-auth-tab btn btn-sm fw-semibold ${
                       mode === 'login' ? 'btn-pw-primary' : 'btn-link text-secondary text-decoration-none'
                     }`}
                   >
@@ -282,7 +239,7 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
                   </div>
                 </div>
               ) : mode === 'signup' ? (
-                <form onSubmit={handleSignup} className="d-flex flex-column gap-4">
+                <form onSubmit={handleSignup} className="pw-auth-form d-flex flex-column gap-4">
                   <div>
                     <span className="small fw-semibold d-block mb-2">1. Select User Role</span>
                     <div className="row g-2">
@@ -426,7 +383,7 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
                   </button>
                 </form>
               ) : (
-                <form onSubmit={handleLogin} className="d-flex flex-column gap-3">
+                <form onSubmit={handleLogin} className="pw-auth-form d-flex flex-column gap-3">
                   <div>
                     <span className="small fw-semibold d-block mb-2">Role</span>
                     <div className="d-flex flex-wrap gap-2">
@@ -498,7 +455,7 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
                 </form>
               )}
               {showClaimForm && (
-                <form onSubmit={handleClaimAdmin} className="mt-4 border-top pt-4 d-flex flex-column gap-3">
+                <form onSubmit={handleClaimAdmin} className="pw-auth-form mt-4 border-top pt-4 d-flex flex-column gap-3">
                   <div>
                     <h3 className="h6 fw-bold mb-1">Claim the first admin account</h3>
                     <p className="small text-secondary mb-0">
