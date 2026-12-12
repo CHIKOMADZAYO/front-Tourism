@@ -1,23 +1,25 @@
-import { useEffect, useState } from 'react';
-import { Footer, Navbar, PreFooterCta } from './components/SharedUI';
-import TripChatbot from './components/TripChatbot';
-import LandingPage from './pages/LandingPage';
-import HomepageMarketplace from './pages/HomepageMarketplace';
-import BoatDiscovery from './pages/BoatDiscovery';
-import BoatDetails from './pages/BoatDetails';
-import GuideDiscovery from './pages/GuideDiscovery';
-import GuideProfile from './pages/GuideProfile';
-import BookingFlow from './pages/BookingFlow';
-import SignUpRoleSelection from './pages/SignUpRoleSelection';
-import TouristDashboard from './pages/TouristDashboard';
-import ProviderDashboard from './pages/ProviderDashboard';
-import ProviderExperiences from './pages/ProviderExperiences';
-import ProviderOnboarding from './pages/ProviderOnboarding';
-import AdminDashboard from './pages/AdminDashboard';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Footer, Navbar, PageSkeleton, PreFooterCta } from './components/SharedUI';
 import { api, clearTokens, getRevenueSplit, loadRevenueSplit, mapAdminUser, mapBooking, mapDispatch, mapHeatmap, saveTokens } from './api/client';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import FaqsPage from './pages/FaqsPage';
+
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+const HomepageMarketplace = lazy(() => import('./pages/HomepageMarketplace'));
+const BoatDiscovery = lazy(() => import('./pages/BoatDiscovery'));
+const BoatDetails = lazy(() => import('./pages/BoatDetails'));
+const GuideDiscovery = lazy(() => import('./pages/GuideDiscovery'));
+const GuideProfile = lazy(() => import('./pages/GuideProfile'));
+const BookingFlow = lazy(() => import('./pages/BookingFlow'));
+const SignUpRoleSelection = lazy(() => import('./pages/SignUpRoleSelection'));
+const TouristDashboard = lazy(() => import('./pages/TouristDashboard'));
+const ProviderDashboard = lazy(() => import('./pages/ProviderDashboard'));
+const ProviderExperiences = lazy(() => import('./pages/ProviderExperiences'));
+const ProviderOnboarding = lazy(() => import('./pages/ProviderOnboarding'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const FaqsPage = lazy(() => import('./pages/FaqsPage'));
+const TripChatbot = lazy(() => import('./components/TripChatbot'));
 
 const STORAGE_KEY = 'pwanieco_state_v1';
 
@@ -31,10 +33,137 @@ function loadStoredState() {
   }
 }
 
+const PAGE_PATHS = {
+  landing: '/',
+  homepage: '/marketplace',
+  boats: '/boats',
+  guides: '/guides',
+  booking: '/booking',
+  auth: '/auth',
+  about: '/about',
+  contact: '/contact',
+  faqs: '/faqs',
+  'tourist-dashboard': '/dashboard/tourist',
+  'provider-dashboard': '/dashboard/provider',
+  'provider-experiences': '/dashboard/provider/experiences',
+  'provider-onboarding': '/dashboard/provider/onboarding',
+  'admin-dashboard': '/dashboard/admin',
+};
+
+const PAGE_TITLES = {
+  landing: {
+    title: 'PwaniEco — Kenyan Coast Boat & Tour Guide Marketplace',
+    description: 'Kenyan Coast boat charter and licensed local tour guide marketplace with smart AI matching, M-Pesa community splits, WhatsApp coordination, and QR jetty check-in.',
+  },
+  homepage: {
+    title: 'Explore the Coast — PwaniEco Marketplace',
+    description: 'Browse verified dhow captains and licensed coastal tour guides across Mombasa, Diani, Watamu, Kilifi and Lamu.',
+  },
+  boats: {
+    title: 'Boat Charters & Dhow Tours — PwaniEco',
+    description: 'Charter verified dhows and boats on the Kenyan Coast with transparent KES pricing and M-Pesa payment.',
+  },
+  'boat-details': {
+    title: 'Boat Details — PwaniEco',
+    description: 'Vessel capacity, safety gear, jetty meeting point and transparent community revenue split.',
+  },
+  guides: {
+    title: 'Licensed Local Tour Guides — PwaniEco',
+    description: 'Book verified local guides for Old Town walks, mangrove eco-tours, snorkelling trips and more.',
+  },
+  'guide-profile': {
+    title: 'Guide Profile — PwaniEco',
+    description: 'Guide bio, specialties, languages, packages and verified booking reviews.',
+  },
+  booking: {
+    title: 'Book Your Experience — PwaniEco',
+    description: 'Confirm guests, date and time slot, then pay securely with M-Pesa and get a QR jetty check-in pass.',
+  },
+  auth: {
+    title: 'Sign In / Sign Up — PwaniEco',
+    description: 'Create a tourist, tour guide or boat captain account on the Kenyan Coast marketplace.',
+  },
+  'tourist-dashboard': {
+    title: 'Your Trips — PwaniEco',
+    description: 'Your bookings, QR check-in passes and reviews.',
+  },
+  'provider-dashboard': {
+    title: 'Provider Dashboard — PwaniEco',
+    description: 'Incoming dispatches, confirmed bookings and WhatsApp coordination for providers.',
+  },
+  'provider-experiences': {
+    title: 'Your Experiences — PwaniEco',
+    description: 'Manage your boat charters and guided experiences.',
+  },
+  'provider-onboarding': {
+    title: 'Provider Onboarding — PwaniEco',
+    description: 'Submit KYC documents and verify your profile to start receiving bookings.',
+  },
+  'admin-dashboard': {
+    title: 'Admin Dashboard — PwaniEco',
+    description: 'Demand heatmap, provider verification and platform administration.',
+  },
+  about: {
+    title: 'About PwaniEco',
+    description: 'How PwaniEco connects tourists directly with verified coastal captains and guides, with fair M-Pesa revenue splits.',
+  },
+  contact: {
+    title: 'Contact PwaniEco',
+    description: 'Questions about a booking or becoming a provider? Get in touch with the PwaniEco team.',
+  },
+  faqs: {
+    title: 'FAQs — PwaniEco',
+    description: 'M-Pesa payments, QR check-in, cancellation and safety answers for the Kenyan Coast marketplace.',
+  },
+};
+
+function pageKeyFromPath(pathname) {
+  if (pathname === '/') return 'landing';
+  if (pathname === '/marketplace') return 'homepage';
+  if (pathname.startsWith('/boats')) return pathname === '/boats' ? 'boats' : 'boat-details';
+  if (pathname.startsWith('/guides')) return pathname === '/guides' ? 'guides' : 'guide-profile';
+  if (pathname === '/booking') return 'booking';
+  if (pathname === '/auth') return 'auth';
+  if (pathname.startsWith('/dashboard/provider/experiences')) return 'provider-experiences';
+  if (pathname.startsWith('/dashboard/provider/onboarding')) return 'provider-onboarding';
+  if (pathname.startsWith('/dashboard/provider')) return 'provider-dashboard';
+  if (pathname.startsWith('/dashboard/admin')) return 'admin-dashboard';
+  if (pathname.startsWith('/dashboard')) return 'tourist-dashboard';
+  if (pathname === '/about') return 'about';
+  if (pathname === '/contact') return 'contact';
+  if (pathname === '/faqs') return 'faqs';
+  return 'landing';
+}
+
+function ProtectedRoute({ allowedRoles, authReady, hasToken, role, homePath, children }) {
+  if (!authReady) return <PageSkeleton />;
+  if (!hasToken || !allowedRoles.includes(role)) {
+    return <Navigate to={hasToken ? homePath : '/auth'} replace />;
+  }
+  return children;
+}
+
+function DashboardHome({ authReady, hasToken, homePath }) {
+  if (!authReady) return <PageSkeleton />;
+  return <Navigate to={hasToken ? homePath : '/auth'} replace />;
+}
+
+function BoatDetailsRoute({ revenueSplit, onNavigate, onBookService }) {
+  const { boatId } = useParams();
+  return <BoatDetails boatId={boatId} revenueSplit={revenueSplit} onNavigate={onNavigate} onBookService={onBookService} />;
+}
+
+function GuideProfileRoute({ onNavigate, onBookService }) {
+  const { guideId } = useParams();
+  return <GuideProfile guideId={guideId} onNavigate={onNavigate} onBookService={onBookService} />;
+}
+
 export default function App() {
   const saved = loadStoredState();
 
-  const [activePage, setActivePage] = useState('landing');
+  const navigate = useNavigate();
+  const location = useLocation();
+  const activePage = pageKeyFromPath(location.pathname);
   const [boatDestinationFilter, setBoatDestinationFilter] = useState('all');
   const [boatSearchKeyword, setBoatSearchKeyword] = useState('');
   const [guideDestinationFilter, setGuideDestinationFilter] = useState('all');
@@ -66,6 +195,10 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [dispatched]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [location.pathname]);
 
   const refreshBookings = async () => {
     const result = await api.bookings();
@@ -122,7 +255,7 @@ export default function App() {
     if (requiredRoles[page]) {
       if (!authReady) return;
       if (!window.localStorage.getItem('pwanieco_access_token') || !requiredRoles[page].includes(role)) {
-        setActivePage(window.localStorage.getItem('pwanieco_access_token') ? homePortal() : 'auth');
+        navigate(window.localStorage.getItem('pwanieco_access_token') ? PAGE_PATHS[homePortal()] || '/' : '/auth');
         return;
       }
     }
@@ -134,8 +267,15 @@ export default function App() {
       setGuideDestinationFilter(options.destination || 'all');
       setGuideSearchKeyword(options.keyword || '');
     }
-    setActivePage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (page === 'boat-details') {
+      navigate(`/boats/${selectedBoatId}`);
+      return;
+    }
+    if (page === 'guide-profile') {
+      navigate(`/guides/${selectedGuideId}`);
+      return;
+    }
+    navigate(PAGE_PATHS[page] || '/');
   };
 
   const handleSearchMarketplace = ({ target, keyword, destination }) => {
@@ -148,21 +288,21 @@ export default function App() {
 
   const handleSelectBoat = (boatId) => {
     setSelectedBoatId(boatId);
-    handleNavigate('boat-details');
+    navigate(`/boats/${boatId}`);
   };
 
   const handleSelectGuide = (guideId) => {
     setSelectedGuideId(guideId);
-    handleNavigate('guide-profile');
+    navigate(`/guides/${guideId}`);
   };
 
   const handleBookService = (serviceDraft) => {
     setDraftBooking(serviceDraft);
     if (!window.localStorage.getItem('pwanieco_access_token')) {
-      handleNavigate('auth');
+      navigate('/auth');
       return;
     }
-    handleNavigate('booking');
+    navigate('/booking');
   };
 
   const handleCreateBooking = async (payload) => {
@@ -184,7 +324,7 @@ export default function App() {
     setSessionUser({ user, name: `${user.first_name} ${user.last_name}`.trim() || user.username, role: user.role, phone: user.phone_number, email: user.email });
     setAuthReady(true);
     setDataError('');
-    if (user.role === 'TOURIST') setActivePage('tourist-dashboard');
+    if (user.role === 'TOURIST') navigate('/dashboard/tourist');
     if (user.role === 'ADMIN') {
       Promise.all([api.heatmap(), api.adminUsers(), api.adminStats(), api.adminVerificationAudit()])
         .then(([rawHeat, rawUsers, stats, audit]) => {
@@ -211,7 +351,7 @@ export default function App() {
     setAdminStats(null);
     setVerificationAudit([]);
     setDataError('');
-    setActivePage('landing');
+    navigate('/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -262,6 +402,11 @@ export default function App() {
       })),
   ];
 
+  const hasToken = Boolean(window.localStorage.getItem('pwanieco_access_token'));
+  const homePath = PAGE_PATHS[homePortal(sessionUser.role)] || '/';
+  const pageMeta = PAGE_TITLES[activePage] || PAGE_TITLES.landing;
+  const withSuspense = (element) => <Suspense fallback={<PageSkeleton />}>{element}</Suspense>;
+
   const showPreFooter = [
     'landing',
     'homepage',
@@ -276,137 +421,183 @@ export default function App() {
 
   return (
     <div className="min-vh-100 d-flex flex-column bg-white">
+      <title>{pageMeta.title}</title>
+      <meta name="description" content={pageMeta.description} />
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar activePage={activePage} onNavigate={handleNavigate} sessionUser={sessionUser} onLogout={handleLogout} authReady={authReady} />
 
-      <main className="flex-grow-1">
+      <main className="flex-grow-1" id="main-content" tabIndex={-1}>
         {dataError && <div className="container pt-3"><div className="alert alert-danger py-2 small" role="alert">API error: {dataError}</div></div>}
-        {activePage === 'landing' && <LandingPage onNavigate={handleNavigate} revenueSplit={revenueSplit} />}
-
-        {activePage === 'homepage' && (
-          <HomepageMarketplace
-            onNavigate={handleNavigate}
-            onSearchMarketplace={handleSearchMarketplace}
-            onSelectBoat={handleSelectBoat}
-            onSelectGuide={handleSelectGuide}
+        <Routes>
+          <Route path="/" element={withSuspense(<LandingPage onNavigate={handleNavigate} revenueSplit={revenueSplit} />)} />
+          <Route
+            path="/marketplace"
+            element={withSuspense(
+              <HomepageMarketplace
+                onNavigate={handleNavigate}
+                onSearchMarketplace={handleSearchMarketplace}
+                onSelectBoat={handleSelectBoat}
+                onSelectGuide={handleSelectGuide}
+              />
+            )}
           />
-        )}
-
-        {activePage === 'boats' && (
-          <BoatDiscovery
-            key={`${boatDestinationFilter}:${boatSearchKeyword}`}
-            initialKeyword={boatSearchKeyword}
-            initialDestination={boatDestinationFilter}
-            onNavigate={handleNavigate}
-            onSelectBoat={handleSelectBoat}
-            onBookService={handleBookService}
+          <Route
+            path="/boats"
+            element={withSuspense(
+              <BoatDiscovery
+                key={`${boatDestinationFilter}:${boatSearchKeyword}`}
+                initialKeyword={boatSearchKeyword}
+                initialDestination={boatDestinationFilter}
+                onNavigate={handleNavigate}
+                onSelectBoat={handleSelectBoat}
+                onBookService={handleBookService}
+              />
+            )}
           />
-        )}
-
-        {activePage === 'boat-details' && (
-          <BoatDetails
-            boatId={selectedBoatId}
-            revenueSplit={revenueSplit}
-            onNavigate={handleNavigate}
-            onBookService={handleBookService}
+          <Route
+            path="/boats/:boatId"
+            element={withSuspense(
+              <BoatDetailsRoute revenueSplit={revenueSplit} onNavigate={handleNavigate} onBookService={handleBookService} />
+            )}
           />
-        )}
-
-        {activePage === 'guides' && (
-          <GuideDiscovery
-            key={`${guideDestinationFilter}:${guideSearchKeyword}`}
-            initialKeyword={guideSearchKeyword}
-            initialDestination={guideDestinationFilter}
-            onNavigate={handleNavigate}
-            onSelectGuide={handleSelectGuide}
+          <Route
+            path="/guides"
+            element={withSuspense(
+              <GuideDiscovery
+                key={`${guideDestinationFilter}:${guideSearchKeyword}`}
+                initialKeyword={guideSearchKeyword}
+                initialDestination={guideDestinationFilter}
+                onNavigate={handleNavigate}
+                onSelectGuide={handleSelectGuide}
+              />
+            )}
           />
-        )}
-
-        {activePage === 'guide-profile' && (
-          <GuideProfile
-            guideId={selectedGuideId}
-            onNavigate={handleNavigate}
-            onBookService={handleBookService}
+          <Route
+            path="/guides/:guideId"
+            element={withSuspense(<GuideProfileRoute onNavigate={handleNavigate} onBookService={handleBookService} />)}
           />
-        )}
-
-        {activePage === 'booking' && (
-          <BookingFlow
-            key={draftBooking?.serviceId || 'default-booking'}
-            draftBooking={draftBooking}
-            sessionUser={sessionUser}
-            revenueSplit={revenueSplit}
-            onNavigate={handleNavigate}
-            onCreateBooking={handleCreateBooking}
+          <Route
+            path="/booking"
+            element={withSuspense(
+              <BookingFlow
+                key={draftBooking?.serviceId || 'default-booking'}
+                draftBooking={draftBooking}
+                sessionUser={sessionUser}
+                revenueSplit={revenueSplit}
+                onNavigate={handleNavigate}
+                onCreateBooking={handleCreateBooking}
+              />
+            )}
           />
-        )}
-
-        {activePage === 'auth' && (
-          <SignUpRoleSelection
-            onNavigate={handleNavigate}
-            onCompleteAuth={handleCompleteAuth}
+          <Route
+            path="/auth"
+            element={withSuspense(<SignUpRoleSelection onNavigate={handleNavigate} onCompleteAuth={handleCompleteAuth} />)}
           />
-        )}
-
-        {activePage === 'tourist-dashboard' && (
-          <TouristDashboard
-            bookings={bookings}
-            sessionUser={sessionUser}
-            onNavigate={handleNavigate}
-            onBookService={handleBookService}
-            onMarkReviewed={handleMarkReviewed}
+          <Route path="/dashboard" element={<DashboardHome authReady={authReady} hasToken={hasToken} homePath={homePath} />} />
+          <Route
+            path="/dashboard/tourist"
+            element={(
+              <ProtectedRoute allowedRoles={['TOURIST']} authReady={authReady} hasToken={hasToken} role={sessionUser.role} homePath={homePath}>
+                {withSuspense(
+                  <TouristDashboard
+                    bookings={bookings}
+                    sessionUser={sessionUser}
+                    onNavigate={handleNavigate}
+                    onBookService={handleBookService}
+                    onMarkReviewed={handleMarkReviewed}
+                  />
+                )}
+              </ProtectedRoute>
+            )}
           />
-        )}
-
-        {activePage === 'provider-dashboard' && (
-          <ProviderDashboard
-            proposals={proposals}
-            confirmedProviderBookings={confirmedProviderBookings}
-            sessionUser={sessionUser}
-            revenueSplit={revenueSplit}
-            onAcceptProposal={handleAcceptProposal}
-            onDeclineProposal={handleDeclineProposal}
-            onNavigate={handleNavigate}
+          <Route
+            path="/dashboard/provider"
+            element={(
+              <ProtectedRoute
+                allowedRoles={['TOUR_GUIDE', 'BOAT_CAPTAIN']}
+                authReady={authReady}
+                hasToken={hasToken}
+                role={sessionUser.role}
+                homePath={homePath}
+              >
+                {withSuspense(
+                  <ProviderDashboard
+                    proposals={proposals}
+                    confirmedProviderBookings={confirmedProviderBookings}
+                    sessionUser={sessionUser}
+                    revenueSplit={revenueSplit}
+                    onAcceptProposal={handleAcceptProposal}
+                    onDeclineProposal={handleDeclineProposal}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+              </ProtectedRoute>
+            )}
           />
-        )}
-
-        {activePage === 'provider-experiences' && (
-          <ProviderExperiences sessionUser={sessionUser} onNavigate={handleNavigate} />
-        )}
-
-        {activePage === 'provider-onboarding' && (
-          <ProviderOnboarding sessionUser={sessionUser} onNavigate={handleNavigate} />
-        )}
-
-        {activePage === 'admin-dashboard' && (
-          <AdminDashboard
-            heatmap={heatmap}
-            verifications={verifications}
-            stats={adminStats}
-            auditLog={verificationAudit}
-            dispatched={dispatched}
-            onApproveDispatch={handleApproveDispatch}
-            onVerifyProvider={handleVerifyProvider}
-            onNavigate={handleNavigate}
+          <Route
+            path="/dashboard/provider/experiences"
+            element={(
+              <ProtectedRoute
+                allowedRoles={['TOUR_GUIDE', 'BOAT_CAPTAIN']}
+                authReady={authReady}
+                hasToken={hasToken}
+                role={sessionUser.role}
+                homePath={homePath}
+              >
+                {withSuspense(<ProviderExperiences sessionUser={sessionUser} onNavigate={handleNavigate} />)}
+              </ProtectedRoute>
+            )}
           />
-        )}
-
-        {activePage === 'about' && <AboutPage onNavigate={handleNavigate} revenueSplit={revenueSplit} />}
-
-        {activePage === 'contact' && (
-          <ContactPage onNavigate={handleNavigate} sessionUser={sessionUser} />
-        )}
-
-        {activePage === 'faqs' && <FaqsPage onNavigate={handleNavigate} revenueSplit={revenueSplit} />}
+          <Route
+            path="/dashboard/provider/onboarding"
+            element={(
+              <ProtectedRoute
+                allowedRoles={['TOUR_GUIDE', 'BOAT_CAPTAIN']}
+                authReady={authReady}
+                hasToken={hasToken}
+                role={sessionUser.role}
+                homePath={homePath}
+              >
+                {withSuspense(<ProviderOnboarding sessionUser={sessionUser} onNavigate={handleNavigate} />)}
+              </ProtectedRoute>
+            )}
+          />
+          <Route
+            path="/dashboard/admin"
+            element={(
+              <ProtectedRoute allowedRoles={['ADMIN']} authReady={authReady} hasToken={hasToken} role={sessionUser.role} homePath={homePath}>
+                {withSuspense(
+                  <AdminDashboard
+                    heatmap={heatmap}
+                    verifications={verifications}
+                    stats={adminStats}
+                    auditLog={verificationAudit}
+                    dispatched={dispatched}
+                    onApproveDispatch={handleApproveDispatch}
+                    onVerifyProvider={handleVerifyProvider}
+                    onNavigate={handleNavigate}
+                  />
+                )}
+              </ProtectedRoute>
+            )}
+          />
+          <Route path="/about" element={withSuspense(<AboutPage onNavigate={handleNavigate} revenueSplit={revenueSplit} />)} />
+          <Route path="/contact" element={withSuspense(<ContactPage onNavigate={handleNavigate} sessionUser={sessionUser} />)} />
+          <Route path="/faqs" element={withSuspense(<FaqsPage onNavigate={handleNavigate} revenueSplit={revenueSplit} />)} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       {showPreFooter && <PreFooterCta onNavigate={handleNavigate} />}
       <Footer onNavigate={handleNavigate} />
-      <TripChatbot
-        sessionUser={sessionUser}
-        activePage={activePage}
-        onSelectBoat={handleSelectBoat}
-        onSelectGuide={handleSelectGuide}
-      />
+      <Suspense fallback={null}>
+        <TripChatbot
+          sessionUser={sessionUser}
+          activePage={activePage}
+          onSelectBoat={handleSelectBoat}
+          onSelectGuide={handleSelectGuide}
+        />
+      </Suspense>
     </div>
   );
 }

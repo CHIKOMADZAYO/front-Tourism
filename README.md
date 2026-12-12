@@ -1,27 +1,64 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# PwaniEco Frontend
 
-# Run and deploy your AI Studio app
+The React + Vite single-page frontend for **PwaniEco**, the Kenyan Coast boat
+charter and licensed local tour guide marketplace. It talks to the Django
+REST API (see `../server/`) for auth, experiences, bookings, M-Pesa payments,
+AI dispatch/search, and provider verification.
 
-This contains everything you need to run your app locally.
+## Stack
 
-View your app in AI Studio: https://ai.studio/apps/7dcc30d1-1742-4b74-81c7-6c5584c1ec35
+- React 19 + Vite 8, React Router 7 (real URLs, lazy-loaded pages)
+- Bootstrap 5.3 (selective SCSS build — see `src/bootstrap.scss`) plus custom
+  `.pw-*` design tokens in `src/index.css`
+- Package manager: **Bun** (`bun.lock` is committed)
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
+```bash
+bun install
+bun run dev        # http://localhost:3000
+```
 
+Optional environment (see `.env.example`): copy to `.env.local` and set
+`VITE_API_BASE_URL` if your API is not at the default
+`http://127.0.0.1:8000/api`.
 
-1. Install dependencies:
-   `npm install`
-2. Optional: set `VITE_API_BASE_URL` in `.env.local` (see [.env.example](.env.example)).
-   Defaults to the local Django API at `http://127.0.0.1:8000/api`.
-3. Run the app:
-   `npm run dev`
+```bash
+bun run build      # production build -> dist/
+bun run preview    # preview the production build
+bun run lint       # tsc --noEmit
+```
 
-## Deploy to Vercel
+## Routes
 
-See [VERCEL_DEPLOY.md](VERCEL_DEPLOY.md). Build settings are in
-[vercel.json](vercel.json); set the Root Directory to `frontend` and the
-`VITE_API_BASE_URL` environment variable to the deployed API URL.
+| URL | Page |
+| --- | --- |
+| `/` | Landing |
+| `/marketplace` | Marketplace home |
+| `/boats`, `/boats/:boatId` | Boat discovery & details |
+| `/guides`, `/guides/:guideId` | Guide discovery & profiles |
+| `/booking` | Booking flow (M-Pesa + QR check-in) |
+| `/auth` | Sign in / sign up |
+| `/dashboard/tourist` | Tourist trips |
+| `/dashboard/provider`, `/dashboard/provider/experiences`, `/dashboard/provider/onboarding` | Provider area |
+| `/dashboard/admin` | Admin |
+| `/about`, `/contact`, `/faqs` | Info pages |
+
+Dashboard routes are role-guarded; unauthenticated visitors are redirected
+to `/auth`. Pages call `onNavigate('<page-key>')` (e.g. `'boats'`) rather
+than URLs directly — the mapping lives in `src/App.jsx` (`PAGE_PATHS`).
+
+## Deploy
+
+The site deploys unchanged to either platform:
+
+- **Vercel** — settings in `vercel.json` (Root Directory: this folder).
+  See [VERCEL_DEPLOY.md](VERCEL_DEPLOY.md). Set `VITE_API_BASE_URL` in the
+  project environment variables.
+- **Netlify** — settings in `netlify.toml` (SPA redirect + cache/security
+  headers). Set `VITE_API_BASE_URL` under Site settings → Environment
+  variables, then redeploy.
+
+The production frontend origin `https://front-tourism-lake.vercel.app` is
+already allowlisted in the backend's CORS/CSRF defaults
+(`server/backend/pwanieco_project/settings.py`).
