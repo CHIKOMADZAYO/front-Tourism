@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { TOUR_GUIDES } from '../data/pwaniecoData';
-import { CoastalImage } from '../components/SharedUI';
+import { CoastalImage, ListingSkeletons } from '../components/SharedUI';
 import { api, hubCode, mapGuideExperiences } from '../api/client';
 
 const SPECIALTIES = [
@@ -231,7 +231,7 @@ export default function GuideDiscovery({
                 Showing {filteredGuides.length} verified local tour guide{filteredGuides.length === 1 ? '' : 's'}
               </p>
 
-              {loading ? <div className="pw-card p-5 text-center text-secondary">Finding matching local guides…</div> : filteredGuides.length === 0 ? (
+              {loading ? <ListingSkeletons /> : filteredGuides.length === 0 ? (
                 <div className="pw-card p-5 text-center">
                   <h2 className="h5 fw-semibold mb-2">No guides match these criteria</h2>
                   <p className="text-secondary small mb-3">

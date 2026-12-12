@@ -70,6 +70,9 @@ export default function LandingPage({ onNavigate, revenueSplit = FALLBACK_REVENU
               alt={index === activeSlide ? slide.alt : ''}
               className="w-100 h-100 object-fit-cover"
               fallbackTitle={slide.title}
+              fetchPriority={index === 0 ? 'high' : undefined}
+              width={1600}
+              height={900}
             />
           </div>
         ))}

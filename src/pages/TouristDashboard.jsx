@@ -34,7 +34,7 @@ export default function TouristDashboard({
         <div className="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3">
           <div>
             <p className="small fw-semibold text-primary mb-1">
-              Tourist: {sessionUser?.name || 'Wanjiku M.'}
+              Tourist: {sessionUser?.name || 'Guest'}
             </p>
             <h1 className="fw-bold mb-1" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
               My Coastal Trips

@@ -178,19 +178,23 @@ export default function ProviderDashboard({
                     <h3 className="h6 fw-bold mb-1">{item.title}</h3>
                     <p className="small text-secondary mb-0">{item.subtitle}</p>
                   </div>
-                  <a
-                    href={`https://wa.me/${item.whatsapp}?text=${encodeURIComponent(
-                      `Jambo ${item.touristName}, confirming boarding details for ${item.id}.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-pw-success btn-sm d-inline-flex align-items-center justify-content-center gap-2 flex-shrink-0"
-                  >
-                    <span className="material-symbols-outlined" style={{ fontSize: '1rem' }} aria-hidden="true">
-                      chat
-                    </span>
-                    <span>WhatsApp Tourist</span>
-                  </a>
+                  {item.whatsapp ? (
+                    <a
+                      href={`https://wa.me/${item.whatsapp}?text=${encodeURIComponent(
+                        `Jambo ${item.touristName}, confirming boarding details for ${item.id}.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-pw-success btn-sm d-inline-flex align-items-center justify-content-center gap-2 flex-shrink-0"
+                    >
+                      <span className="material-symbols-outlined" style={{ fontSize: '1rem' }} aria-hidden="true">
+                        chat
+                      </span>
+                      <span>WhatsApp Tourist</span>
+                    </a>
+                  ) : (
+                    <span className="small text-secondary flex-shrink-0">No WhatsApp number on file</span>
+                  )}
                 </div>
               ))}
             </section>

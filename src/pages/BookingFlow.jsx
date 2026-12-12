@@ -119,7 +119,14 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
       <div className="bg-white py-4 py-lg-5">
         <div className="container" style={{ maxWidth: '680px' }}>
           <h1 className="h3 fw-bold mb-3">Choose an experience</h1>
-          {servicesLoading && <p>Loading available experiences-</p>}
+          {servicesLoading && (
+            <div className="placeholder-glow" aria-hidden="true">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="placeholder col-12 mb-2" style={{ height: '2.5rem' }} />
+              ))}
+              <span className="visually-hidden">Loading available experiences…</span>
+            </div>
+          )}
           {servicesError && <p className="text-danger">{servicesError}</p>}
           {!servicesLoading && !servicesError && allOptions.length > 0 && (
             <>

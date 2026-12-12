@@ -45,7 +45,16 @@ export function PwaniLogo({ variant = 'light' }) {
   );
 }
 
-export function CoastalImage({ src, alt, className = '', style = {}, fallbackTitle = 'Kenyan Coast' }) {
+export function CoastalImage({
+  src,
+  alt,
+  className = '',
+  style = {},
+  fallbackTitle = 'Kenyan Coast',
+  fetchPriority,
+  width = 800,
+  height = 600,
+}) {
   const [failed, setFailed] = useState(false);
 
   if (failed || !src) {
@@ -70,11 +79,59 @@ export function CoastalImage({ src, alt, className = '', style = {}, fallbackTit
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      loading={fetchPriority === 'high' ? 'eager' : 'lazy'}
+      fetchPriority={fetchPriority}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
       style={style}
     />
+  );
+}
+
+export function PageSkeleton() {
+  return (
+    <div className="container py-5 placeholder-glow" aria-hidden="true">
+      <div className="placeholder col-5 mb-3" style={{ height: '2.25rem' }} />
+      <div className="placeholder col-8 mb-4" style={{ height: '1rem' }} />
+      <div className="row g-4">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="col-md-4">
+            <div className="pw-card overflow-hidden">
+              <div className="placeholder w-100" style={{ height: '12rem' }} />
+              <div className="p-3">
+                <div className="placeholder col-9 mb-2" />
+                <div className="placeholder col-6" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <span className="visually-hidden">Loading…</span>
+    </div>
+  );
+}
+
+export function ListingSkeletons({ count = 6 }) {
+  return (
+    <div className="row g-4 placeholder-glow" aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} className="col-md-6 col-lg-4">
+          <div className="pw-card overflow-hidden h-100">
+            <div className="placeholder w-100" style={{ height: '12rem' }} />
+            <div className="p-3">
+              <div className="placeholder col-9 mb-2" />
+              <div className="placeholder col-6 mb-2" />
+              <div className="placeholder col-4" />
+            </div>
+          </div>
+        </div>
+      ))}
+      <span className="visually-hidden">Loading listings…</span>
+    </div>
   );
 }
 

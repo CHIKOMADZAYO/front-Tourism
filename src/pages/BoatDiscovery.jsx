@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BOAT_CHARTERS } from '../data/pwaniecoData';
-import { CoastalImage } from '../components/SharedUI';
+import { CoastalImage, ListingSkeletons } from '../components/SharedUI';
 import { api, hubCode, mapExperience } from '../api/client';
 
 export default function BoatDiscovery({
@@ -161,7 +161,7 @@ export default function BoatDiscovery({
             </button>
           </div>
 
-          {loading ? <div className="pw-card p-5 text-center text-secondary">Finding matching coastal boats…</div> : filteredBoats.length === 0 ? (
+          {loading ? <ListingSkeletons /> : filteredBoats.length === 0 ? (
             <div className="pw-card p-5 text-center">
               <h2 className="h5 fw-semibold mb-2">No boats match your filters</h2>
               <p className="text-secondary small mb-3">

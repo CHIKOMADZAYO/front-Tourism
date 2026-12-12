@@ -240,15 +240,15 @@ export default function App() {
   const toWaDigits = (rawPhone) => {
     const digits = String(rawPhone || '').replace(/\D/g, '');
     if (digits.startsWith('0') && digits.length === 10) return `254${digits.slice(1)}`;
-    return digits || '254712345678';
+    return digits;
   };
 
   const confirmedProviderBookings = [
     ...bookings.map((b) => ({
       id: b.id,
-      title: `${b.touristName || 'Wanjiku Mwangi'} · ${b.guests} Guests`,
+      title: `${b.touristName || 'Guest'} · ${b.guests} Guests`,
       subtitle: `${b.date} · M-Pesa Paid · ${b.serviceTitle}`,
-      touristName: b.touristName || 'Wanjiku Mwangi',
+      touristName: b.touristName || 'Guest',
       whatsapp: toWaDigits(b.touristPhone),
     })),
     ...proposals
