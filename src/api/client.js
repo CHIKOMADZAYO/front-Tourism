@@ -1,4 +1,11 @@
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api').replace(/\/$/, '');
+const PRODUCTION_API_BASE = 'https://back-tourism.onrender.com/api';
+const LOCAL_API_BASE = 'http://127.0.0.1:8000/api';
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL || (isLocalHost ? LOCAL_API_BASE : PRODUCTION_API_BASE)
+).replace(/\/$/, '');
 const ACCESS_KEY = 'pwanieco_access_token';
 const REFRESH_KEY = 'pwanieco_refresh_token';
 
