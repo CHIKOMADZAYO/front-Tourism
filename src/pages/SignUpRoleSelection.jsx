@@ -196,29 +196,26 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
                         ? `Welcome ${completedUser.name}! Your Admin account is ready. Continue to Admin AI Operations to verify providers and monitor the coastal demand heatmap.`
                         : `Welcome ${completedUser.name}! Your ${
                             completedUser.role === 'guide' ? 'Tour Guide' : 'Boat Captain'
-                          } profile has been added to the Admin verification queue. Open your Provider Portal to view AI demand alerts.`}
+                          } account is created. Upload your identity and licence documents next so an admin can verify your account and unlock experience creation.`}
                   </p>
                   <div className="d-flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onNavigate(
-                          completedUser.role === 'tourist'
-                            ? 'tourist-dashboard'
-                            : completedUser.role === 'admin'
-                              ? 'admin-dashboard'
-                              : 'provider-dashboard'
-                        )
-                      }
-                      className="btn btn-pw-primary btn-sm"
-                    >
-                      {completedUser.role === 'tourist'
-                        ? 'Open Tourist Dashboard'
-                        : completedUser.role === 'admin'
-                          ? 'Open Admin Dashboard'
-                          : 'Open Provider Portal'}
-                    </button>
-                    {(completedUser.role === 'guide' || completedUser.role === 'captain') && (
+                    {completedUser.role === 'tourist' ? (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('tourist-dashboard')}
+                        className="btn btn-pw-primary btn-sm"
+                      >
+                        Open Tourist Dashboard
+                      </button>
+                    ) : completedUser.role === 'admin' ? (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('admin-dashboard')}
+                        className="btn btn-pw-primary btn-sm"
+                      >
+                        Open Admin Dashboard
+                      </button>
+                    ) : (
                       <>
                         <button
                           type="button"
@@ -229,10 +226,10 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
                         </button>
                         <button
                           type="button"
-                          onClick={() => onNavigate('admin-dashboard')}
+                          onClick={() => onNavigate('provider-dashboard')}
                           className="btn btn-pw-secondary btn-sm"
                         >
-                          View in Admin Verification Queue
+                          Open Provider Portal
                         </button>
                       </>
                     )}

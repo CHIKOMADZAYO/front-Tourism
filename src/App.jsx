@@ -242,9 +242,9 @@ export default function App() {
     return () => { alive = false; };
   }, []);
 
-  const homePortal = (role = sessionUser.role) => {
+  const homePortal = (role = sessionUser.role, isVerified = sessionUser.user?.is_verified) => {
     if (role === 'TOURIST') return 'tourist-dashboard';
-    if (role === 'TOUR_GUIDE' || role === 'BOAT_CAPTAIN') return 'provider-dashboard';
+    if (role === 'TOUR_GUIDE' || role === 'BOAT_CAPTAIN') return isVerified ? 'provider-dashboard' : 'provider-onboarding';
     if (role === 'ADMIN') return 'admin-dashboard';
     return 'landing';
   };
@@ -331,6 +331,9 @@ export default function App() {
     setAuthReady(true);
     setDataError('');
     if (user.role === 'TOURIST') navigate('/dashboard/tourist');
+    if (user.role === 'TOUR_GUIDE' || user.role === 'BOAT_CAPTAIN') {
+      navigate(user.is_verified ? '/dashboard/provider' : '/dashboard/provider/onboarding');
+    }
     if (user.role === 'ADMIN') {
       Promise.all([api.heatmap(), api.adminUsers(), api.adminStats(), api.adminVerificationAudit(), api.complaints(), api.adminExperiences()])
         .then(([rawHeat, rawUsers, stats, audit, complaints, experiences]) => {
@@ -428,7 +431,7 @@ export default function App() {
   ];
 
   const hasToken = Boolean(window.localStorage.getItem('pwanieco_access_token'));
-  const homePath = PAGE_PATHS[homePortal(sessionUser.role)] || '/';
+  const homePath = PAGE_PATHS[homePortal(sessionUser.role, sessionUser.user?.is_verified)] || '/';
   const pageMeta = PAGE_TITLES[activePage] || PAGE_TITLES.landing;
   const withSuspense = (element) => <Suspense fallback={<PageSkeleton />}>{element}</Suspense>;
 
