@@ -101,6 +101,19 @@ export async function apiRequest(path, { method = 'GET', body, auth = true, head
   return parseResponse(response, path);
 }
 
+export async function downloadKycDocument(userId, docType, filename = 'provider-document') {
+  const response = await sendRequest(`/kyc/documents/${userId}/${docType}/`, {}, getAccessToken());
+  if (!response.ok) throw new Error('Could not open this verification document. Please sign in again.');
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
 export const api = {
   register: (payload) => apiRequest('/auth/register/', { method: 'POST', body: payload, auth: false }),
   login: (payload) => apiRequest('/auth/login/', { method: 'POST', body: payload, auth: false }),
@@ -138,9 +151,13 @@ export const api = {
   dispatches: () => apiRequest('/ai/dispatches/'),
   respondDispatch: (id, decision) => apiRequest(`/ai/dispatches/${id}/respond/`, { method: 'POST', body: { decision } }),
   adminUsers: () => apiRequest('/admin/users/'),
-  verifyUser: (id, is_verified = true) => apiRequest(`/admin/users/${id}/verify/`, { method: 'PATCH', body: { is_verified } }),
+  verifyUser: (id, is_verified = true, safety_gear_certified = false, reason = '') => apiRequest(`/admin/users/${id}/verify/`, { method: 'PATCH', body: { is_verified, safety_gear_certified, ...(reason ? { kyc_rejection_reason: reason } : {}) } }),
   adminStats: () => apiRequest('/admin/stats/'),
   adminVerificationAudit: () => apiRequest('/admin/verification-audit/'),
+  complaints: () => apiRequest('/complaints/'),
+  resolveComplaint: (id, payload) => apiRequest(`/complaints/${id}/resolve/`, { method: 'PATCH', body: payload }),
+  adminExperiences: () => apiRequest('/experiences/', { auth: true }),
+  adminRevenueSplit: (payload) => apiRequest('/revenue-split/', { method: 'PATCH', body: payload }),
   revenueSplit: () => apiRequest('/revenue-split/', { auth: false }),
 };
 
@@ -284,6 +301,10 @@ export function mapAdminUser(user) {
   return {
     id: user.id, name: `${user.first_name} ${user.last_name}`.trim() || user.username,
     docs: `${user.kyc_status} · ${uploaded.size} document${uploaded.size === 1 ? '' : 's'} uploaded`,
+    credentials: user.provider_credentials || {},
+    verified: user.is_verified,
+    documents: user.kyc_documents || [],
+    userId: user.id,
     role: user.role === 'TOUR_GUIDE' ? 'Tour Guide' : 'Boat Captain',
     missingDocuments: missing,
     verified: user.is_verified,

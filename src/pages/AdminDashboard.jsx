@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { downloadKycDocument } from '../api/client';
 
 const formatDuration = (seconds) => {
   if (seconds == null) return 'No data yet';
@@ -61,11 +62,20 @@ export default function AdminDashboard({
   auditLog = [],
   dispatched,
   proposals = [],
+  complaints = [],
+  experiences = [],
+  revenueSplit = {},
   onApproveDispatch,
   onVerifyProvider,
+  onResolveComplaint,
+  onModerateExperience,
+  onSaveRevenueSplit,
   onNavigate,
 }) {
   const [hubFilter, setHubFilter] = useState('all');
+  const [splitForm, setSplitForm] = useState(null);
+  const [gearChecks, setGearChecks] = useState({});
+  const [adminNotice, setAdminNotice] = useState('');
 
   const pendingCount = verifications.filter((v) => !v.verified).length;
   const bmuKes = Number(stats?.bmu_conservation_kes || 0);
@@ -123,6 +133,47 @@ export default function AdminDashboard({
               Tourist View
             </button>
           </div>
+        </div>
+
+        <div className="row g-3">
+          <section className="col-12 col-lg-6">
+            <div className="pw-card p-4 h-100 d-flex flex-column gap-3">
+              <div><h2 className="h5 fw-bold mb-1">Payment &amp; conservation ledger</h2><p className="small text-secondary mb-0">Successful M-Pesa receipts and recorded revenue allocations.</p></div>
+              <div className="row g-2 small">
+                <div className="col-6"><div className="pw-card-subtle p-3">Successful GMV<strong className="d-block fs-5">KES {Number(stats?.total_gmv_kes || 0).toLocaleString()}</strong></div></div>
+                <div className="col-6"><div className="pw-card-subtle p-3">Operator share<strong className="d-block fs-5">KES {providerKes.toLocaleString()}</strong></div></div>
+                <div className="col-6"><div className="pw-card-subtle p-3">BMU conservation<strong className="d-block fs-5">KES {bmuKes.toLocaleString()}</strong></div></div>
+                <div className="col-6"><div className="pw-card-subtle p-3">CFA community<strong className="d-block fs-5">KES {cfaKes.toLocaleString()}</strong></div></div>
+              </div>
+              <button type="button" className="btn btn-pw-secondary btn-sm align-self-start" onClick={() => {
+                const rows = [['Metric', 'KES'], ['Successful GMV', stats?.total_gmv_kes || 0], ['Operator share', stats?.provider_payouts_kes || 0], ['BMU conservation', stats?.bmu_conservation_kes || 0], ['CFA community', stats?.cfa_community_kes || 0]];
+                const blob = new Blob([rows.map((row) => row.join(',')).join('\n')], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'pwanieco-financial-impact.csv'; link.click(); URL.revokeObjectURL(url);
+              }}>Download financial &amp; impact summary</button>
+              <div className="border-top pt-3">
+                <h3 className="h6 fw-bold">Revenue split rules</h3>
+                <div className="row g-2">
+                  {['provider', 'bmu', 'cfa', 'platform'].map((key) => <label className="col-6 small" key={key}>{({ provider: 'Operator', bmu: 'BMU', cfa: 'CFA', platform: 'Platform' })[key]} %<input type="number" min="0" max="100" className="form-control form-control-sm" value={(splitForm || revenueSplit)[key] ?? 0} onChange={(e) => setSplitForm({ ...(splitForm || revenueSplit), [key]: Number(e.target.value) })} /></label>)}
+                </div>
+                <p className="small text-secondary mt-2 mb-2">Percentages must total 100. Updates apply to future successful payments.</p>
+                <button type="button" className="btn btn-pw-primary btn-sm" onClick={async () => { try { const saved = await onSaveRevenueSplit({ provider_percent: (splitForm || revenueSplit).provider, bmu_percent: (splitForm || revenueSplit).bmu, cfa_percent: (splitForm || revenueSplit).cfa, platform_percent: (splitForm || revenueSplit).platform }); setSplitForm(null); setAdminNotice(`Revenue split saved: ${saved.total_percent}% allocated.`); } catch (err) { setAdminNotice(err.message); } }}>Save split rules</button>
+              </div>
+            </div>
+          </section>
+          <section className="col-12 col-lg-6">
+            <div className="pw-card p-4 h-100 d-flex flex-column gap-3">
+              <div><h2 className="h5 fw-bold mb-1">Booking disputes</h2><p className="small text-secondary mb-0">Review reports and record the resolution.</p></div>
+              {complaints.length === 0 && <p className="small text-secondary mb-0">No disputes reported.</p>}
+              {complaints.slice(0, 8).map((item) => <article key={item.id} className="border rounded-3 p-3"><div className="d-flex justify-content-between gap-2"><strong className="small">{item.subject}</strong><span className="badge text-bg-light">{item.status}</span></div><p className="small text-secondary my-1">{item.reporter_username} · Booking {item.booking || '—'}</p><p className="small mb-2">{item.description}</p><textarea aria-label="Admin resolution notes" className="form-control form-control-sm mb-2" defaultValue={item.admin_notes} placeholder="Resolution notes" onBlur={(e) => { item._draftNotes = e.target.value; }} /><div className="d-flex gap-2"><button className="btn btn-pw-secondary btn-sm" type="button" onClick={async () => { try { await onResolveComplaint(item.id, { status: 'INVESTIGATING', admin_notes: item._draftNotes ?? item.admin_notes }); setAdminNotice('Dispute moved to investigation.'); } catch (err) { setAdminNotice(err.message); } }}>Investigating</button><button className="btn btn-pw-primary btn-sm" type="button" onClick={async () => { try { await onResolveComplaint(item.id, { status: 'RESOLVED', admin_notes: item._draftNotes ?? item.admin_notes }); setAdminNotice('Dispute marked resolved.'); } catch (err) { setAdminNotice(err.message); } }}>Resolve</button></div></article>)}
+            </div>
+          </section>
+          <section className="col-12">
+            <div className="pw-card p-4 d-flex flex-column gap-3"><div><h2 className="h5 fw-bold mb-1">Marketplace listing review</h2><p className="small text-secondary mb-0">Approve listings before they appear to tourists.</p></div>
+              {experiences.filter((item) => !item.is_approved_by_admin).length === 0 && <p className="small text-secondary mb-0">All current listings are approved.</p>}
+              {experiences.filter((item) => !item.is_approved_by_admin).map((item) => <article key={item.id} className="border rounded-3 p-3 d-flex flex-wrap align-items-center justify-content-between gap-3"><div><strong>{item.title}</strong><p className="small text-secondary mb-0">{item.provider_name} · {item.hub_name} · {item.category} · KES {Number(item.price_kes).toLocaleString()}</p><p className="small mb-0">{item.description}</p></div><button type="button" className="btn btn-pw-primary btn-sm" onClick={async () => { try { await onModerateExperience(item.id, true); setAdminNotice('Listing approved.'); } catch (err) { setAdminNotice(err.message); } }}>Approve listing</button></article>)}
+            </div>
+          </section>
+          {adminNotice && <div className="col-12"><div className="alert alert-info py-2 mb-0" role="status">{adminNotice}</div></div>}
         </div>
 
         {/* Metrics Row */}
@@ -353,18 +404,23 @@ export default function AdminDashboard({
                     <div>
                       <h3 className="h6 fw-bold mb-0">{ver.name}</h3>
                       <p className="small text-secondary mb-0">{ver.role} · {ver.docs}</p>
+                      <p className="small text-secondary mb-0">KMA: {ver.credentials?.kma_certificate_number || '—'} · TRA: {ver.credentials?.guiding_license || '—'} · BMU: {ver.credentials?.bmu_endorsement_ref || '—'} · Vessel: {ver.credentials?.vessel_registration || '—'}</p>
+                      <p className="small mb-0">Safety gear: {ver.credentials?.safety_gear_certified ? 'Certified' : 'Not certified'}{ver.documents?.length ? ` · Uploaded: ${ver.documents.map((doc) => doc.doc_type_display).join(', ')}` : ''}</p>
+                      {ver.documents?.length > 0 && <div className="d-flex flex-wrap gap-2 mt-1">{ver.documents.map((doc) => <button key={doc.doc_type} type="button" className="btn btn-link btn-sm p-0" onClick={() => downloadKycDocument(ver.userId, doc.doc_type, doc.original_filename).catch((err) => window.alert(err.message))}>Review {doc.doc_type_display}</button>)}</div>}
+                      {!ver.verified && <label className="small d-flex align-items-center gap-2 mt-1"><input type="checkbox" checked={Boolean(gearChecks[ver.id])} onChange={(event) => setGearChecks((current) => ({ ...current, [ver.id]: event.target.checked }))} /> I inspected and confirmed required safety gear</label>}
                       {ver.missingDocuments?.length > 0 && <p className="small text-danger mb-0">Missing: {ver.missingDocuments.join(', ')}</p>}
                     </div>
-                    <button
-                      type="button"
-                      disabled={ver.verified || ver.missingDocuments?.length > 0}
-                      onClick={() => Promise.resolve(onVerifyProvider(ver.id)).catch((err) => window.alert(err.message))}
-                      className={`btn btn-sm flex-shrink-0 ${
-                        ver.verified ? 'btn-pw-success' : 'btn-pw-primary'
-                      }`}
-                    >
-                      {ver.verified ? 'Verified' : ver.missingDocuments?.length ? 'Documents needed' : 'Verify'}
-                    </button>
+                    <div className="d-flex flex-column gap-2 flex-shrink-0">
+                      <button
+                        type="button"
+                        disabled={ver.verified || ver.missingDocuments?.length > 0 || !gearChecks[ver.id]}
+                        onClick={() => Promise.resolve(onVerifyProvider(ver.id, Boolean(gearChecks[ver.id]))).catch((err) => window.alert(err.message))}
+                        className={`btn btn-sm ${ver.verified ? 'btn-pw-success' : 'btn-pw-primary'}`}
+                      >
+                        {ver.verified ? 'Verified' : ver.missingDocuments?.length ? 'Documents needed' : !gearChecks[ver.id] ? 'Confirm gear first' : 'Verify & award badge'}
+                      </button>
+                      {!ver.verified && <button type="button" className="btn btn-outline-danger btn-sm" onClick={() => { const reason = window.prompt('Reason for rejecting this provider verification:'); if (reason?.trim()) Promise.resolve(onVerifyProvider(ver.id, false, reason.trim())).catch((err) => window.alert(err.message)); }}>Reject</button>}
+                    </div>
                   </div>
                 ))}
               </div>

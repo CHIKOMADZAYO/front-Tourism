@@ -180,6 +180,8 @@ export default function App() {
   const [verifications, setVerifications] = useState([]);
   const [adminStats, setAdminStats] = useState(null);
   const [verificationAudit, setVerificationAudit] = useState([]);
+  const [adminComplaints, setAdminComplaints] = useState([]);
+  const [adminExperiences, setAdminExperiences] = useState([]);
   const [dataError, setDataError] = useState('');
   const [dispatched, setDispatched] = useState(Boolean(saved?.dispatched));
   const [revenueSplit, setRevenueSplit] = useState(() => getRevenueSplit());
@@ -212,13 +214,15 @@ export default function App() {
     (async () => {
       try {
         const me = await api.me();
-        const [rawBookings, rawDispatches, rawHeat, rawUsers, rawStats, rawAudit] = await Promise.all([
+        const [rawBookings, rawDispatches, rawHeat, rawUsers, rawStats, rawAudit, rawComplaints, rawExperiences] = await Promise.all([
           api.bookings(),
           ['TOUR_GUIDE', 'BOAT_CAPTAIN', 'ADMIN'].includes(me.role) ? api.dispatches().catch(() => []) : Promise.resolve([]),
           api.heatmap(),
           me.role === 'ADMIN' ? api.adminUsers().catch(() => []) : Promise.resolve([]),
           me.role === 'ADMIN' ? api.adminStats().catch(() => null) : Promise.resolve(null),
           me.role === 'ADMIN' ? api.adminVerificationAudit().catch(() => []) : Promise.resolve([]),
+          me.role === 'ADMIN' ? api.complaints().catch(() => []) : Promise.resolve([]),
+          me.role === 'ADMIN' ? api.adminExperiences().catch(() => []) : Promise.resolve([]),
         ]);
         if (!alive) return;
         setSessionUser({ user: me, name: `${me.first_name} ${me.last_name}`.trim() || me.username, role: me.role, phone: me.phone_number, email: me.email });
@@ -227,6 +231,8 @@ export default function App() {
         setVerifications(rawUsers.filter((u) => ['TOUR_GUIDE','BOAT_CAPTAIN'].includes(u.role)).map(mapAdminUser));
         setAdminStats(rawStats);
         setVerificationAudit(rawAudit);
+        setAdminComplaints(rawComplaints);
+        setAdminExperiences(rawExperiences);
         setDataError('');
       } catch (err) {
         if (err.status === 400 || err.status === 401) clearTokens();
@@ -326,12 +332,14 @@ export default function App() {
     setDataError('');
     if (user.role === 'TOURIST') navigate('/dashboard/tourist');
     if (user.role === 'ADMIN') {
-      Promise.all([api.heatmap(), api.adminUsers(), api.adminStats(), api.adminVerificationAudit()])
-        .then(([rawHeat, rawUsers, stats, audit]) => {
+      Promise.all([api.heatmap(), api.adminUsers(), api.adminStats(), api.adminVerificationAudit(), api.complaints(), api.adminExperiences()])
+        .then(([rawHeat, rawUsers, stats, audit, complaints, experiences]) => {
           setHeatmap(mapHeatmap(rawHeat));
           setVerifications(rawUsers.filter((u) => ['TOUR_GUIDE','BOAT_CAPTAIN'].includes(u.role)).map(mapAdminUser));
           setAdminStats(stats);
           setVerificationAudit(audit);
+          setAdminComplaints(complaints);
+          setAdminExperiences(experiences);
         })
         .catch((err) => setDataError(err.message));
     }
@@ -370,11 +378,28 @@ export default function App() {
     setHeatmap(mapHeatmap(result)); setDispatched(true);
   };
 
-  const handleVerifyProvider = async (verId) => {
-    await api.verifyUser(verId, true);
+  const handleVerifyProvider = async (verId, safetyGearCertified, reason = '') => {
+    await api.verifyUser(verId, !reason, safetyGearCertified, reason);
     const [users, audit] = await Promise.all([api.adminUsers(), api.adminVerificationAudit()]);
     setVerifications(users.filter((u) => ['TOUR_GUIDE','BOAT_CAPTAIN'].includes(u.role)).map(mapAdminUser));
     setVerificationAudit(audit);
+  };
+
+  const handleResolveComplaint = async (id, payload) => {
+    await api.resolveComplaint(id, payload);
+    setAdminComplaints(await api.complaints());
+  };
+
+  const handleModerateExperience = async (id, approved) => {
+    const updated = await api.updateExperience(id, { is_approved_by_admin: approved });
+    setAdminExperiences((items) => items.map((item) => item.id === id ? updated : item));
+  };
+
+  const handleSaveRevenueSplit = async (payload) => {
+    const data = await api.adminRevenueSplit(payload);
+    const next = { provider: data.provider_percent, bmu: data.bmu_percent, cfa: data.cfa_percent, platform: data.platform_percent, community: data.community_percent, total: data.total_percent };
+    setRevenueSplit(next);
+    return data;
   };
 
   const toWaDigits = (rawPhone) => {
@@ -572,10 +597,16 @@ export default function App() {
                     verifications={verifications}
                     stats={adminStats}
                     auditLog={verificationAudit}
+                    complaints={adminComplaints}
+                    experiences={adminExperiences}
+                    revenueSplit={revenueSplit}
                     dispatched={dispatched}
                     proposals={proposals}
                     onApproveDispatch={handleApproveDispatch}
                     onVerifyProvider={handleVerifyProvider}
+                    onResolveComplaint={handleResolveComplaint}
+                    onModerateExperience={handleModerateExperience}
+                    onSaveRevenueSplit={handleSaveRevenueSplit}
                     onNavigate={handleNavigate}
                   />
                 )}
