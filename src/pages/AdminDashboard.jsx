@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { downloadKycDocument } from '../api/client';
 
 const formatDuration = (seconds) => {
@@ -58,6 +58,7 @@ function ShareBar({ pct, color = '#1D4ED8' }) {
 export default function AdminDashboard({
   heatmap,
   verifications,
+  users = [],
   stats,
   auditLog = [],
   dispatched,
@@ -76,8 +77,23 @@ export default function AdminDashboard({
   const [splitForm, setSplitForm] = useState(null);
   const [gearChecks, setGearChecks] = useState({});
   const [adminNotice, setAdminNotice] = useState('');
+  const [userCategory, setUserCategory] = useState('ALL');
+  const [userSearch, setUserSearch] = useState('');
 
   const pendingCount = verifications.filter((v) => !v.verified).length;
+  const roleCategories = [
+    { id: 'TOURIST', label: 'Tourists' },
+    { id: 'TOUR_GUIDE', label: 'Tour guides' },
+    { id: 'BOAT_CAPTAIN', label: 'Boat captains' },
+    { id: 'ADMIN', label: 'Administrators' },
+  ];
+  const userCounts = roleCategories.reduce((counts, role) => ({ ...counts, [role.id]: users.filter((user) => user.roleCode === role.id).length }), {});
+  const filteredUsers = useMemo(() => users.filter((user) => {
+    const categoryMatch = userCategory === 'ALL' || user.roleCode === userCategory;
+    const query = userSearch.trim().toLowerCase();
+    const searchMatch = !query || [user.name, user.username, user.email, user.hubName, user.role].some((value) => String(value || '').toLowerCase().includes(query));
+    return categoryMatch && searchMatch;
+  }), [users, userCategory, userSearch]);
   const bmuKes = Number(stats?.bmu_conservation_kes || 0);
   const cfaKes = Number(stats?.cfa_community_kes || 0);
   const providerKes = Number(stats?.provider_payouts_kes || 0);
@@ -104,17 +120,17 @@ export default function AdminDashboard({
   };
 
   return (
-    <div className="bg-white py-4 py-lg-5">
+    <div className="bg-light py-4 py-lg-5">
       <div className="container d-flex flex-column gap-4">
         {/* Title */}
         <div className="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3">
           <div>
             <p className="small fw-semibold text-primary mb-1">Administrator · Coastal Operations</p>
-            <h1 className="fw-bold mb-1" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
-              AI Demand &amp; Allocation Dashboard
+              <h1 className="fw-bold mb-1" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
+              Operations overview
             </h1>
             <p className="text-secondary mb-0">
-              Monitor live coastal demand heatmaps, regional boat/guide shortages, AI redistribution, and M-Pesa revenue splits.
+              Manage users, provider reviews, marketplace activity, and recorded payment allocations.
             </p>
           </div>
           <div className="d-flex flex-wrap gap-2">
@@ -134,6 +150,29 @@ export default function AdminDashboard({
             </button>
           </div>
         </div>
+
+        <section aria-labelledby="users-heading" className="pw-card p-4 p-lg-5">
+          <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+            <div><p className="small fw-bold text-primary mb-1">ACCOUNT DIRECTORY</p><h2 id="users-heading" className="h4 fw-bold mb-1">Users by category</h2><p className="small text-secondary mb-0">Live account totals from the admin user records.</p></div>
+            <div className="small text-secondary">{users.length} total accounts</div>
+          </div>
+          <div className="row g-3 mb-4">
+            {roleCategories.map((role) => <div className="col-6 col-lg-3" key={role.id}><button type="button" onClick={() => setUserCategory(userCategory === role.id ? 'ALL' : role.id)} aria-pressed={userCategory === role.id} className={`pw-card-subtle p-3 p-lg-4 text-start w-100 h-100 ${userCategory === role.id ? 'border-primary' : ''}`}><span className="small fw-semibold text-secondary d-block">{role.label}</span><span className="h2 fw-bold text-dark d-block mb-0 mt-1">{userCounts[role.id] || 0}</span></button></div>)}
+          </div>
+          <div className="d-flex flex-column flex-md-row gap-2 mb-3">
+            <label className="visually-hidden" htmlFor="admin-user-category">Filter users by category</label>
+            <select id="admin-user-category" value={userCategory} onChange={(event) => setUserCategory(event.target.value)} className="form-select" style={{ maxWidth: '240px' }}><option value="ALL">All categories</option>{roleCategories.map((role) => <option key={role.id} value={role.id}>{role.label}</option>)}</select>
+            <label className="visually-hidden" htmlFor="admin-user-search">Search users</label>
+            <input id="admin-user-search" value={userSearch} onChange={(event) => setUserSearch(event.target.value)} className="form-control" placeholder="Search name, email, or destination" />
+          </div>
+          <div className="table-responsive border rounded-3">
+            <table className="table table-hover align-middle mb-0"><thead className="table-light"><tr><th scope="col">User</th><th scope="col">Category</th><th scope="col">Destination</th><th scope="col">Verification</th><th scope="col">Joined</th></tr></thead><tbody>
+              {filteredUsers.slice(0, 100).map((user) => <tr key={user.id}><td><span className="fw-semibold d-block">{user.name}</span><span className="small text-secondary">{user.email || user.username}</span></td><td>{user.role}</td><td>{user.hubName || '—'}</td><td>{['TOUR_GUIDE', 'BOAT_CAPTAIN'].includes(user.roleCode) ? <span className={`badge ${user.verified ? 'text-bg-success' : 'text-bg-warning'}`}>{user.verified ? 'Verified' : user.kycStatus || 'Pending'}</span> : <span className="text-secondary">—</span>}</td><td className="text-nowrap">{user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '—'}</td></tr>)}
+              {filteredUsers.length === 0 && <tr><td colSpan="5" className="text-center text-secondary py-4">No users match this filter.</td></tr>}
+            </tbody></table>
+          </div>
+          {filteredUsers.length > 100 && <p className="small text-secondary mt-2 mb-0">Showing 100 of {filteredUsers.length} matching accounts. Refine the search to see a specific user.</p>}
+        </section>
 
         <div className="row g-3">
           <section className="col-12 col-lg-6">

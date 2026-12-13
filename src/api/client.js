@@ -310,7 +310,9 @@ export function mapAdminUser(user) {
     verified: user.is_verified,
     documents: user.kyc_documents || [],
     userId: user.id,
-    role: user.role === 'TOUR_GUIDE' ? 'Tour Guide' : 'Boat Captain',
+    role: ({ TOURIST: 'Tourist', TOUR_GUIDE: 'Tour Guide', BOAT_CAPTAIN: 'Boat Captain', ADMIN: 'Administrator' })[user.role] || user.role,
+    roleCode: user.role,
+    kycStatus: user.kyc_status,
     missingDocuments: missing,
     verified: user.is_verified,
   };

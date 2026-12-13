@@ -603,7 +603,6 @@ export default function App() {
                   <AdminDashboard
                     heatmap={heatmap}
                     users={adminUsers}
-                    users={adminUsers}
                     verifications={verifications}
                     stats={adminStats}
                     auditLog={verificationAudit}
