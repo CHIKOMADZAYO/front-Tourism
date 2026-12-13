@@ -265,9 +265,13 @@ export function mapHeatmap(data) {
   const zones = data?.zones || [];
   return zones.map((zone) => ({
     id: zone.coastal_hub.toLowerCase(), hub: zone.hub_name, boats: zone.active_boats,
+    guides: zone.active_guides,
     bookedPct: Math.round(zone.demand_index),
     level: zone.demand_level === 'HIGH' ? 'red' : zone.demand_level === 'MEDIUM' ? 'yellow' : 'green',
     label: zone.shortage_flag ? 'Shortage' : zone.demand_level,
+    openRequests: zone.open_requests,
+    predictedBookings: zone.predicted_next_7d_bookings,
+    recommendation: zone.ai_recommendation,
   }));
 }
 

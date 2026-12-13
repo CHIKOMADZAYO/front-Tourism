@@ -573,6 +573,7 @@ export default function App() {
                     stats={adminStats}
                     auditLog={verificationAudit}
                     dispatched={dispatched}
+                    proposals={proposals}
                     onApproveDispatch={handleApproveDispatch}
                     onVerifyProvider={handleVerifyProvider}
                     onNavigate={handleNavigate}
