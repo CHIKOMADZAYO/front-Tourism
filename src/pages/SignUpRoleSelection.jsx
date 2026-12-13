@@ -34,10 +34,6 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
   const [activeRole, setActiveRole] = useState('tourist');
   const [loginRole, setLoginRole] = useState('tourist');
   const [adminUsername, setAdminUsername] = useState('');
-  const [adminStatus, setAdminStatus] = useState(null);
-  const [claimForm, setClaimForm] = useState({ username: '', email: '', password: '', passcode: '' });
-  const [claimBusy, setClaimBusy] = useState(false);
-  const [claimError, setClaimError] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -68,16 +64,6 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
   };
 
   const isAdminLogin = mode === 'login' && loginRole === 'admin';
-  const showClaimForm = isAdminLogin && adminStatus && !adminStatus.admin_claimed && adminStatus.passcode_configured;
-
-  useEffect(() => {
-    if (!isAdminLogin) return;
-    let alive = true;
-    api.adminStatus()
-      .then((data) => { if (alive) setAdminStatus(data); })
-      .catch(() => { if (alive) setAdminStatus(null); });
-    return () => { alive = false; };
-  }, [isAdminLogin]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -89,23 +75,6 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
       setCompletedUser({ name: `${result.user.first_name} ${result.user.last_name}`.trim() || result.user.username, role: result.user.role === 'ADMIN' ? 'admin' : result.user.role === 'TOUR_GUIDE' ? 'guide' : result.user.role === 'BOAT_CAPTAIN' ? 'captain' : 'tourist' });
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
-  };
-
-  const handleClaimAdmin = async (e) => {
-    e.preventDefault();
-    setClaimError(''); setClaimBusy(true);
-    try {
-      const result = await api.adminBootstrap({
-        username: claimForm.username.trim(),
-        email: claimForm.email.trim(),
-        password: claimForm.password,
-        passcode: claimForm.passcode,
-      });
-      onCompleteAuth({ user: result.user, tokens: result.tokens });
-      setAdminStatus({ admin_claimed: true, passcode_configured: true });
-      setCompletedUser({ name: `${result.user.first_name} ${result.user.last_name}`.trim() || result.user.username, role: 'admin' });
-    } catch (err) { setClaimError(err.message); }
-    finally { setClaimBusy(false); }
   };
 
   return (
@@ -448,88 +417,6 @@ export default function SignUpRoleSelection({ onNavigate, onCompleteAuth }) {
                   </div>
                   <button type="submit" disabled={busy} className="btn btn-pw-primary w-100 py-2 mt-1">
                     {busy ? 'Signing in…' : isAdminLogin ? 'Sign In to Admin Dashboard' : 'Sign In to PwaniEco'}
-                  </button>
-                </form>
-              )}
-              {showClaimForm && (
-                <form onSubmit={handleClaimAdmin} className="pw-auth-form mt-4 border-top pt-4 d-flex flex-column gap-3">
-                  <div>
-                    <h3 className="h6 fw-bold mb-1">Claim the first admin account</h3>
-                    <p className="small text-secondary mb-0">
-                      No administrator exists on this server yet. Enter the server bootstrap
-                      passcode to create the first admin account — this form disappears once an
-                      admin is claimed.
-                    </p>
-                  </div>
-                  {claimError && (
-                    <div className="alert alert-danger py-2 px-2 small mb-0" role="alert">
-                      {claimError}
-                    </div>
-                  )}
-                  <div className="row g-3">
-                    <div className="col-12 col-sm-6">
-                      <label htmlFor="claim-username" className="form-label small fw-semibold">
-                        Admin username
-                      </label>
-                      <input
-                        id="claim-username"
-                        type="text"
-                        required
-                        value={claimForm.username}
-                        onChange={(e) => setClaimForm((prev) => ({ ...prev, username: e.target.value }))}
-                        placeholder="e.g. admin@pwanieco.ke"
-                        className="form-control"
-                      />
-                      <p className="small text-secondary mb-0 mt-1">
-                        Tip: use your email as the username so you can sign in with the Admin tab above.
-                      </p>
-                    </div>
-                    <div className="col-12 col-sm-6">
-                      <label htmlFor="claim-email" className="form-label small fw-semibold">
-                        Email address
-                      </label>
-                      <input
-                        id="claim-email"
-                        type="email"
-                        required
-                        value={claimForm.email}
-                        onChange={(e) => setClaimForm((prev) => ({ ...prev, email: e.target.value }))}
-                        placeholder="admin@pwanieco.ke"
-                        className="form-control"
-                      />
-                    </div>
-                    <div className="col-12 col-sm-6">
-                      <label htmlFor="claim-password" className="form-label small fw-semibold">
-                        Password
-                      </label>
-                      <input
-                        id="claim-password"
-                        type="password"
-                        required
-                        minLength="8"
-                        value={claimForm.password}
-                        onChange={(e) => setClaimForm((prev) => ({ ...prev, password: e.target.value }))}
-                        placeholder="Minimum 8 characters"
-                        className="form-control"
-                      />
-                    </div>
-                    <div className="col-12 col-sm-6">
-                      <label htmlFor="claim-passcode" className="form-label small fw-semibold">
-                        Bootstrap passcode
-                      </label>
-                      <input
-                        id="claim-passcode"
-                        type="password"
-                        required
-                        value={claimForm.passcode}
-                        onChange={(e) => setClaimForm((prev) => ({ ...prev, passcode: e.target.value }))}
-                        placeholder="PWANIECO_ADMIN_PASSCODE on the server"
-                        className="form-control"
-                      />
-                    </div>
-                  </div>
-                  <button type="submit" disabled={claimBusy} className="btn btn-pw-secondary w-100 py-2">
-                    {claimBusy ? 'Claiming admin account…' : 'Claim First Admin Account'}
                   </button>
                 </form>
               )}

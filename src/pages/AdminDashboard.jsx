@@ -71,6 +71,7 @@ export default function AdminDashboard({
   onResolveComplaint,
   onModerateExperience,
   onSaveRevenueSplit,
+  onCreateAdmin,
   onNavigate,
 }) {
   const [hubFilter, setHubFilter] = useState('all');
@@ -79,6 +80,9 @@ export default function AdminDashboard({
   const [adminNotice, setAdminNotice] = useState('');
   const [userCategory, setUserCategory] = useState('ALL');
   const [userSearch, setUserSearch] = useState('');
+  const [adminFormOpen, setAdminFormOpen] = useState(false);
+  const [adminForm, setAdminForm] = useState({ username: '', email: '', first_name: '', last_name: '', password: '' });
+  const [adminSaving, setAdminSaving] = useState(false);
 
   const pendingCount = verifications.filter((v) => !v.verified).length;
   const roleCategories = [
@@ -154,8 +158,9 @@ export default function AdminDashboard({
         <section aria-labelledby="users-heading" className="pw-card p-4 p-lg-5">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
             <div><p className="small fw-bold text-primary mb-1">ACCOUNT DIRECTORY</p><h2 id="users-heading" className="h4 fw-bold mb-1">Users by category</h2><p className="small text-secondary mb-0">Live account totals from the admin user records.</p></div>
-            <div className="small text-secondary">{users.length} total accounts</div>
+            <div className="d-flex align-items-center gap-3"><span className="small text-secondary">{users.length} total accounts</span><button type="button" className="btn btn-pw-primary btn-sm" onClick={() => setAdminFormOpen((open) => !open)}>{adminFormOpen ? 'Close form' : 'Create admin'}</button></div>
           </div>
+          {adminFormOpen && <form className="pw-card-subtle p-3 p-lg-4 mb-4" onSubmit={async (event) => { event.preventDefault(); setAdminSaving(true); try { await onCreateAdmin(adminForm); setAdminForm({ username: '', email: '', first_name: '', last_name: '', password: '' }); setAdminFormOpen(false); setAdminNotice('Admin account created. They can now sign in using the Admin option.'); } catch (error) { setAdminNotice(error.message); } finally { setAdminSaving(false); } }}><h3 className="h6 fw-bold">Create an administrator account</h3><p className="small text-secondary">The new administrator can sign in through the custom Admin login with their username and password.</p><div className="row g-3"><label className="col-12 col-md-6 small fw-semibold">Username<input required maxLength="150" value={adminForm.username} onChange={(event) => setAdminForm({ ...adminForm, username: event.target.value })} className="form-control mt-1" /></label><label className="col-12 col-md-6 small fw-semibold">Email<input required type="email" value={adminForm.email} onChange={(event) => setAdminForm({ ...adminForm, email: event.target.value })} className="form-control mt-1" /></label><label className="col-12 col-md-6 small fw-semibold">First name<input value={adminForm.first_name} onChange={(event) => setAdminForm({ ...adminForm, first_name: event.target.value })} className="form-control mt-1" /></label><label className="col-12 col-md-6 small fw-semibold">Last name<input value={adminForm.last_name} onChange={(event) => setAdminForm({ ...adminForm, last_name: event.target.value })} className="form-control mt-1" /></label><label className="col-12 col-md-6 small fw-semibold">Temporary password<input required type="password" minLength="8" value={adminForm.password} onChange={(event) => setAdminForm({ ...adminForm, password: event.target.value })} className="form-control mt-1" /></label></div><button type="submit" disabled={adminSaving} className="btn btn-pw-primary btn-sm mt-3">{adminSaving ? 'Creating...' : 'Create admin account'}</button></form>}
           <div className="row g-3 mb-4">
             {roleCategories.map((role) => <div className="col-6 col-lg-3" key={role.id}><button type="button" onClick={() => setUserCategory(userCategory === role.id ? 'ALL' : role.id)} aria-pressed={userCategory === role.id} className={`pw-card-subtle p-3 p-lg-4 text-start w-100 h-100 ${userCategory === role.id ? 'border-primary' : ''}`}><span className="small fw-semibold text-secondary d-block">{role.label}</span><span className="h2 fw-bold text-dark d-block mb-0 mt-1">{userCounts[role.id] || 0}</span></button></div>)}
           </div>

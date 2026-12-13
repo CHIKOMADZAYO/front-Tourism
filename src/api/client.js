@@ -128,8 +128,7 @@ export const api = {
   submitKyc: (formData) => apiRequest('/kyc/', { method: 'POST', body: formData }),
   providerMe: () => apiRequest('/providers/me/'),
   updateProviderProfile: (formData) => apiRequest('/providers/me/', { method: 'PATCH', body: formData }),
-  adminStatus: () => apiRequest('/auth/admin-status/', { auth: false }),
-  adminBootstrap: (payload) => apiRequest('/auth/admin-bootstrap/', { method: 'POST', body: payload, auth: false }),
+  createAdminUser: (payload) => apiRequest('/admin/users/create/', { method: 'POST', body: payload }),
   experiences: (params = {}, { authenticated = false } = {}) => {
     const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value && value !== 'all'));
     return apiRequest(`/experiences/${query.size ? `?${query}` : ''}`, { auth: authenticated });

@@ -394,6 +394,12 @@ export default function App() {
     setVerificationAudit(audit);
   };
 
+  const handleCreateAdmin = async (payload) => {
+    await api.createAdminUser(payload);
+    const users = await api.adminUsers();
+    setAdminUsers(users.map(mapAdminUser));
+  };
+
   const handleResolveComplaint = async (id, payload) => {
     await api.resolveComplaint(id, payload);
     setAdminComplaints(await api.complaints());
@@ -599,6 +605,7 @@ export default function App() {
                   <AdminDashboard
                     heatmap={heatmap}
                     users={adminUsers}
+                    onCreateAdmin={handleCreateAdmin}
                     verifications={verifications}
                     stats={adminStats}
                     auditLog={verificationAudit}
