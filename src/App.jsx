@@ -416,25 +416,17 @@ export default function App() {
     return digits;
   };
 
-  const confirmedProviderBookings = [
-    ...bookings.map((b) => ({
-      id: b.id,
-      title: `${b.touristName || 'Guest'} · ${b.guests} Guests`,
-      subtitle: `${b.date} · M-Pesa Paid · ${b.serviceTitle}`,
-      touristName: b.touristName || 'Guest',
-      whatsapp: toWaDigits(b.touristPhone),
-    })),
-    ...proposals
-      .filter((p) => p.status === 'accepted')
-      .map((p) => ({
-        id: p.id.toUpperCase(),
-        title: `${p.touristName} · AI Dispatch Accepted`,
-        subtitle: p.schedule,
-        touristName: p.touristName,
-        whatsapp: p.whatsapp,
-      })),
-  ];
-
+  const confirmedProviderBookings = bookings
+    .filter((booking) => ['CONFIRMED', 'CHECKED_IN', 'COMPLETED'].includes(booking.bookingStatus))
+    .map((booking) => ({
+      id: booking.id,
+      title: `${booking.touristName || 'Guest'} � ${booking.guests} ${booking.guests === 1 ? 'Guest' : 'Guests'}`,
+      subtitle: [booking.date, booking.timeSlot, booking.serviceTitle, booking.destination].filter(Boolean).join(' � '),
+      touristName: booking.touristName || 'Guest', whatsapp: toWaDigits(booking.touristPhone),
+      date: booking.date, timeSlot: booking.timeSlot, serviceTitle: booking.serviceTitle,
+      guests: booking.guests, totalKes: booking.totalKes, paymentStatus: booking.status,
+      status: booking.bookingStatus, jetty: booking.jetty,
+    }));
   const hasToken = Boolean(window.localStorage.getItem('pwanieco_access_token'));
   const homePath = PAGE_PATHS[homePortal(sessionUser.role, sessionUser.user?.is_verified)] || '/';
   const pageMeta = PAGE_TITLES[activePage] || PAGE_TITLES.landing;
@@ -558,6 +550,7 @@ export default function App() {
                     proposals={proposals}
                     confirmedProviderBookings={confirmedProviderBookings}
                     sessionUser={sessionUser}
+                    bookings={bookings}
                     revenueSplit={revenueSplit}
                     onAcceptProposal={handleAcceptProposal}
                     onDeclineProposal={handleDeclineProposal}
