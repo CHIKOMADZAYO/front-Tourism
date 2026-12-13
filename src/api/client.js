@@ -137,6 +137,7 @@ export const api = {
   searchExperiences: (query, coastal_hub) => apiRequest('/ai/nlp-search/', {
     method: 'POST', body: { query, ...(coastal_hub ? { coastal_hub } : {}) }, auth: false,
   }),
+  touristBookings: () => apiRequest('/bookings/'),
   createExperience: (payload) => apiRequest('/experiences/', { method: 'POST', body: payload }),
   updateExperience: (id, payload) => apiRequest(`/experiences/${id}/`, { method: 'PATCH', body: payload }),
   deleteExperience: (id) => apiRequest(`/experiences/${id}/`, { method: 'DELETE' }),
@@ -262,6 +263,8 @@ export function mapBooking(booking) {
     serviceId: String(booking.experience), serviceTitle: booking.experience_title,
     destination: booking.coastal_hub, date: booking.scheduled_date, guests: booking.guest_count,
     totalKes: Number(booking.total_amount_kes), providerName: booking.assigned_provider_name,
+    timeSlot: booking.time_slot || '',
+    communityContributionKes: Number(booking.mpesa_payment?.revenue_split?.bmu_conservation_kes || 0) + Number(booking.mpesa_payment?.revenue_split?.cfa_community_kes || 0),
     whatsapp: wa?.wa_me_url ? wa.wa_me_url.match(/wa\.me\/(\d+)/)?.[1] || '' : '',
     jetty: wa?.jetty_pin || '', status: payment?.status === 'SUCCESS' ? 'M-Pesa Confirmed' : booking.status,
     touristName: booking.tourist_username, touristPhone: payment?.phone_number || '',
@@ -300,6 +303,8 @@ export function mapAdminUser(user) {
   const missing = required.filter((docType) => !uploaded.has(docType));
   return {
     id: user.id, name: `${user.first_name} ${user.last_name}`.trim() || user.username,
+    username: user.username, email: user.email, phone: user.phone_number,
+    createdAt: user.created_at, hubName: user.hub_name || user.coastal_hub || '',
     docs: `${user.kyc_status} · ${uploaded.size} document${uploaded.size === 1 ? '' : 's'} uploaded`,
     credentials: user.provider_credentials || {},
     verified: user.is_verified,

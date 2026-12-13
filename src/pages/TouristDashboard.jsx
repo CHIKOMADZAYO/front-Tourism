@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { IMAGES, TOUR_GUIDES, BOAT_CHARTERS } from '../data/pwaniecoData';
 import { CoastalImage, QrPassSvg } from '../components/SharedUI';
 
 const isUpcoming = (booking) => {
@@ -35,9 +34,7 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
   });
   const paidBookings = bookings.filter((booking) => /confirmed|paid|complete/i.test(booking.status || ''));
   const totalPaid = paidBookings.reduce((sum, booking) => sum + Number(booking.totalKes || 0), 0);
-  const conservationImpact = Math.round(totalPaid * 0.18);
-  const amina = TOUR_GUIDES[0];
-  const wasini = BOAT_CHARTERS[1];
+  const communityContribution = bookings.reduce((sum, booking) => sum + Number(booking.communityContributionKes || 0), 0);
 
   const handleReviewSubmit = async (e, bookingId) => {
     e.preventDefault();
@@ -45,21 +42,6 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
       await onMarkReviewed(bookingId, reviewRating, reviewText);
       setReviewingId(null); setReviewText(''); setReviewRating(5);
     } catch (err) { window.alert(err.message); }
-  };
-
-  const recommendationMatches = (destination) => destination && (amina.destination.toLowerCase() === destination.toLowerCase() || wasini.destination.toLowerCase() === destination.toLowerCase());
-  const preferredDestination = nextTrip?.destination || '';
-  const recommendations = [
-    { type: 'guide', item: amina, matches: !preferredDestination || recommendationMatches(preferredDestination) },
-    { type: 'boat', item: wasini, matches: !preferredDestination || recommendationMatches(preferredDestination) },
-  ];
-
-  const bookRecommendation = (recommendation) => {
-    if (recommendation.type === 'guide') {
-      onBookService({ serviceId: `${amina.id}:${amina.packages[0].id}`, serviceType: 'guide', serviceTitle: `${amina.name} — ${amina.packages[0].name}`, destination: amina.destination, pricePerGuest: amina.packages[0].price, providerName: amina.name, whatsapp: amina.whatsapp, jetty: amina.packages[0].meetingPoint, image: amina.packages[0].image });
-      return;
-    }
-    onBookService({ serviceId: wasini.id, serviceType: 'boat', serviceTitle: wasini.name, destination: wasini.destination, pricePerGuest: wasini.pricePerGuest, providerName: wasini.captain, whatsapp: wasini.whatsapp, jetty: wasini.jetty, image: wasini.image });
   };
 
   return (
@@ -100,7 +82,7 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
         <div className="row g-3">
           <div className="col-12 col-sm-4"><div className="pw-card p-4 h-100"><span className="small fw-semibold text-secondary d-block">Upcoming Trips</span><span className="h2 fw-bold text-dark tabular-nums mt-1 d-block mb-0">{upcoming.length}</span></div></div>
           <div className="col-12 col-sm-4"><div className="pw-card p-4 h-100"><span className="small fw-semibold text-secondary d-block">Confirmed M-Pesa Payments</span><span className="h2 fw-bold text-primary tabular-nums mt-1 d-block mb-0">KES {totalPaid.toLocaleString()}</span></div></div>
-          <div className="col-12 col-sm-4"><div className="pw-card p-4 h-100"><span className="small fw-semibold text-secondary d-block">Estimated community contribution</span><span className="h2 fw-bold text-success tabular-nums mt-1 d-block mb-1">KES {conservationImpact.toLocaleString()}</span><span className="small text-secondary">Estimate: 18% of confirmed payments, pending verified payout data.</span></div></div>
+          <div className="col-12 col-sm-4"><div className="pw-card p-4 h-100"><span className="small fw-semibold text-secondary d-block">Recorded community contribution</span><span className="h2 fw-bold text-success tabular-nums mt-1 d-block mb-1">KES {communityContribution.toLocaleString()}</span><span className="small text-secondary">Based on contribution amounts recorded for your bookings.</span></div></div>
         </div>
 
         <section aria-labelledby="bookings-title">
@@ -135,8 +117,7 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
           )}
         </section>
 
-        <section className="pt-2"><div className="d-flex align-items-center justify-content-between gap-3 mb-3"><div><h2 className="h4 fw-bold mb-1">Suggested for your coast trip</h2><p className="small text-secondary mb-0">{preferredDestination ? `A starting point for exploring around ${preferredDestination}; availability is confirmed during booking.` : 'Explore popular guide and boat experiences; availability is confirmed during booking.'}</p></div><button type="button" onClick={() => onNavigate('guides')} className="btn btn-link p-0 fw-semibold text-decoration-none flex-shrink-0">Browse All</button></div>
-          <div className="row g-4">{recommendations.map(({ type, item }) => <div className="col-12 col-md-6 d-flex" key={item.id}><article className="pw-card p-4 d-flex align-items-center justify-content-between gap-3 w-100"><div className="d-flex align-items-center gap-3 min-w-0"><CoastalImage src={type === 'guide' ? IMAGES.aminaGuide : IMAGES.wasiniReef} alt={item.name} className={type === 'guide' ? 'rounded-circle object-fit-cover flex-shrink-0' : 'rounded-3 object-fit-cover flex-shrink-0'} style={{ width: '64px', height: '64px' }} fallbackTitle={item.name} /><div className="min-w-0"><p className="small fw-semibold text-primary mb-0">{type === 'guide' ? 'Local guide' : 'Boat experience'}{preferredDestination && !recommendationMatches(preferredDestination) ? ` · Popular in ${item.destination}` : ''}</p><h3 className="h6 fw-bold mb-0">{item.name}</h3><p className="small text-secondary mb-0">{item.destination} · KES {(type === 'guide' ? item.packages[0].price : item.pricePerGuest).toLocaleString()}/guest</p></div></div><button type="button" onClick={() => bookRecommendation({ type, item })} className="btn btn-pw-primary btn-sm flex-shrink-0">Book</button></article></div>)}</div>
+        <section className="pt-2"><div className="d-flex align-items-center justify-content-between gap-3 mb-3"><div><h2 className="h4 fw-bold mb-1">Discover coastal experiences</h2><p className="small text-secondary mb-0">Browse current boat and guide listings to find your next trip.</p></div><div className="d-flex gap-2"><button type="button" onClick={() => onNavigate('boats')} className="btn btn-pw-secondary btn-sm">Browse boats</button><button type="button" onClick={() => onNavigate('guides')} className="btn btn-pw-primary btn-sm">Browse guides</button></div></div>
         </section>
       </div>
 

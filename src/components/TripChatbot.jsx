@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { api, mapExperience } from '../api/client';
+import { api, mapBooking, mapExperience } from '../api/client';
 import { CoastalImage } from './SharedUI';
 
 const QUICK_PROMPTS = [
   { label: 'Recommend experiences', text: 'Recommend some experiences' },
   { label: 'Boats', text: 'Recommend a boat' },
   { label: 'Tour guides', text: 'Recommend a tour guide' },
-  { label: 'Dhow sunset', text: 'dhow sunset' },
+  { label: 'My bookings', text: 'show my bookings' },
+  { label: 'Help', text: 'help' },
 ];
 
 function isBoatExperience(exp) {
@@ -76,13 +77,14 @@ function botTextFor(intent, query, count) {
   return 'Here are experiences available right now:';
 }
 
-export default function TripChatbot({ sessionUser, activePage, onSelectBoat, onSelectGuide }) {
+export default function TripChatbot({ sessionUser, activePage, onNavigate, onSelectBoat, onSelectGuide }) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([]);
   const [experiences, setExperiences] = useState([]);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState('');
+  const [busy, setBusy] = useState(false);
   const hasLoadedRef = useRef(false);
   const messagesEndRef = useRef(null);
 
@@ -106,6 +108,52 @@ export default function TripChatbot({ sessionUser, activePage, onSelectBoat, onS
       ...prev,
       { id: `bot-${Date.now()}`, from: 'bot', text: botTextFor(intent, text, recommended.length), items: recommended },
     ]);
+  };
+
+  const handleAssistantQuery = async (text) => {
+    const normalized = text.toLowerCase();
+    if (/\b(help|what can you do|options)\b/.test(normalized)) {
+      setMessages((prev) => [...prev, { id: `bot-${Date.now()}`, from: 'bot', text: 'I can search live coastal experiences, filter boats or guides by destination, open a listing, take you to booking, and show your bookings. Try “snorkelling in Watamu”, “find a guide in Lamu”, or “show my bookings”.' }]);
+      return;
+    }
+    if (/\b(my )?(booking|bookings|trips|reservations)\b/.test(normalized)) {
+      setBusy(true);
+      try {
+        const rows = (await api.touristBookings()).map(mapBooking);
+        setMessages((prev) => [...prev, { id: `bot-${Date.now()}`, from: 'bot', text: rows.length ? `You have ${rows.length} booking${rows.length === 1 ? '' : 's'}. Choose one to view its details.` : 'There are no bookings on your account yet.', bookings: rows }]);
+      } catch (err) {
+        setMessages((prev) => [...prev, { id: `bot-${Date.now()}`, from: 'bot', text: `I couldn’t retrieve your bookings: ${err.message}` }]);
+      } finally { setBusy(false); }
+      return;
+    }
+    if (/\b(book|booking|reserve)\b/.test(normalized) && /\b(how|where|start|make)\b/.test(normalized)) {
+      onNavigate('booking');
+      return;
+    }
+    if (/\b(boat|boats|dhow|charter|snorkel|sail|reef)\b/.test(normalized) && !/\b(guide|guides)\b/.test(normalized)) {
+      const destination = ['mombasa', 'diani', 'watamu', 'kilifi', 'lamu'].find((place) => normalized.includes(place));
+      onNavigate('boats', { destination: destination || 'all', keyword: text });
+      return;
+    }
+    if (/\b(guide|guides|walking tour|history|food tour)\b/.test(normalized)) {
+      const destination = ['mombasa', 'diani', 'watamu', 'kilifi', 'lamu'].find((place) => normalized.includes(place));
+      onNavigate('guides', { destination: destination || 'all', keyword: text });
+      return;
+    }
+    setBusy(true);
+    try {
+      const result = await api.searchExperiences(text);
+      const ranked = result.results || [];
+      setExperiences((current) => {
+        const byId = new Map(current.map((item) => [String(item.id), item]));
+        ranked.forEach((item) => byId.set(String(item.id), item));
+        return Array.from(byId.values());
+      });
+      const { intent, items } = recommendExperiences(ranked, text);
+      setMessages((prev) => [...prev, { id: `bot-${Date.now()}`, from: 'bot', text: botTextFor(intent, text, items.length), items }]);
+    } catch {
+      appendRecommendation(experiences, text);
+    } finally { setBusy(false); }
   };
 
   const loadExperiences = async () => {
@@ -153,10 +201,10 @@ export default function TripChatbot({ sessionUser, activePage, onSelectBoat, onS
   const handleSend = (e, presetText) => {
     if (e) e.preventDefault();
     const text = (presetText ?? input).trim();
-    if (!text || loading) return;
+    if (!text || loading || busy) return;
     setInput('');
     setMessages((prev) => [...prev, { id: `user-${Date.now()}`, from: 'user', text, items: [] }]);
-    appendRecommendation(experiences, text);
+    void handleAssistantQuery(text);
   };
 
   const handleRefresh = () => {
@@ -223,6 +271,12 @@ export default function TripChatbot({ sessionUser, activePage, onSelectBoat, onS
                 >
                   {message.text}
                 </p>
+                {message.bookings?.map((booking) => (
+                  <button key={booking.id} type="button" onClick={() => onNavigate('tourist-dashboard')} className="pw-card p-3 text-start w-100">
+                    <span className="fw-semibold d-block">{booking.serviceTitle}</span>
+                    <span className="small text-secondary">{booking.destination} · {booking.date} · {booking.id} · {booking.status}</span>
+                  </button>
+                ))}
                 {message.items?.map((exp) => (
                   <button
                     key={exp.id}
@@ -276,7 +330,7 @@ export default function TripChatbot({ sessionUser, activePage, onSelectBoat, onS
                 key={prompt.text}
                 type="button"
                 onClick={() => handleSend(null, prompt.text)}
-                disabled={loading || !experiences.length}
+                disabled={loading || busy}
                 className="btn btn-pw-secondary btn-sm"
               >
                 {prompt.label}
@@ -297,7 +351,7 @@ export default function TripChatbot({ sessionUser, activePage, onSelectBoat, onS
               className="form-control"
               autoFocus
             />
-            <button type="submit" disabled={!input.trim() || loading} className="btn btn-pw-primary btn-sm px-3" aria-label="Send message">
+            <button type="submit" disabled={!input.trim() || loading || busy} className="btn btn-pw-primary btn-sm px-3" aria-label="Send message">
               <span className="material-symbols-outlined" aria-hidden="true">send</span>
             </button>
           </form>

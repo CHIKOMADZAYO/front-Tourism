@@ -178,6 +178,7 @@ export default function App() {
   const [proposals, setProposals] = useState([]);
   const [heatmap, setHeatmap] = useState([]);
   const [verifications, setVerifications] = useState([]);
+  const [adminUsers, setAdminUsers] = useState([]);
   const [adminStats, setAdminStats] = useState(null);
   const [verificationAudit, setVerificationAudit] = useState([]);
   const [adminComplaints, setAdminComplaints] = useState([]);
@@ -228,6 +229,7 @@ export default function App() {
         setSessionUser({ user: me, name: `${me.first_name} ${me.last_name}`.trim() || me.username, role: me.role, phone: me.phone_number, email: me.email });
         setBookings(rawBookings.map(mapBooking)); setProposals(rawDispatches.map(mapDispatch));
         setHeatmap(mapHeatmap(rawHeat));
+        setAdminUsers(rawUsers.map(mapAdminUser));
         setVerifications(rawUsers.filter((u) => ['TOUR_GUIDE','BOAT_CAPTAIN'].includes(u.role)).map(mapAdminUser));
         setAdminStats(rawStats);
         setVerificationAudit(rawAudit);
@@ -338,6 +340,7 @@ export default function App() {
       Promise.all([api.heatmap(), api.adminUsers(), api.adminStats(), api.adminVerificationAudit(), api.complaints(), api.adminExperiences()])
         .then(([rawHeat, rawUsers, stats, audit, complaints, experiences]) => {
           setHeatmap(mapHeatmap(rawHeat));
+          setAdminUsers(rawUsers.map(mapAdminUser));
           setVerifications(rawUsers.filter((u) => ['TOUR_GUIDE','BOAT_CAPTAIN'].includes(u.role)).map(mapAdminUser));
           setAdminStats(stats);
           setVerificationAudit(audit);
@@ -359,6 +362,7 @@ export default function App() {
     setBookings([]);
     setProposals([]);
     setVerifications([]);
+    setAdminUsers([]);
     setAdminStats(null);
     setVerificationAudit([]);
     setDataError('');
@@ -384,6 +388,7 @@ export default function App() {
   const handleVerifyProvider = async (verId, safetyGearCertified, reason = '') => {
     await api.verifyUser(verId, !reason, safetyGearCertified, reason);
     const [users, audit] = await Promise.all([api.adminUsers(), api.adminVerificationAudit()]);
+    setAdminUsers(users.map(mapAdminUser));
     setVerifications(users.filter((u) => ['TOUR_GUIDE','BOAT_CAPTAIN'].includes(u.role)).map(mapAdminUser));
     setVerificationAudit(audit);
   };
@@ -597,6 +602,8 @@ export default function App() {
                 {withSuspense(
                   <AdminDashboard
                     heatmap={heatmap}
+                    users={adminUsers}
+                    users={adminUsers}
                     verifications={verifications}
                     stats={adminStats}
                     auditLog={verificationAudit}
@@ -629,6 +636,7 @@ export default function App() {
         <TripChatbot
           sessionUser={sessionUser}
           activePage={activePage}
+          onNavigate={handleNavigate}
           onSelectBoat={handleSelectBoat}
           onSelectGuide={handleSelectGuide}
         />
