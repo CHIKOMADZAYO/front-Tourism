@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Footer, Navbar, PageSkeleton, PreFooterCta } from './components/SharedUI';
+import OperationsShell from './components/OperationsShell';
 import { api, clearTokens, getRevenueSplit, loadRevenueSplit, mapAdminUser, mapBooking, mapDispatch, mapHeatmap, saveTokens } from './api/client';
 
 const LandingPage = lazy(() => import('./pages/LandingPage'));
@@ -431,6 +432,7 @@ export default function App() {
   const homePath = PAGE_PATHS[homePortal(sessionUser.role, sessionUser.user?.is_verified)] || '/';
   const pageMeta = PAGE_TITLES[activePage] || PAGE_TITLES.landing;
   const withSuspense = (element) => <Suspense fallback={<PageSkeleton />}>{element}</Suspense>;
+  const useOperationsShell = ['admin-dashboard', 'provider-dashboard', 'provider-experiences', 'provider-onboarding'].includes(activePage);
 
   const showPreFooter = [
     'landing',
@@ -449,9 +451,10 @@ export default function App() {
       <title>{pageMeta.title}</title>
       <meta name="description" content={pageMeta.description} />
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navbar activePage={activePage} onNavigate={handleNavigate} sessionUser={sessionUser} onLogout={handleLogout} authReady={authReady} />
+      {!useOperationsShell && <Navbar activePage={activePage} onNavigate={handleNavigate} sessionUser={sessionUser} onLogout={handleLogout} authReady={authReady} />}
 
-      <main className="flex-grow-1" id="main-content" tabIndex={-1}>
+      {useOperationsShell && <OperationsShell role={sessionUser.role} user={sessionUser} activePage={activePage} onNavigate={handleNavigate} onLogout={handleLogout} />}
+      <main className={`flex-grow-1 ${useOperationsShell ? 'ops-main-layout' : ''}`} id="main-content" tabIndex={-1}>
         {dataError && <div className="container pt-3"><div className="alert alert-danger py-2 small" role="alert">API error: {dataError}</div></div>}
         <Routes>
           <Route path="/" element={withSuspense(<LandingPage onNavigate={handleNavigate} revenueSplit={revenueSplit} />)} />
@@ -623,7 +626,7 @@ export default function App() {
       </main>
 
       {showPreFooter && <PreFooterCta onNavigate={handleNavigate} />}
-      <Footer onNavigate={handleNavigate} />
+      {!useOperationsShell && <Footer onNavigate={handleNavigate} />}
       <Suspense fallback={null}>
         <TripChatbot
           sessionUser={sessionUser}
