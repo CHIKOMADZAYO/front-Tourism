@@ -127,6 +127,8 @@ export const api = {
   createExperience: (payload) => apiRequest('/experiences/', { method: 'POST', body: payload }),
   updateExperience: (id, payload) => apiRequest(`/experiences/${id}/`, { method: 'PATCH', body: payload }),
   deleteExperience: (id) => apiRequest(`/experiences/${id}/`, { method: 'DELETE' }),
+  unsplashSearch: (query, orientation = 'landscape') =>
+    apiRequest(`/images/unsplash-search/?q=${encodeURIComponent(query)}&orientation=${orientation}`),
   bookings: () => apiRequest('/bookings/'),
   createBooking: (payload) => apiRequest('/bookings/', { method: 'POST', body: payload }),
   payBooking: (id, phone_number) => apiRequest(`/bookings/${id}/pay-mpesa/`, { method: 'POST', body: { phone_number } }),

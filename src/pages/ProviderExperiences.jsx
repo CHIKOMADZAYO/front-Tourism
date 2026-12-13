@@ -21,6 +21,10 @@ export default function ProviderExperiences({ sessionUser, onNavigate }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [photoQuery, setPhotoQuery] = useState('');
+  const [photoResults, setPhotoResults] = useState([]);
+  const [photoSearching, setPhotoSearching] = useState(false);
+  const [photoError, setPhotoError] = useState('');
 
   const loadExperiences = useCallback(async () => {
     setLoading(true);
@@ -35,7 +39,20 @@ export default function ProviderExperiences({ sessionUser, onNavigate }) {
   useEffect(() => { loadExperiences(); }, [loadExperiences]);
 
   const setField = (event) => setForm((prev) => ({ ...prev, [event.target.name]: event.target.value }));
-  const resetForm = () => { setForm({ ...EMPTY_FORM, coastal_hub: sessionUser?.user?.coastal_hub || 'DIANI' }); setEditingId(null); };
+
+  const searchPhotos = async (event) => {
+    if (event) event.preventDefault();
+    const fallback = `${form.coastal_hub.replace('_', ' ')} ${form.category.replace('_', ' ').toLowerCase()}`;
+    const query = photoQuery.trim() || fallback;
+    setPhotoSearching(true); setPhotoError('');
+    try {
+      const data = await api.unsplashSearch(query);
+      setPhotoResults(data.results || []);
+      if (!(data.results || []).length) setPhotoError(`No photos found for “${query}”. Try different terms.`);
+    } catch (err) { setPhotoResults([]); setPhotoError(err.message); }
+    finally { setPhotoSearching(false); }
+  };
+  const resetForm = () => { setForm({ ...EMPTY_FORM, coastal_hub: sessionUser?.user?.coastal_hub || 'DIANI' }); setEditingId(null); setPhotoResults([]); setPhotoError(''); setPhotoQuery(''); };
 
   const beginEdit = (experience) => {
     setEditingId(experience.id);
@@ -152,6 +169,48 @@ export default function ProviderExperiences({ sessionUser, onNavigate }) {
             <div className="col-12">
               <label className="form-label small fw-semibold" htmlFor="exp-image">Image URL (optional)</label>
               <input id="exp-image" name="image_url" type="url" maxLength="280" value={form.image_url} onChange={setField} className="form-control" />
+            </div>
+            <div className="col-12">
+              <label className="form-label small fw-semibold" htmlFor="exp-photo-query">Find a photo on Unsplash (optional)</label>
+              <div className="d-flex gap-2">
+                <input
+                  id="exp-photo-query"
+                  type="search"
+                  value={photoQuery}
+                  onChange={(e) => setPhotoQuery(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); searchPhotos(); } }}
+                  placeholder="e.g. dhow boat diani beach — leave blank to use hub + category"
+                  className="form-control"
+                />
+                <button type="button" onClick={searchPhotos} disabled={photoSearching} className="btn btn-pw-secondary text-nowrap">
+                  {photoSearching ? 'Searching…' : 'Search photos'}
+                </button>
+              </div>
+              {photoError && <div className="small text-danger mt-2" role="alert">{photoError}</div>}
+              {photoResults.length > 0 && (
+                <div className="row g-2 mt-1">
+                  {photoResults.map((photo) => (
+                    <div key={photo.id} className="col-6 col-md-3">
+                      <button
+                        type="button"
+                        onClick={() => setForm((prev) => ({ ...prev, image_url: photo.url }))}
+                        className={`btn p-0 w-100 border rounded-2 overflow-hidden ${form.image_url === photo.url ? 'border-primary border-3' : ''}`}
+                        aria-label={`Use photo by ${photo.photographer || 'Unsplash photographer'}`}
+                      >
+                        <img src={photo.thumb_url || photo.url} alt={photo.alt_description || 'Unsplash photo'} className="img-fluid w-100" style={{ aspectRatio: '4 / 3', objectFit: 'cover' }} loading="lazy" />
+                      </button>
+                      <div className="small text-secondary mt-1">
+                        {photo.photographer ? <>Photo by {photo.photographer}</> : 'Unsplash'}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {form.image_url && (
+                <div className="mt-2">
+                  <img src={form.image_url} alt="" className="img-fluid rounded-2" style={{ maxHeight: 180, objectFit: 'cover' }} />
+                </div>
+              )}
             </div>
             <div className="col-12 d-flex gap-2">
               <button type="submit" disabled={saving || (!editingId && !sessionUser?.user?.is_verified)} className="btn btn-pw-primary">{saving ? 'Saving…' : editingId ? 'Save changes' : 'Create experience'}</button>

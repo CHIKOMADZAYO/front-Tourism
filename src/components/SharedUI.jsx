@@ -753,7 +753,7 @@ export function Footer({ onNavigate }) {
         </div>
 
         <div className="pt-3 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 small" style={{ color: 'rgba(255,255,255,0.72)' }}>
-          <span>© 2026 PwaniEco &amp; PwaniExplore. All rights reserved.</span>
+          <span>© 2026 PwaniEco &amp; PwaniExplore. All rights reserved. Photos via <a href="https://unsplash.com" target="_blank" rel="noreferrer" style={{ color: 'rgba(255,255,255,0.85)' }}>Unsplash</a>.</span>
           <span>M-Pesa · WhatsApp · QR Jetty Check-In</span>
         </div>
       </div>
