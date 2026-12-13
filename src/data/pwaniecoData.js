@@ -1,30 +1,17 @@
 export const IMAGES = {
-  heroDhow:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDHBoC-45nn9Addcl2kMRWj4OtEqmWK-y80csWj6uAQvLMcXnPyW_8dxXVslxVVROAjSLikmAsDCsXI81zDmJ3KllOdG6bQodKV3dA7u9OV-zCqWWBK1xnH6vxEaGu9q0HOEE6OIvDrVkk7fu1BOFRYyAzS5m2PALQCikvBLQKB-wbHPW27wjngfll6rUE3LbxD7S9OzECPdFjMHv5hoM_G9spGi-rtSp967cMZwVyWe07tW3He8lIyTw',
-  sunsetDhow:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB--ghGodcSr3o6RNpXOhdHCEDHjrTEOh60N_ZZ_da8lLpdmbAkY8y7141xNhorudCMehLujGdnBowVUDphpvXBeDnNv6qN0K0fFAv_94KQdBP95ll69zQmUEZQicOSGuVPUORV3fsfW5E-USRn1TLJPgk0zSzX56n4SUcbskhvuk7yAHSmU15TzjWLk1NUyr3T0VIsV6isFA5qSehpyjKH7dIGMDZHLRMJeheds3s0Xgktiq3hMwM3OV0',
-  aminaGuide:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA1imgWHwU0i189d_-Lu8j5hA0jIquTHcLk1ZdmdMRBMuwCWLEePt3yithqUqdB_mMUi6Ej9PzfrZfMbYsW1YTEAgUpvSNjWXaGpYAf8y0wQ7ys2rGg10m5c8z30RNyaWW448-jELugD-YfzU9R-V0ulZgwPY0Q_VrD2Ixw0M92IfyXM_s4iDC-4VQucilU1fX8zPKs7G21y7DBvfyqa1iA_uOAc-RWrJvrZT41zbl71WO4fjs',
-  jumaGuide:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAXe5bVT9Hn8lOrlLicNzvWVIAu5Tp28EEdU25hSpxvVWxSfoOktfm48exQ__taVfQ5FgT2lnrMxsU-wCUoI-SBH0xATiH1nqed4TSFAZqhzktIkXF8wkQnKb4Fs23l_3zQgWl144Xma0SJGr89Uf8PpBsFBMId5hdKdMOFTWNGqdLNfdFkP35rIg3rNKxAStF3j6w9G9n1cyQ6AbYbSatHAGf6lWCZa7UhC906zNXgA-mS',
-  fatumaGuide:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDPnYLdY6goMUaeWmoCDBYXTLt9CRxzhdXfexF9EOn0Z1Tpj8qJdn7VtKPQelmfQdcF_PsHfQuAob3WYJLFwZygBSzZQROtQ6DnNMU4oOW-QmkPWBZmK1t4fLmoLESUylOuWbROBPcjBepsc6SRAvX7hOlBtufulZTbyB9DfuGtY6DMSPlGNB3d580tQYDHbBClWn8spT1hFiM1QJhzhBYc0Ij_Dv2dee3rb-SSKl_TFAC5os1p',
-  mombasaHub:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB2vwt3IcaKAztrgWdxRT_bWKwORtFNRa3Z7R89FHQY4JtF26PfCUMox3UZG2Z1L548A9ypuAxFM8-69Mj6BvMfDdYiVWR7Ue3bHBvt-GrrhRyDDfif2aut8aykTPnLhHJWfAXn_4i9F7B1mO160fcYlh1mGGAX3zc2ElQo9VeIBiuS1Bwq4Hjj0yfZJ_kj80WjCk5RvivLouPC2D48u61ui8l8U2iNoTyY3Va9SRLV3uqICS4',
-  dianiHub:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCZj6oAI8UPLcdWX_-JqqrUNG9VY3ROvIvFdm8buWjdf9oIRY-p6tRDRcdiC9DvLhZm70V-peaM_u6QZsiT-pVP0guegctJW3mEdUp-5GSDAy79iGEgEyx1TuVqHXpJbM59Nc6tmulOjgZWPdAi8W7MY191h8KrnRtRKLS6G9nIUKlpPlwlRQfovAj3jAyf9L7qb4jxTVaxcLIkqzZWgYqm6xRaz4TtgPZcpmrLV7aWXBWWIQ',
-  watamuHub:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAnumPDJ7VtYyFikiWnpO36xSHSGO_MYLiVsaNvQoTgcwp6DIVK0rivmUKXioFod3sfh0QJWi453zJa00trVXANaaTgXwjN5LkBhuVqTYCBiSCHPVbTp5rxZ9oQ6mcpLPi5e6e35y5rvI7QEXXkwUYy5Eeeshd89XyUghI24e3W_MFsvv_PZz1Vy2n9VBPzL-kbhYTcTR1R5Gw8T3bkS21NouXoayaqKc12YwrI9cDLpxf6teo',
-  kilifiHub:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB3fwBSxVY_dDhtFLHccVj8kr6jPtAmVJrgDcX-7JDbIhfeuNk2s5Fi_0l0tG7C4wtjUR1eMTEZHUq3QG8NiiH0WdS4ZCLvgGemqoF_vGbsTJwrLjuJUIgaU1eC13islbWdarFDv8e7B8YSWuv3fncuknLhCew0H_cJUbA7xKpYiPKzrzvPAQXYlIItHKf6Hivi4-nrIJDRwPC_dn5ATaoOcNj8r07T3a7LVSXIkih9zwV4rQ',
-  lamuHub:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDzLFTaquWFIw2Mr5Yg9sUzOtfqnt4j8_LIN2-wi-h8qMDJ-B32KRQBhlRLDfQzKbJSa9l89dmOtgKWtKbf1t1u9FEKSxGSxzwjGQBluM4x_pKxKgWdgKZ-TFALlQr4Ifi36bEXiRwJOYlWSf6Qa6x5pWpUC_l5NgguoTcHMFmIv6SShXSMl15IFCUpoL1nu4wvyHzYmraFFScv6Hhcfmy8CLGntJTy1jcIN-VqsvIp3pGu',
-  wasiniReef:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCbmdTTCTqsfcr6730FO3vXnipEhvTS-r_khLVeJrB_XdhrpUgCczNX7b2TnJEas_YlzbZ4MT-h4j9PQb__vK86bl3LO5LHTvgq4BUQgp3EUKOzlT7LndEDf8vwtKC4XRlrf8rcN9xrzpR9lExQcSvLUeUl-4Q32ApBdxdyJ-J50YhBcNYIPtvSvYy7rmObNkuCoJVwjudddqLmdVXnoRyvjmpTFee7HFmuAAqK-FIIKVaSyfu96x-sQTOTIw',
-  oldTownWalk:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCRNI2TkySaXKS4hsw7khUksfepFEX9WEXwhl2zdGr482_BHd7NwXvsmqc8pyvdJ1iA5vAY49-gl_AnLHAc4RbIxmeQ58RLdn5Qx-1GCevPcnmm3e_sxva_IinnyeLEOxDRrbWgQ4QSmtsf-bPmqKHhGA0zidF_kfeQ72SEzGYB7olgut_XKwvcdeN6RLBw48e3--nmozKx-DH0Fm0Cbw1fY0EMZDe-j9CSfmCFusXs1qLj71kMlUoa',
-  foodTour:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAl9tmPaIUmoMT4TLlIFRqKFP3mwJN15AqyCAL0Kh2GTSJNK8aRHLxtYnaSLkZ4X4HU3qJXQl4K_4EeMsDbi9ySO30zVtbRFA1VLyueiak2SawptXPl-2IIlvC1Sj4vPrN_PKc__C74XppsQfJa_OZUBCgPRtNPvYhmH6HBYvaF30TMpKiGwxeibHvrFaeB55iXi5148jvunsHG7qi57A7aWFioN45ERf6tH8BzHMAiiRE',
+  heroDhow: '/images/heroDhow.webp',
+  sunsetDhow: '/images/sunsetDhow.webp',
+  aminaGuide: '/images/aminaGuide.webp',
+  jumaGuide: '/images/jumaGuide.webp',
+  fatumaGuide: '/images/fatumaGuide.webp',
+  mombasaHub: '/images/mombasaHub.webp',
+  dianiHub: '/images/dianiHub.webp',
+  watamuHub: '/images/watamuHub.webp',
+  kilifiHub: '/images/kilifiHub.webp',
+  lamuHub: '/images/lamuHub.webp',
+  wasiniReef: '/images/wasiniReef.webp',
+  oldTownWalk: '/images/oldTownWalk.webp',
+  foodTour: '/images/foodTour.webp',
 };
 
 export const COASTAL_HUBS = [
