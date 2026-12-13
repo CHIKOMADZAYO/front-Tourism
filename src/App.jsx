@@ -53,55 +53,55 @@ const PAGE_PATHS = {
 
 const PAGE_TITLES = {
   landing: {
-    title: 'PwaniEco — Kenyan Coast Boat & Tour Guide Marketplace',
+    title: 'PwaniEco â€” Kenyan Coast Boat & Tour Guide Marketplace',
     description: 'Kenyan Coast boat charter and licensed local tour guide marketplace with smart AI matching, M-Pesa community splits, WhatsApp coordination, and QR jetty check-in.',
   },
   homepage: {
-    title: 'Explore the Coast — PwaniEco Marketplace',
+    title: 'Explore the Coast â€” PwaniEco Marketplace',
     description: 'Browse verified dhow captains and licensed coastal tour guides across Mombasa, Diani, Watamu, Kilifi and Lamu.',
   },
   boats: {
-    title: 'Boat Charters & Dhow Tours — PwaniEco',
+    title: 'Boat Charters & Dhow Tours â€” PwaniEco',
     description: 'Charter verified dhows and boats on the Kenyan Coast with transparent KES pricing and M-Pesa payment.',
   },
   'boat-details': {
-    title: 'Boat Details — PwaniEco',
+    title: 'Boat Details â€” PwaniEco',
     description: 'Vessel capacity, safety gear, jetty meeting point and transparent community revenue split.',
   },
   guides: {
-    title: 'Licensed Local Tour Guides — PwaniEco',
+    title: 'Licensed Local Tour Guides â€” PwaniEco',
     description: 'Book verified local guides for Old Town walks, mangrove eco-tours, snorkelling trips and more.',
   },
   'guide-profile': {
-    title: 'Guide Profile — PwaniEco',
+    title: 'Guide Profile â€” PwaniEco',
     description: 'Guide bio, specialties, languages, packages and verified booking reviews.',
   },
   booking: {
-    title: 'Book Your Experience — PwaniEco',
+    title: 'Book Your Experience â€” PwaniEco',
     description: 'Confirm guests, date and time slot, then pay securely with M-Pesa and get a QR jetty check-in pass.',
   },
   auth: {
-    title: 'Sign In / Sign Up — PwaniEco',
+    title: 'Sign In / Sign Up â€” PwaniEco',
     description: 'Create a tourist, tour guide or boat captain account on the Kenyan Coast marketplace.',
   },
   'tourist-dashboard': {
-    title: 'Your Trips — PwaniEco',
+    title: 'Your Trips â€” PwaniEco',
     description: 'Your bookings, QR check-in passes and reviews.',
   },
   'provider-dashboard': {
-    title: 'Provider Dashboard — PwaniEco',
+    title: 'Provider Dashboard â€” PwaniEco',
     description: 'Incoming dispatches, confirmed bookings and WhatsApp coordination for providers.',
   },
   'provider-experiences': {
-    title: 'Your Experiences — PwaniEco',
+    title: 'Your Experiences â€” PwaniEco',
     description: 'Manage your boat charters and guided experiences.',
   },
   'provider-onboarding': {
-    title: 'Provider Onboarding — PwaniEco',
+    title: 'Provider Onboarding â€” PwaniEco',
     description: 'Submit KYC documents and verify your profile to start receiving bookings.',
   },
   'admin-dashboard': {
-    title: 'Admin Dashboard — PwaniEco',
+    title: 'Admin Dashboard â€” PwaniEco',
     description: 'Demand heatmap, provider verification and platform administration.',
   },
   about: {
@@ -113,7 +113,7 @@ const PAGE_TITLES = {
     description: 'Questions about a booking or becoming a provider? Get in touch with the PwaniEco team.',
   },
   faqs: {
-    title: 'FAQs — PwaniEco',
+    title: 'FAQs â€” PwaniEco',
     description: 'M-Pesa payments, QR check-in, cancellation and safety answers for the Kenyan Coast marketplace.',
   },
 };
@@ -421,8 +421,8 @@ export default function App() {
     .filter((booking) => ['CONFIRMED', 'CHECKED_IN', 'COMPLETED'].includes(booking.bookingStatus))
     .map((booking) => ({
       id: booking.id,
-      title: `${booking.touristName || 'Guest'} � ${booking.guests} ${booking.guests === 1 ? 'Guest' : 'Guests'}`,
-      subtitle: [booking.date, booking.timeSlot, booking.serviceTitle, booking.destination].filter(Boolean).join(' � '),
+      title: `${booking.touristName || 'Guest'} · ${booking.guests} ${booking.guests === 1 ? 'Guest' : 'Guests'}`,
+      subtitle: [booking.date, booking.timeSlot, booking.serviceTitle, booking.destination].filter(Boolean).join(' · '),
       touristName: booking.touristName || 'Guest', whatsapp: toWaDigits(booking.touristPhone),
       date: booking.date, timeSlot: booking.timeSlot, serviceTitle: booking.serviceTitle,
       guests: booking.guests, totalKes: booking.totalKes, paymentStatus: booking.status,
