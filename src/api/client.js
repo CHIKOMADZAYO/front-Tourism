@@ -147,6 +147,7 @@ export const api = {
   payBooking: (id, phone_number) => apiRequest(`/bookings/${id}/pay-mpesa/`, { method: 'POST', body: { phone_number } }),
   bookingPaymentStatus: (id) => apiRequest(`/bookings/${id}/mpesa-status/`),
   decideBooking: (id, decision) => apiRequest(`/bookings/${id}/decision/`, { method: 'POST', body: { decision } }),
+  cancelBooking: (id) => apiRequest(`/bookings/${id}/cancel/`, { method: 'POST', body: {} }),
   completeBooking: (id) => apiRequest(`/bookings/${id}/checkin/`, { method: 'POST', body: { action: 'COMPLETE' } }),
   reviewBooking: (id, rating, comment) => apiRequest(`/bookings/${id}/review/`, { method: 'POST', body: { rating, comment } }),
   heatmap: () => apiRequest('/ai/heatmap/', { auth: false }),

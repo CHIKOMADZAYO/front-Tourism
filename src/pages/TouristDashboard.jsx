@@ -23,6 +23,7 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
   const [tripSearch, setTripSearch] = useState('');
   const [payingBookingId, setPayingBookingId] = useState(null);
   const [paymentMessage, setPaymentMessage] = useState('');
+  const [cancellingBookingId, setCancellingBookingId] = useState(null);
 
   useEffect(() => {
     if (!bookings.some((booking) => booking.payments?.some((payment) => payment.status === 'INITIATED'))) return undefined;
@@ -62,6 +63,20 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
       setPaymentMessage(error.message);
     } finally {
       setPayingBookingId(null);
+    }
+  };
+
+  const handleCancel = async (booking) => {
+    if (!window.confirm(`Cancel booking ${booking.id}?`)) return;
+    setCancellingBookingId(booking.backendId);
+    setPaymentMessage('');
+    try {
+      await onCancelBooking(booking.backendId);
+      setPaymentMessage(`Booking ${booking.id} was cancelled.`);
+    } catch (error) {
+      setPaymentMessage(error.message);
+    } finally {
+      setCancellingBookingId(null);
     }
   };
 
