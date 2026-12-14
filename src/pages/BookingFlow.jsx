@@ -10,7 +10,7 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
   useEffect(() => {
     let alive = true;
     api.experiences()
-      .then((items) => setAllOptions(items.map((exp) => {
+      .then((items) => items.map((exp) => {
         const isBoat = ['BOAT_CHARTER', 'REEF_SNORKEL'].includes(exp.category) || exp.provider_type === 'BOAT_CAPTAIN';
         const destination = ({ DIANI: 'Diani', MOMBASA: 'Mombasa', WATAMU: 'Watamu', KILIFI: 'Kilifi', MALINDI: 'Malindi', LAMU: 'Lamu' })[exp.coastal_hub] || exp.hub_name || exp.coastal_hub;
         return {
@@ -321,7 +321,7 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
                     >
                       <div>
                         <h3 className="h6 fw-bold mb-1">WhatsApp Coordination</h3>
-                        <p className="small text-secondary mb-0">Provider contact details unlock after approval and successful deposit payment.</p>
+                        <p className="small text-secondary mb-0">After the provider approves, you can coordinate availability and trip details on WhatsApp before paying the deposit.</p>
                       </div>
                       {confirmedBooking.whatsapp && <a href={`https://wa.me/${confirmedBooking.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-pw-success btn-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <span className="material-symbols-outlined" style={{ fontSize: '1rem' }} aria-hidden="true">
