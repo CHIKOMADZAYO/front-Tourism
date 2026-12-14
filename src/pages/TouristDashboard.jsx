@@ -1,5 +1,6 @@
 ﻿import { useMemo, useState } from 'react';
 import { CoastalImage, QrPassSvg } from '../components/SharedUI';
+import { useEffect } from 'react';
 
 const isUpcoming = (booking) => {
   const date = new Date(`${booking.date}T23:59:59`);
@@ -13,7 +14,7 @@ const statusLabel = (booking) => {
   return isUpcoming(booking) ? 'Confirmed Â· upcoming' : 'Completed';
 };
 
-export default function TouristDashboard({ bookings, sessionUser, onNavigate, onBookService, onMarkReviewed, onPayBooking }) {
+export default function TouristDashboard({ bookings, sessionUser, onNavigate, onBookService, onMarkReviewed, onPayBooking, onRefreshBookings }) {
   const [itineraryModalBooking, setItineraryModalBooking] = useState(null);
   const [qrModalBooking, setQrModalBooking] = useState(null);
   const [reviewingId, setReviewingId] = useState(null);
@@ -23,6 +24,12 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
   const [tripSearch, setTripSearch] = useState('');
   const [payingBookingId, setPayingBookingId] = useState(null);
   const [paymentMessage, setPaymentMessage] = useState('');
+
+  useEffect(() => {
+    if (!bookings.some((booking) => booking.payments?.some((payment) => payment.status === 'INITIATED'))) return undefined;
+    const timer = window.setInterval(() => onRefreshBookings?.(), 5000);
+    return () => window.clearInterval(timer);
+  }, [bookings, onRefreshBookings]);
 
   const sortedBookings = useMemo(() => [...bookings].sort((a, b) => new Date(a.date) - new Date(b.date)), [bookings]);
   const upcoming = sortedBookings.filter((booking) => isUpcoming(booking) && !statusLabel(booking).includes('Cancelled'));
@@ -125,7 +132,7 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
                     {reviewingId === booking.id && <form onSubmit={(e) => handleReviewSubmit(e, booking.id)} className="pw-card-subtle p-3 d-flex flex-column gap-2"><div className="d-flex align-items-center justify-content-between"><label htmlFor={`rev-${booking.id}`} className="small fw-semibold">Rate your experience</label><select value={reviewRating} onChange={(e) => setReviewRating(Number(e.target.value))} aria-label="Rating" className="form-select form-select-sm w-auto"><option value={5}>5 Stars</option><option value={4}>4 Stars</option><option value={3}>3 Stars</option></select></div><textarea id={`rev-${booking.id}`} rows="2" required value={reviewText} onChange={(e) => setReviewText(e.target.value)} placeholder="Share feedback on safety, punctuality, and coastal insights..." className="form-control form-control-sm" /><div className="d-flex justify-content-end gap-2"><button type="button" onClick={() => setReviewingId(null)} className="btn btn-pw-secondary btn-sm">Cancel</button><button type="submit" className="btn btn-pw-primary btn-sm">Submit Review</button></div></form>}
                     <div className="pw-card-subtle p-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2"><span className="small">Meeting details and tide updates: contact {booking.providerName} on WhatsApp.</span><span className="small fw-semibold text-success flex-shrink-0">{booking.whatsapp ? 'Provider contact available' : 'Contact support for help'}</span></div>
                   </div></div>
-                  <aside className="col-12 col-lg-4 d-flex"><div className="pw-card p-4 d-flex flex-column align-items-center justify-content-center text-center gap-2 w-100"><span className="small fw-semibold text-primary">Jetty check-in pass</span><QrPassSvg code={booking.qrCode} size={108} /><span className="font-mono-code small fw-semibold text-dark">{booking.qrCode}</span><p className="small text-secondary mb-1">{booking.jetty} Â· arrive 15 minutes before departure.</p><button type="button" className="btn btn-pw-secondary btn-sm" onClick={() => setQrModalBooking(booking)}>Enlarge pass</button></div></aside>
+                  <aside className="col-12 col-lg-4 d-flex"><div className="pw-card p-4 d-flex flex-column align-items-center justify-content-center text-center gap-2 w-100"><span className="small fw-semibold text-primary">Jetty check-in pass</span>{booking.qrCode ? <><QrPassSvg code={booking.qrCode} size={108} /><span className="font-mono-code small fw-semibold text-dark">{booking.qrCode}</span><p className="small text-secondary mb-1">{booking.jetty} · arrive 15 minutes before departure.</p><button type="button" className="btn btn-pw-secondary btn-sm" onClick={() => setQrModalBooking(booking)}>Enlarge pass</button></> : <p className="small text-secondary mb-0">The pass unlocks after the deposit is confirmed.</p>}</div></aside>
                 </section>
               ))}
             </div>

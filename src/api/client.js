@@ -172,6 +172,7 @@ export const FALLBACK_REVENUE_SPLIT = {
   platform: 5,
   community: 15,
   total: 100,
+  bookingDepositPercent: 20,
 };
 
 let revenueSplitCache = { ...FALLBACK_REVENUE_SPLIT };
@@ -190,6 +191,7 @@ export async function loadRevenueSplit() {
       platform: Number(data.platform_percent),
       community: Number(data.community_percent),
       total: Number(data.total_percent),
+      bookingDepositPercent: Number(data.booking_deposit_percent || 20),
     };
   } catch {
     // Keep the fallback split (matches backend defaults) when the API is unreachable.
@@ -264,7 +266,7 @@ export function mapBooking(booking) {
   const communityContributionKes = successful.reduce((sum, item) => sum + Number(item.revenue_split?.bmu_conservation_kes || 0) + Number(item.revenue_split?.cfa_community_kes || 0), 0);
   const providerPayoutKes = successful.reduce((sum, item) => sum + Number(item.revenue_split?.provider_share_kes || 0), 0);
   return {
-    id: booking.booking_ref, backendId: booking.id, qrCode: booking.qr_checkin_code || booking.booking_ref,
+    id: booking.booking_ref, backendId: booking.id, qrCode: booking.qr_checkin_code || '',
     serviceId: String(booking.experience), serviceTitle: booking.experience_title,
     destination: booking.coastal_hub, date: booking.scheduled_date, guests: booking.guest_count,
     totalKes: Number(booking.total_amount_kes), providerName: booking.assigned_provider_name,
