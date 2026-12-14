@@ -13,7 +13,7 @@ const statusLabel = (booking) => {
   return isUpcoming(booking) ? 'Confirmed Â· upcoming' : 'Completed';
 };
 
-export default function TouristDashboard({ bookings, sessionUser, onNavigate, onBookService, onMarkReviewed, onPayBooking, onRefreshBookings }) {
+export default function TouristDashboard({ bookings, sessionUser, onNavigate, onBookService, onMarkReviewed, onPayBooking, onCancelBooking, onRefreshBookings }) {
   const [itineraryModalBooking, setItineraryModalBooking] = useState(null);
   const [qrModalBooking, setQrModalBooking] = useState(null);
   const [reviewingId, setReviewingId] = useState(null);
@@ -67,7 +67,9 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
   };
 
   const handleCancel = async (booking) => {
-    if (!window.confirm(`Cancel booking ${booking.id}?`)) return;
+    const paid = Number(booking.paidTotalKes || 0);
+    const refundNote = paid > 0 ? ` You have paid KES ${paid.toLocaleString()}; cancelling will not automatically refund that amount. Contact support about the payment.` : '';
+    if (!window.confirm(`Cancel booking ${booking.id}?${refundNote}`)) return;
     setCancellingBookingId(booking.backendId);
     setPaymentMessage('');
     try {
@@ -140,7 +142,7 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
                   <div className="col-12 col-lg-8 d-flex"><div className="pw-card p-4 d-flex flex-column justify-content-between gap-4 w-100">
                     <div className="d-flex flex-column flex-sm-row gap-3"><CoastalImage src={booking.image} alt={booking.serviceTitle} className="rounded-3 object-fit-cover flex-shrink-0" style={{ width: '176px', height: '140px' }} fallbackTitle={booking.destination} />
                       <div className="flex-grow-1 d-flex flex-column justify-content-between gap-2"><div><p className="small mb-1 tabular-nums"><span className="badge text-bg-light">{statusLabel(booking)}</span><span className="mx-2 text-secondary">Â·</span><span className="font-mono-code text-primary fw-semibold">{booking.id}</span></p><h3 className="h5 fw-bold mb-1">{booking.serviceTitle}</h3><p className="small text-secondary mb-0">{booking.destination} Â· {booking.date} Â· {booking.guests} {booking.guests === 1 ? 'Guest' : 'Guests'} Â· {booking.providerName}</p></div>
-                        <div className="d-flex flex-wrap align-items-center gap-2 pt-2">{booking.whatsapp && <a href={`https://wa.me/${booking.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-pw-success btn-sm">Message provider</a>}<button type="button" onClick={() => setItineraryModalBooking(booking)} className="btn btn-pw-secondary btn-sm">View details</button>{booking.reviewAllowed && !booking.reviewed ? <button type="button" onClick={() => setReviewingId(reviewingId === booking.id ? null : booking.id)} className="btn btn-pw-secondary btn-sm">Leave Review</button> : booking.reviewed ? <span className="small fw-semibold text-success">âœ“ Review submitted ({booking.reviewRating}/5)</span> : null}</div>
+                        <div className="d-flex flex-wrap align-items-center gap-2 pt-2">{booking.whatsapp && <a href={`https://wa.me/${booking.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-pw-success btn-sm">Message provider</a>}<button type="button" onClick={() => setItineraryModalBooking(booking)} className="btn btn-pw-secondary btn-sm">View details</button>{!['CANCELLED', 'CHECKED_IN', 'COMPLETED'].includes(booking.bookingStatus) && <button type="button" disabled={cancellingBookingId === booking.backendId} onClick={() => handleCancel(booking)} className="btn btn-outline-danger btn-sm">{cancellingBookingId === booking.backendId ? 'Cancelling…' : 'Cancel booking'}</button>}{booking.reviewAllowed && !booking.reviewed ? <button type="button" onClick={() => setReviewingId(reviewingId === booking.id ? null : booking.id)} className="btn btn-pw-secondary btn-sm">Leave Review</button> : booking.reviewed ? <span className="small fw-semibold text-success">Review submitted ({booking.reviewRating}/5)</span> : null}</div>
                       </div>
                     </div>
                     <div className="pw-card-subtle p-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3"><div className="small"><div><strong>Paid:</strong> KES {Number(booking.paidTotalKes || 0).toLocaleString()} of KES {Number(booking.totalKes || 0).toLocaleString()}</div>{booking.balanceDueKes > 0 && <div className="text-secondary">{booking.bookingStatus === 'APPROVED_AWAITING_PAYMENT' ? `Deposit due: KES ${Number(booking.depositDueKes || 0).toLocaleString()}` : booking.bookingStatus === 'COMPLETED' ? `Balance due: KES ${Number(booking.balanceDueKes).toLocaleString()}` : 'Payment becomes available after provider approval.'}</div>}</div>{(booking.bookingStatus === 'APPROVED_AWAITING_PAYMENT' || booking.bookingStatus === 'COMPLETED' && booking.balanceDueKes > 0) && <button type="button" disabled={payingBookingId === booking.backendId} onClick={() => handlePay(booking)} className="btn btn-pw-primary btn-sm">{payingBookingId === booking.backendId ? 'Starting M-Pesa…' : booking.bookingStatus === 'APPROVED_AWAITING_PAYMENT' ? `Pay deposit · KES ${Number(booking.depositDueKes || 0).toLocaleString()}` : `Pay balance · KES ${Number(booking.balanceDueKes).toLocaleString()}`}</button>}</div>

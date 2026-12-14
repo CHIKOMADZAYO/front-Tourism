@@ -278,7 +278,7 @@ export function mapBooking(booking) {
     communityContributionKes,
     providerPayoutKes,
     whatsapp: wa?.wa_me_url ? wa.wa_me_url.match(/wa\.me\/(\d+)/)?.[1] || '' : '',
-    jetty: wa?.jetty_pin || '', status: payment?.status === 'SUCCESS' ? `${payment.stage} Paid` : booking.status,
+    jetty: wa?.jetty_pin || '', status: booking.status === 'CANCELLED' ? 'CANCELLED' : payment?.status === 'SUCCESS' ? `${payment.stage} Paid` : booking.status,
     touristName: booking.tourist_username, touristPhone: payment?.phone_number || '',
     notes: booking.special_notes, reviewed: Boolean(booking.review), review: booking.review,
     reviewAllowed: booking.status === 'COMPLETED', image: '',

@@ -351,6 +351,11 @@ export default function App() {
     return result;
   };
 
+  const handleCancelBooking = async (bookingId) => {
+    await api.cancelBooking(bookingId);
+    await refreshBookings();
+  };
+
   const handleCompleteBooking = async (bookingId) => {
     await api.completeBooking(bookingId);
     await refreshBookings();
@@ -576,6 +581,7 @@ export default function App() {
                     onBookService={handleBookService}
                     onMarkReviewed={handleMarkReviewed}
                     onPayBooking={handlePayBooking}
+                    onCancelBooking={handleCancelBooking}
                     onRefreshBookings={refreshBookingPaymentStatuses}
                   />
                 )}
