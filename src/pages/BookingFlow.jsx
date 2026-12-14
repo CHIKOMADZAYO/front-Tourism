@@ -406,11 +406,12 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
               </div>
 
               <div className="pt-3 border-top d-flex align-items-center justify-content-between">
-                <span className="fw-semibold">Total (M-Pesa)</span>
+                <span className="fw-semibold">Total experience cost</span>
                 <span className="h4 fw-bold text-primary mb-0 tabular-nums">
                   KES {totalKes.toLocaleString()}
                 </span>
               </div>
+              <p className="small text-secondary mb-0">After provider approval, you’ll pay a {revenueSplit.bookingDepositPercent || 20}% deposit (KES {Math.min(totalKes, Math.max(1, Math.round(totalKes * (revenueSplit.bookingDepositPercent || 20) / 100))).toLocaleString()}). The remaining balance is due after the experience.</p>
 
               <div className="pw-card-subtle p-3 d-flex flex-column gap-1">
                 <span className="small fw-semibold mb-1">Community Revenue Sharing (M-Pesa Split)</span>

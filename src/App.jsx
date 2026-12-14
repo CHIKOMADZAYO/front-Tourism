@@ -450,7 +450,7 @@ export default function App() {
       touristName: booking.touristName || 'Guest', whatsapp: toWaDigits(booking.touristPhone),
       date: booking.date, timeSlot: booking.timeSlot, serviceTitle: booking.serviceTitle,
       guests: booking.guests, totalKes: booking.totalKes, paymentStatus: booking.status,
-      status: booking.bookingStatus, jetty: booking.jetty,
+      status: booking.bookingStatus, backendId: booking.backendId, jetty: booking.jetty,
     }));
   const hasToken = Boolean(window.localStorage.getItem('pwanieco_access_token'));
   const homePath = PAGE_PATHS[homePortal(sessionUser.role, sessionUser.user?.is_verified)] || '/';
