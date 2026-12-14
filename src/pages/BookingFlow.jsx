@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FALLBACK_REVENUE_SPLIT } from '../api/client';
+import { api, FALLBACK_REVENUE_SPLIT } from '../api/client';
 
 export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = FALLBACK_REVENUE_SPLIT, onNavigate, onCreateBooking }) {
   const [allOptions, setAllOptions] = useState([]);
@@ -8,6 +8,7 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
   const [selectedServiceId, setSelectedServiceId] = useState(draftBooking?.serviceId || '');
 
   useEffect(() => {
+    let alive = true;
     api.experiences()
       .then((items) => setAllOptions(items.map((exp) => {
         const isBoat = ['BOAT_CHARTER', 'REEF_SNORKEL'].includes(exp.category) || exp.provider_type === 'BOAT_CAPTAIN';
@@ -24,9 +25,10 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
           jetty: exp.jetty_meeting_point,
           image: exp.image_url || '',
         };
-      })))
-      .catch((error) => setServicesError(error.message))
-      .finally(() => setServicesLoading(false));
+      })).then((items) => { if (alive) setAllOptions(items); })
+      .catch((error) => { if (alive) setServicesError(error.message || 'Unable to load experiences.'); })
+      .finally(() => { if (alive) setServicesLoading(false); });
+    return () => { alive = false; };
   }, []);
 
   useEffect(() => {
@@ -110,7 +112,7 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
               <span className="visually-hidden">Loading available experiences…</span>
             </div>
           )}
-          {servicesError && <p className="text-danger">{servicesError}</p>}
+          {servicesError && <div className="alert alert-danger" role="alert"><p className="mb-2">Could not load bookable experiences: {servicesError}</p><button type="button" className="btn btn-pw-secondary btn-sm" onClick={() => window.location.reload()}>Retry</button></div>}
           {!servicesLoading && !servicesError && allOptions.length > 0 && (
             <>
               <p className="text-secondary">This selection is no longer linked to a listed experience. Choose one from the current listings to continue.</p>
@@ -326,7 +328,7 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
                           chat
                         </span>
                         <span>Open WhatsApp chat</span>
-                      </a>
+                      </a>}
                     </div>
                   </div>
 

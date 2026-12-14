@@ -26,7 +26,7 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
 
   useEffect(() => {
     if (!bookings.some((booking) => booking.payments?.some((payment) => payment.status === 'INITIATED'))) return undefined;
-    const timer = window.setInterval(() => onRefreshBookings?.(), 5000);
+    const timer = window.setInterval(() => onRefreshBookings?.().catch(() => {}), 5000);
     return () => window.clearInterval(timer);
   }, [bookings, onRefreshBookings]);
 

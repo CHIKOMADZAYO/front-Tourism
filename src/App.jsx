@@ -220,12 +220,19 @@ export default function App() {
   };
 
   useEffect(() => {
+    if (activePage !== 'provider-dashboard') return undefined;
+    const timer = window.setInterval(() => refreshBookings().catch(() => {}), 10000);
+    return () => window.clearInterval(timer);
+  }, [activePage]);
+
+  useEffect(() => {
     const token = window.localStorage.getItem('pwanieco_access_token');
     if (!token) return;
     let alive = true;
     (async () => {
       try {
         const me = await api.me();
+        
         const [rawBookings, rawDispatches, rawHeat, rawUsers, rawStats, rawAudit, rawComplaints, rawExperiences] = await Promise.all([
           me.role === 'TOUR_GUIDE' || me.role === 'BOAT_CAPTAIN'
             ? (me.is_verified ? api.bookings() : Promise.resolve([]))
