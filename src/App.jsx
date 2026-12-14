@@ -558,6 +558,7 @@ export default function App() {
                     onBookService={handleBookService}
                     onMarkReviewed={handleMarkReviewed}
                     onPayBooking={handlePayBooking}
+                    onRefreshBookings={refreshBookings}
                   />
                 )}
               </ProtectedRoute>
