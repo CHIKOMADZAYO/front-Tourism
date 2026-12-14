@@ -260,7 +260,7 @@ export function mapGuideExperiences(items) {
 }
 
 export function mapBooking(booking) {
-  const payments = booking.mpesa_payments || [];
+  const payments = [...(booking.mpesa_payments || [])].sort((a, b) => Number(a.id) - Number(b.id));
   const successful = payments.filter((item) => item.status === 'SUCCESS');
   const payment = [...payments].reverse().find((item) => item.status !== 'SUCCESS') || successful[successful.length - 1];
   const wa = booking.whatsapp_coordination;
@@ -274,6 +274,10 @@ export function mapBooking(booking) {
     bookingStatus: booking.status,
     depositDueKes: Number(booking.deposit_due_kes || 0), paidTotalKes: Number(booking.paid_total_kes || 0),
     balanceDueKes: Number(booking.balance_due_kes ?? booking.total_amount_kes ?? 0), payments,
+    latestPaymentStatus: payment?.status || '',
+    latestPaymentStage: payment?.stage || '',
+    latestPaymentFailure: payment?.failure_reason || '',
+    latestMpesaQuery: booking.mpesa_status?.daraja_query || null,
     timeSlot: booking.time_slot || '',
     communityContributionKes,
     providerPayoutKes,
