@@ -23,9 +23,6 @@ export default function ProviderDashboard({ proposals = [], confirmedProviderBoo
     catch (error) { window.alert(error.message); }
     finally { setBusyBookingId(null); }
   };
-  const schedule = useMemo(() => [...confirmedProviderBookings]
-    .filter((booking) => scheduleFilter === 'all' || (scheduleFilter === 'upcoming' ? ['CONFIRMED', 'CHECKED_IN'].includes(booking.status) : booking.status === 'COMPLETED'))
-    .sort((a, b) => (dateValue(a.date)?.getTime() || 0) - (dateValue(b.date)?.getTime() || 0)), [confirmedProviderBookings, scheduleFilter]);
   const listedSchedule = useMemo(() => bookings
     .filter((booking) => ['CONFIRMED', 'CHECKED_IN', 'COMPLETED'].includes(booking.bookingStatus))
     .filter((booking) => scheduleFilter === 'all' || (scheduleFilter === 'upcoming' ? ['CONFIRMED', 'CHECKED_IN'].includes(booking.bookingStatus) : booking.bookingStatus === 'COMPLETED'))

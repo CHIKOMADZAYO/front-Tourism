@@ -209,6 +209,16 @@ export default function App() {
     setBookings(result.map(mapBooking));
   };
 
+  const refreshBookingPaymentStatuses = async () => {
+    const pending = bookings.filter((booking) => booking.payments?.some((payment) => payment.status === 'INITIATED'));
+    if (pending.length === 0) return;
+    const updated = await Promise.all(pending.map(async (booking) => {
+      try { return mapBooking(await api.bookingPaymentStatus(booking.backendId)); }
+      catch { return booking; }
+    }));
+    setBookings((current) => current.map((booking) => updated.find((item) => item.backendId === booking.backendId) || booking));
+  };
+
   useEffect(() => {
     const token = window.localStorage.getItem('pwanieco_access_token');
     if (!token) return;
@@ -559,7 +569,7 @@ export default function App() {
                     onBookService={handleBookService}
                     onMarkReviewed={handleMarkReviewed}
                     onPayBooking={handlePayBooking}
-                    onRefreshBookings={refreshBookings}
+                    onRefreshBookings={refreshBookingPaymentStatuses}
                   />
                 )}
               </ProtectedRoute>

@@ -57,6 +57,7 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
     try {
       const result = await onPayBooking(booking.backendId, sessionUser?.phone || booking.touristPhone);
       setPaymentMessage(result?.mode === 'daraja_stk_push' ? 'M-Pesa prompt sent. Approve it on your phone; the booking will update once payment is confirmed.' : 'Payment confirmed.');
+      await onRefreshBookings?.();
     } catch (error) {
       setPaymentMessage(error.message);
     } finally {
