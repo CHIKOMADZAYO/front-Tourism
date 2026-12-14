@@ -445,6 +445,7 @@ export default function App() {
     .filter((booking) => ['CONFIRMED', 'CHECKED_IN', 'COMPLETED'].includes(booking.bookingStatus))
     .map((booking) => ({
       id: booking.id,
+      backendId: booking.backendId,
       title: `${booking.touristName || 'Guest'} · ${booking.guests} ${booking.guests === 1 ? 'Guest' : 'Guests'}`,
       subtitle: [booking.date, booking.timeSlot, booking.serviceTitle, booking.destination].filter(Boolean).join(' · '),
       touristName: booking.touristName || 'Guest', whatsapp: toWaDigits(booking.touristPhone),
