@@ -217,7 +217,9 @@ export default function App() {
       try {
         const me = await api.me();
         const [rawBookings, rawDispatches, rawHeat, rawUsers, rawStats, rawAudit, rawComplaints, rawExperiences] = await Promise.all([
-          api.bookings(),
+          me.role === 'TOUR_GUIDE' || me.role === 'BOAT_CAPTAIN'
+            ? (me.is_verified ? api.bookings() : Promise.resolve([]))
+            : api.bookings(),
           ['TOUR_GUIDE', 'BOAT_CAPTAIN', 'ADMIN'].includes(me.role) ? api.dispatches().catch(() => []) : Promise.resolve([]),
           api.heatmap(),
           me.role === 'ADMIN' ? api.adminUsers().catch(() => []) : Promise.resolve([]),
