@@ -347,11 +347,9 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
                     <li className="text-secondary">2. Provider reviews and approves the request</li>
                     <li className="text-secondary">3. Pay the deposit to confirm; WhatsApp and QR pass unlock</li>
                     <li className="text-secondary">
-                      3. Jetty QR Check-In &amp; Experience Delivery
+                      4. Complete the experience, then pay the remaining balance
                     </li>
-                    <li className="text-secondary">
-                      4. Submit Verified Review &amp; Rating
-                    </li>
+                    <li className="text-secondary">5. Submit a verified review</li>
                   </ol>
                 </div>
 
