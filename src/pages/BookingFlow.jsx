@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { QrPassSvg } from '../components/SharedUI';
-import { api, FALLBACK_REVENUE_SPLIT } from '../api/client';
+import { FALLBACK_REVENUE_SPLIT } from '../api/client';
 
 export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = FALLBACK_REVENUE_SPLIT, onNavigate, onCreateBooking }) {
   const [allOptions, setAllOptions] = useState([]);
@@ -58,21 +57,6 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
   const [errorMsg, setErrorMsg] = useState('');
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    if (!confirmedBooking?.backendId) return;
-    const poll = async () => {
-      try {
-        const current = await api.bookingPaymentStatus(confirmedBooking.backendId);
-        if (current.mpesa_payment?.status === 'SUCCESS') setConfirmedBooking((prev) => ({ ...prev, ...{
-          status: 'M-Pesa Confirmed', qrCode: current.qr_checkin_code || prev.qrCode,
-          whatsapp: current.whatsapp_coordination?.wa_me_url ? current.whatsapp_coordination.wa_me_url.match(/wa\.me\/(\d+)/)?.[1] || '' : prev.whatsapp,
-        } }));
-      } catch { /* Payment status can be checked again from the dashboard. */ }
-    };
-    const timer = window.setInterval(poll, 5000);
-    return () => window.clearInterval(timer);
-  }, [confirmedBooking?.backendId]);
-
   const activeService = allOptions.find((o) => o.serviceId === selectedServiceId);
   const totalKes = (activeService?.pricePerGuest || 0) * guests;
   const providerPayout = Math.round(totalKes * (revenueSplit.provider / 100));
@@ -108,8 +92,7 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
       touristPhone: phone.trim(),
       notes: notes.trim(),
     });
-    const payment = await api.payBooking(created.backendId, phone.trim());
-    setConfirmedBooking({ ...created, status: payment.payment?.status || created.status });
+    setConfirmedBooking(created);
     } catch (err) { setErrorMsg(err.message); }
     finally { setBusy(false); }
   };
@@ -310,23 +293,21 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
                 </div>
 
                 <button type="submit" className="btn btn-pw-primary w-100 py-2">
-                  {busy ? 'Submitting request…' : 'Submit Request & Pay via M-Pesa'}
+                  {busy ? 'Submitting request…' : 'Submit booking request'}
                 </button>
               </form>
             ) : (
               <section className="pw-card p-4 d-flex flex-column gap-4" aria-live="polite">
                 <div className="d-flex align-items-start justify-content-between gap-3">
                   <div>
-                    <p className="small fw-semibold mb-1" style={{ color: confirmedBooking.status === 'M-Pesa Confirmed' ? '#15803D' : '#B45309' }}>
-                      {confirmedBooking.status === 'M-Pesa Confirmed' ? 'M-Pesa Confirmed -- WhatsApp Unlocked' : `Booking status: ${confirmedBooking.status}`}
-                    </p>
-                    <h2 className="h4 fw-bold mb-1">Booking Confirmed</h2>
+                    <p className="small fw-semibold mb-1 text-warning-emphasis">Booking request submitted</p>
+                    <h2 className="h4 fw-bold mb-1">Waiting for provider approval</h2>
                     <p className="small text-secondary mb-0">
                       Reference: <span className="font-mono-code text-primary fw-semibold">{confirmedBooking.id}</span>
                     </p>
                   </div>
-                  <span className="material-symbols-outlined text-success" style={{ fontSize: '2.25rem' }} aria-hidden="true">
-                    check_circle
+                  <span className="material-symbols-outlined text-warning" style={{ fontSize: '2.25rem' }} aria-hidden="true">
+                    schedule
                   </span>
                 </div>
 
@@ -338,23 +319,13 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
                     >
                       <div>
                         <h3 className="h6 fw-bold mb-1">WhatsApp Coordination</h3>
-                        <p className="small text-secondary mb-0">
-                          Plan exact jetty pin, tide adjustments, and safety gear directly with {confirmedBooking.providerName}.
-                        </p>
+                        <p className="small text-secondary mb-0">Provider contact details unlock after approval and successful deposit payment.</p>
                       </div>
-                      <a
-                        href={confirmedBooking.whatsapp ? `https://wa.me/${confirmedBooking.whatsapp}?text=${encodeURIComponent(
-                          `Jambo ${confirmedBooking.providerName}, I just confirmed PwaniEco booking ${confirmedBooking.id} for ${confirmedBooking.date}.`
-                        )}` : '#'}
-                        aria-disabled={!confirmedBooking.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-pw-success btn-sm d-inline-flex align-items-center justify-content-center gap-2"
-                      >
+                      {confirmedBooking.whatsapp && <a href={`https://wa.me/${confirmedBooking.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-pw-success btn-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <span className="material-symbols-outlined" style={{ fontSize: '1rem' }} aria-hidden="true">
                           chat
                         </span>
-                        <span>{confirmedBooking.whatsapp ? 'Open wa.me Chat' : 'WhatsApp unlocks after payment'}</span>
+                        <span>Open WhatsApp chat</span>
                       </a>
                     </div>
                   </div>
@@ -363,10 +334,8 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
                     <div className="pw-card-subtle p-3 d-flex align-items-center justify-content-between gap-3 w-100">
                       <div>
                         <h3 className="h6 fw-bold mb-1">QR Check-In Pass</h3>
-                        <p className="small text-secondary mb-1">Show at {confirmedBooking.jetty}</p>
-                        <span className="font-mono-code small text-primary fw-semibold">{confirmedBooking.qrCode}</span>
+                        <p className="small text-secondary mb-1">Your pass will be issued after the deposit is paid.</p>
                       </div>
-                      <QrPassSvg code={confirmedBooking.qrCode} size={76} />
                     </div>
                   </div>
                 </div>
@@ -374,12 +343,9 @@ export default function BookingFlow({ draftBooking, sessionUser, revenueSplit = 
                 <div className="pt-3 border-top">
                   <h3 className="h6 fw-bold mb-2">Booking Status Timeline</h3>
                   <ol className="list-unstyled d-flex flex-column gap-2 small mb-0">
-                    <li className="fw-semibold" style={{ color: '#15803D' }}>
-                      1. {confirmedBooking.status === 'M-Pesa Confirmed' ? 'Approved & M-Pesa Payment Confirmed' : 'Booking request submitted'}
-                    </li>
-                    <li className="fw-semibold text-primary">
-                      2. WhatsApp Coordination Unlocked (wa.me)
-                    </li>
+                    <li className="fw-semibold text-primary">1. Booking request submitted</li>
+                    <li className="text-secondary">2. Provider reviews and approves the request</li>
+                    <li className="text-secondary">3. Pay the deposit to confirm; WhatsApp and QR pass unlock</li>
                     <li className="text-secondary">
                       3. Jetty QR Check-In &amp; Experience Delivery
                     </li>

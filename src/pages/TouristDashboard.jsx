@@ -13,7 +13,7 @@ const statusLabel = (booking) => {
   return isUpcoming(booking) ? 'Confirmed · upcoming' : 'Completed';
 };
 
-export default function TouristDashboard({ bookings, sessionUser, onNavigate, onBookService, onMarkReviewed }) {
+export default function TouristDashboard({ bookings, sessionUser, onNavigate, onBookService, onMarkReviewed, onPayBooking }) {
   const [itineraryModalBooking, setItineraryModalBooking] = useState(null);
   const [qrModalBooking, setQrModalBooking] = useState(null);
   const [reviewingId, setReviewingId] = useState(null);
@@ -21,6 +21,8 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
   const [reviewRating, setReviewRating] = useState(5);
   const [tripFilter, setTripFilter] = useState('all');
   const [tripSearch, setTripSearch] = useState('');
+  const [payingBookingId, setPayingBookingId] = useState(null);
+  const [paymentMessage, setPaymentMessage] = useState('');
 
   const sortedBookings = useMemo(() => [...bookings].sort((a, b) => new Date(a.date) - new Date(b.date)), [bookings]);
   const upcoming = sortedBookings.filter((booking) => isUpcoming(booking) && !statusLabel(booking).includes('Cancelled'));
@@ -32,8 +34,7 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
     const matchesSearch = !query || [booking.serviceTitle, booking.destination, booking.id, booking.providerName].some((value) => String(value || '').toLowerCase().includes(query));
     return matchesFilter && matchesSearch;
   });
-  const paidBookings = bookings.filter((booking) => /confirmed|paid|complete/i.test(booking.status || ''));
-  const totalPaid = paidBookings.reduce((sum, booking) => sum + Number(booking.totalKes || 0), 0);
+  const totalPaid = bookings.reduce((sum, booking) => sum + Number(booking.paidTotalKes || 0), 0);
   const communityContribution = bookings.reduce((sum, booking) => sum + Number(booking.communityContributionKes || 0), 0);
 
   const handleReviewSubmit = async (e, bookingId) => {
@@ -42,6 +43,19 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
       await onMarkReviewed(bookingId, reviewRating, reviewText);
       setReviewingId(null); setReviewText(''); setReviewRating(5);
     } catch (err) { window.alert(err.message); }
+  };
+
+  const handlePay = async (booking) => {
+    setPayingBookingId(booking.backendId);
+    setPaymentMessage('');
+    try {
+      const result = await onPayBooking(booking.backendId, sessionUser?.phone || booking.touristPhone);
+      setPaymentMessage(result?.mode === 'daraja_stk_push' ? 'M-Pesa prompt sent. Approve it on your phone; the booking will update once payment is confirmed.' : 'Payment confirmed.');
+    } catch (error) {
+      setPaymentMessage(error.message);
+    } finally {
+      setPayingBookingId(null);
+    }
   };
 
   return (
@@ -70,8 +84,8 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
                 <p className="small text-secondary mb-3">Arrive 15 minutes before departure. Contact {nextTrip.providerName} to confirm the exact meeting pin and any tide updates.</p>
                 <div className="d-flex flex-wrap gap-2">
                   <button type="button" className="btn btn-pw-primary btn-sm" onClick={() => setItineraryModalBooking(nextTrip)}>View trip details</button>
-                  <a href={`https://wa.me/${nextTrip.whatsapp}?text=${encodeURIComponent(`Jambo ${nextTrip.providerName}, following up on PwaniEco booking ${nextTrip.id}.`)}`} target="_blank" rel="noopener noreferrer" className="btn btn-pw-success btn-sm">Message provider</a>
-                  <button type="button" className="btn btn-pw-secondary btn-sm" onClick={() => setQrModalBooking(nextTrip)}>Show check-in pass</button>
+                  {nextTrip.whatsapp && <a href={`https://wa.me/${nextTrip.whatsapp}?text=${encodeURIComponent(`Jambo ${nextTrip.providerName}, following up on PwaniEco booking ${nextTrip.id}.`)}`} target="_blank" rel="noopener noreferrer" className="btn btn-pw-success btn-sm">Message provider</a>}
+                  {nextTrip.qrCode && <button type="button" className="btn btn-pw-secondary btn-sm" onClick={() => setQrModalBooking(nextTrip)}>Show check-in pass</button>}
                 </div>
               </div>
               <div className="col-12 col-md-5"><CoastalImage src={nextTrip.image} alt={nextTrip.serviceTitle} className="rounded-3 object-fit-cover w-100" style={{ height: '220px' }} fallbackTitle={nextTrip.destination} /></div>
@@ -81,7 +95,7 @@ export default function TouristDashboard({ bookings, sessionUser, onNavigate, on
 
         <div className="row g-3">
           <div className="col-12 col-sm-4"><div className="pw-card p-4 h-100"><span className="small fw-semibold text-secondary d-block">Upcoming Trips</span><span className="h2 fw-bold text-dark tabular-nums mt-1 d-block mb-0">{upcoming.length}</span></div></div>
-          <div className="col-12 col-sm-4"><div className="pw-card p-4 h-100"><span className="small fw-semibold text-secondary d-block">Confirmed M-Pesa Payments</span><span className="h2 fw-bold text-primary tabular-nums mt-1 d-block mb-0">KES {totalPaid.toLocaleString()}</span></div></div>
+                  <div className="col-12 col-sm-4"><div className="pw-card p-4 h-100"><span className="small fw-semibold text-secondary d-block">Paid so far</span><span className="h2 fw-bold text-primary tabular-nums mt-1 d-block mb-0">KES {totalPaid.toLocaleString()}</span></div></div>
           <div className="col-12 col-sm-4"><div className="pw-card p-4 h-100"><span className="small fw-semibold text-secondary d-block">Recorded community contribution</span><span className="h2 fw-bold text-success tabular-nums mt-1 d-block mb-1">KES {communityContribution.toLocaleString()}</span><span className="small text-secondary">Based on contribution amounts recorded for your bookings.</span></div></div>
         </div>
 

@@ -323,6 +323,22 @@ export default function App() {
     return created;
   };
 
+  const handleDecideBooking = async (bookingId, decision) => {
+    await api.decideBooking(bookingId, decision);
+    await refreshBookings();
+  };
+
+  const handlePayBooking = async (bookingId, phoneNumber) => {
+    const result = await api.payBooking(bookingId, phoneNumber);
+    await refreshBookings();
+    return result;
+  };
+
+  const handleCompleteBooking = async (bookingId) => {
+    await api.completeBooking(bookingId);
+    await refreshBookings();
+  };
+
   const handleMarkReviewed = async (bookingId, rating, text) => {
     const booking = bookings.find((b) => String(b.id) === String(bookingId) || String(b.backendId) === String(bookingId));
     if (!booking?.backendId) throw new Error('Could not find the server booking ID.');
@@ -541,6 +557,7 @@ export default function App() {
                     onNavigate={handleNavigate}
                     onBookService={handleBookService}
                     onMarkReviewed={handleMarkReviewed}
+                    onPayBooking={handlePayBooking}
                   />
                 )}
               </ProtectedRoute>
@@ -563,6 +580,8 @@ export default function App() {
                     sessionUser={sessionUser}
                     bookings={bookings}
                     revenueSplit={revenueSplit}
+                    onDecideBooking={handleDecideBooking}
+                    onCompleteBooking={handleCompleteBooking}
                     onAcceptProposal={handleAcceptProposal}
                     onDeclineProposal={handleDeclineProposal}
                     onNavigate={handleNavigate}

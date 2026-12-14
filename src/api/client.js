@@ -146,6 +146,8 @@ export const api = {
   createBooking: (payload) => apiRequest('/bookings/', { method: 'POST', body: payload }),
   payBooking: (id, phone_number) => apiRequest(`/bookings/${id}/pay-mpesa/`, { method: 'POST', body: { phone_number } }),
   bookingPaymentStatus: (id) => apiRequest(`/bookings/${id}/mpesa-status/`),
+  decideBooking: (id, decision) => apiRequest(`/bookings/${id}/decision/`, { method: 'POST', body: { decision } }),
+  completeBooking: (id) => apiRequest(`/bookings/${id}/checkin/`, { method: 'POST', body: { action: 'COMPLETE' } }),
   reviewBooking: (id, rating, comment) => apiRequest(`/bookings/${id}/review/`, { method: 'POST', body: { rating, comment } }),
   heatmap: () => apiRequest('/ai/heatmap/', { auth: false }),
   dispatches: () => apiRequest('/ai/dispatches/'),
@@ -255,19 +257,25 @@ export function mapGuideExperiences(items) {
 }
 
 export function mapBooking(booking) {
-  const payment = booking.mpesa_payment;
+  const payments = booking.mpesa_payments || [];
+  const successful = payments.filter((item) => item.status === 'SUCCESS');
+  const payment = [...payments].reverse().find((item) => item.status !== 'SUCCESS') || successful[successful.length - 1];
   const wa = booking.whatsapp_coordination;
+  const communityContributionKes = successful.reduce((sum, item) => sum + Number(item.revenue_split?.bmu_conservation_kes || 0) + Number(item.revenue_split?.cfa_community_kes || 0), 0);
+  const providerPayoutKes = successful.reduce((sum, item) => sum + Number(item.revenue_split?.provider_share_kes || 0), 0);
   return {
     id: booking.booking_ref, backendId: booking.id, qrCode: booking.qr_checkin_code || booking.booking_ref,
     serviceId: String(booking.experience), serviceTitle: booking.experience_title,
     destination: booking.coastal_hub, date: booking.scheduled_date, guests: booking.guest_count,
     totalKes: Number(booking.total_amount_kes), providerName: booking.assigned_provider_name,
     bookingStatus: booking.status,
+    depositDueKes: Number(booking.deposit_due_kes || 0), paidTotalKes: Number(booking.paid_total_kes || 0),
+    balanceDueKes: Number(booking.balance_due_kes ?? booking.total_amount_kes ?? 0), payments,
     timeSlot: booking.time_slot || '',
-    communityContributionKes: Number(booking.mpesa_payment?.revenue_split?.bmu_conservation_kes || 0) + Number(booking.mpesa_payment?.revenue_split?.cfa_community_kes || 0),
-    providerPayoutKes: Number(booking.mpesa_payment?.revenue_split?.provider_share_kes || 0),
+    communityContributionKes,
+    providerPayoutKes,
     whatsapp: wa?.wa_me_url ? wa.wa_me_url.match(/wa\.me\/(\d+)/)?.[1] || '' : '',
-    jetty: wa?.jetty_pin || '', status: payment?.status === 'SUCCESS' ? 'M-Pesa Confirmed' : booking.status,
+    jetty: wa?.jetty_pin || '', status: payment?.status === 'SUCCESS' ? `${payment.stage} Paid` : booking.status,
     touristName: booking.tourist_username, touristPhone: payment?.phone_number || '',
     notes: booking.special_notes, reviewed: Boolean(booking.review), review: booking.review,
     reviewAllowed: booking.status === 'COMPLETED', image: '',
